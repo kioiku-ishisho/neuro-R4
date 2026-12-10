@@ -150,7 +150,7 @@ def plot(rows):
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
     BLUE, GREY, INK = '#257de0', '#666666', '#191919'
-    labels = {'baseline': 'Baseline\n(no restriction)', 'A': 'A: no stop\nbeside patterns', 'B': 'B: no lingering\n(≥3 steps in 3×3)'}
+    labels = {'baseline': 'Baseline\n(no restriction)', 'A': 'A: no stop\nbeside patterns', 'B': 'B: no lingering\n(≥4 steps in 3×3)'}
     fig, axs = plt.subplots(1, 2, figsize=(10, 4.2))
     for ax, key, ci_key, title, ylab in [
             (axs[0], 'succ_among_nontimeout', 'succ_among_nontimeout_ci95',
