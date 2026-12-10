@@ -150,7 +150,10 @@ def run(net, pats, ans, start, mode='sample', acts=None, restrict=None, seed=0,
     st = {k: np.zeros((E, 2), np.int64) for k in (
         'A_active', 'A_blocked_stop', 'beside_stop',       # A：限制生效步數；同一亂數下本來會停的次數；實際在旁邊停的次數
         'B_trig', 'B_onset', 'B_fallback', 'B_would_stay',  # B：觸發步數；觸發開始次數；全禁止次數；本來會留在九宮格的次數
-        'B_violate', 'max_c')}                              # 不限制時：計數≥3 還選擇留在九宮格內的次數；計數最大值
+        'B_violate', 'max_c',                               # 計數≥3 還選擇留在九宮格內的次數（含五個全禁的步）；計數最大值
+        'B_violate_restrictable',                           # 同上，但不含五個全禁的步（= B 真的會擋掉的選擇）
+        'B_allforbid', 'B_allforbid_onpat',                 # 五個動作「想去的格子」全在觸發的九宮格內的步數；其中人站在觸發的圖案格本身
+        'B_allforbid_lock')}                                # 在「五個全禁」的步站定（B 條件下 = 靠不限制的那一步站定）
     st['A_pstop_sum'] = np.zeros((E, 2))
     c = np.zeros((E, 2, 4), np.int64)        # 逗留計數（每玩家、每圖案）
     prev_blocked = np.zeros((E, 2), bool)    # 上一步選了移動卻留在原地（撞牆或被擋）
@@ -184,6 +187,9 @@ def run(net, pats, ans, start, mode='sample', acts=None, restrict=None, seed=0,
         tg = target_cells(pos)                                  # (E,2,5,2)
         tgd = np.abs(tg[:, :, :, None, :] - pats[:, None, None, :, :]).max(-1)  # (E,2,5,4)
         forbidB = ((tgd <= 1) & trig_k[:, :, None, :]).any(-1)  # (E,2,5)
+        allfB = forbidB.all(-1)                                 # 五個全禁（B 條件下這步不限制）
+        st['B_allforbid'] += allfB
+        st['B_allforbid_onpat'] += allfB & ((cd == 0) & trig_k).any(-1)
         # --- 旁邊（A 用）
         dmin = cd.min(-1)
         beside = (dmin == 1) & act_ok                           # 在某圖案格 8 鄰格內、本身不是圖案格
@@ -219,6 +225,7 @@ def run(net, pats, ans, start, mode='sample', acts=None, restrict=None, seed=0,
         # --- 統計
         st['beside_stop'] += beside & (act == 0)
         st['B_violate'] += act_ok & np.take_along_axis(forbidB, act[..., None], -1)[..., 0]
+        st['B_violate_restrictable'] += act_ok & ~allfB & np.take_along_axis(forbidB, act[..., None], -1)[..., 0]
         if restrict == 'A':
             st['A_active'] += beside
             st['A_blocked_stop'] += beside & (a_free == 0)
@@ -236,6 +243,7 @@ def run(net, pats, ans, start, mode='sample', acts=None, restrict=None, seed=0,
         for k in range(4):
             onpat = np.where((fin == pats[:, None, k]).all(-1), k, onpat)
         newlock = alive[:, None] & ~locked & (eff == 0) & (onpat >= 0)
+        st['B_allforbid_lock'] += newlock & allfB
         prev_blocked = act_ok & (eff > 0) & (fin == pos).all(-1)
         pos = np.where(alive[:, None, None], fin, pos)
         lock_pat = np.where(newlock, onpat, lock_pat)
