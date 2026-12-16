@@ -1,0 +1,876 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Other Half AI 檢視器</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+@font-face{font-family:'Cubic11';src:url(data:font/woff2;base64,d09GMgABAAAAAEu4AA4AAAABh9AAAEtiAAFzdQAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbIBwgBmAAlzQRCAqF1RCF3h4BNgIkA4kWC4dKAAQgBY1eByBbnYdxQNx9LyG3AyjK2W02EiFsHABQyFc2O1DDxgEMDx2XmaqqtwROhlisBnT7fEELd1DPS2FFslMBweo6NByhounkoUwKfexK0fBxbTopGgerNRmG3rv+q8/av6EZHppbmP9+cses+W9coHUb9D6JuPup9U4JE3FZkXsOuLHwHhp6ePpf43dnVr5pE0d8wJPaW1weatFlCYVD0mSafBOSSD/56Vj6O0Db7LZGe1F5uoiEVgwG7oiyDvXOOipOmFiAoBjbvolzHekfxDjyKE384Pl/b/f/iUSatXWK6FEjLAAu16zg4IXfqXpkV8IcMCQF+Ph/m9Yt8HKm6klA9/evQWnkJEKKURYDE5PFQv//vWth4MUFtjFbm9siAUVFn97+9//b1j00WyCdLPj//at9/Sw2m8NBXNRCCCGMEUKYQhhjjDHGLyTjl6q7Z6pDCPzPV6RqIO6nisBeghSklGWS9xxQqG8IHqn+CYS0+k9lOwlaZLbIkwtJ6KFFvlke7+YqxDJcYrwnxykh+Hn3/y1N6c7JZeUquXcZpQBWOgwLCgrA1szfnaf5u9J5VRzdStea7tx0ctG6aOU7l9JhK4+nyKUXlP54aSiAdMT9jFIQC6ABMACHYBj/y0z/TWe4xDfeJtFXkiqKtHvnnmC3p6sEs3ILyJCSJyUfUdXndg/Y3TN4D7vEV2EJvl/4kPveB5nCXKUkVKYoEzz/LfOTbqs1G9LYGRrhzRn5LOH+rb5OmkLWOAa4AK5evap6Ux1G6tFI/+dNARADTuuzgYKGH/re38++QAu6R9Z4WEpdpBghhhCGZAhjSL2v//s+ZK5qglznitvccmxTjNkYMY4hGcIwzPG/yFr9X3js2/P0O86tFWrFTi1QSwghxP75f0zfXz2x3fePrpG+pSIqCiICso0kbUMEKIXdmiIgnQgCFFNPIzLzXbicQsI/HdBB07pOHkZISgS6uldD0mqPv/GSwoY/DUFhhLOS/+C5J1kgUxmUr5fn/Ycg6JMUEAD5HTQDzUSAAgFQS4AAtYQld0G7FArpYrETXGuuaR7YUjXkBxXPou0XDXCRLtp1cwPd+OMqmuBodmW0SlftfLSdbr+76p7QftFa6a/0T/p/QqUjpKEMZE6uMSIXxy/uvZhH5TPOOR/M5UwxU8qUM7OYCNPB/MnqyOrJGs6ArKmsZSwqS85qZP3NusL6wp7IXsReyV7LbmDvYj9lv2S/Y3/itOd05kRz4jkrOTKOnfMySZAUTJYl30q+m/yTG83tyu3B7cUdxQW5ZSkJKfyUv1J7pPZJHS7PTUVSsdRT6Yz0wnRDuj3dm741/SsvmhfLi+cl8Oavebrm7ZqP/Hb86Xw1v4b/hyBWMEUACeSCUoFWYBe4Bf6MmIxPa1et3QrFQz2gRGg+tAqiQmxICOGQB9oDkUKKGy+0CTcKbwnfiMaLAqJjojPiqeIZ4rnifHGh2CKuFYfFOyQxkoGSiZKFErfkX8kJyWcpIG0npYTR4bhQINVI62SzZUtly2X1slOKwYqhCoGiWtGsbK+MSAcrxUpUeS6zMnNH5pWsBfmH7A7Z4woyNzZ3JzwClqqWq/bn9cuz5P2d939+x4JRBcoCBMEQI/IYeYt8Rr6jkeiTwm5FM6/84sjiCbeEYqS4uPhGybh5RQmnxF3SVBIoOVw6uNSNdcAGYUOwsdhijIFJMBirwlqwm9hntUJdqrZrZmqyNb+0UdpWnUT3UvdJ30mv0n8wjjNyTWdM58zpZoFVZn1gbbV1suls5TaXbadtj22/7SLeGY/Au+K98PH4ZFyCw/g/eBg/VaYtq7Ifc8Q6ch2ow+TAHRccdxz3HO8cn9b9W04p71Y+vfyCM9bZzdnHmehc6aQ52c4MZ6HT6MSd653Pna0V1IozFReqJlYV1KA1ZTW3XQwX7vrL9cj1y53ohjxtPOM9VA/dk+P5y3vdv9t/t6Er2YakkFFkLNmX7E8OJGeTPJIEAGAQi+DE2bENGPX7prw8X4PjiePj7yvqhTx58R/+iHEvLxz6q7Ls5aXr/cIfujuTkS37jGD/iwL1gLxPWu6vvj/z7oW77PPi87xzOS3KFmEL1MJrYbUsaRnV0p14R7winhCPibvEfmIX8QfhIQyEnmAQVGI5MZWYQowmRhBtwq1hdbgorAqD4d6hfaFlobGhMaHRoRGhAaHOwbpgRVAXzA8qguJgUpARnBIEAt8DZwLBQEEACvACSwMUGvjFHa5xjlNEBJTIsIlR9Jp3s2g6jRR84AVbGEMPTDBAgw749K5e191qooZKqrbKqYRyiJYoiJiICJ9w8Tc/8xM/cuAa/dMf/dInNWiZxmiYPMg4G24yN2mbspuUTRlNyU2MxgcNrQ1/NMz2P/Lf8x/2b/MH/P/5//R7/Cq/2L/AD9R/q39fX1TPrx9d36vuRl1a3YK62b7Lvou+s75an8tn9aG+tb5UXwfvF+9T72Wv1pvlZXhHePt6e3u7eeNrP9UeqG2uNXueee567nhsHp67k7uj65TL7cJdo13DXDE1Z2v21EiqN1Srq4VV36tWVE2tiqucWzHRaXL2Kb+57tc647rRjn0Ov2OlY5F9SNn9sqv4efwkrsQhfA2ehi+35dgWWPtZfliolrGW0eYn5odmoznR3MMcZTppOmDaamo0LTaeM0LG5cZlxnnGkcZ+xk6GVsNtw16D26A2UPTf9S/0s/UUHabL0mLa7ppKDa5BNdHqciwJG1uytWRLyZiSkUUDC/8stBcaCiPOreg39DJ6ET2P7kNx1IbqUAyVo0I0ER2FvEdeIReQ/khk/vX8ivyE/LH5A/L75F3OO5F3PG9H3lYVqWpWeVQF8B24Ea6DPbAOVsBSWAhz4fnwFBiEe+Vezt2fC+d8zHmXXZlNzVydOUP5Qoko5+xB3zPFeYVXoZSfkTfLDXK9XCgfK/kt7A19hw4Xob/0p/7Qb/pJP+oHvaeXAIF5SJ6juKWLkwQZFL8BePQSXhjillNRT47ghYmumSai0OByEGWNuFijVUJmV2bvaDwYx80RXZtQBQbP6iiK0HxzMWNf5wllo1nCMUzgwoM0nGCxqFSagbS9Z5LErEIZgjWSHSdnJ0aSMAIpsHSQgAMJ4rpoo6koQEwJWtPXifQxQaIONZWEhFtg9cFCHh9wbmPhL5vrpT7qFDCmsGhj6KICl4QZiKYhvnHQ0ayYvMQ5LEU9liIi5sAAYSgDHY7EK6YfxwCavsslx6xSa23yvAz5LaqZCTMVXIcLDApqqACEGsx4uJWi6BxoBBMzMoO3Ss7LQ4FzBxMfhWigA1HqphPU0ExPZwMpsDtBdSKolhECgoHurxhFFvYpevky6TBEyBZPk3UDorj14TQLUgzFAdMZdx6nYhBMd4Lr7fh/HYvBUNMABg7EYq9lmmbKgKbkalXUNNRDAwQTTB1rGicM6YwxKRtNQ5NBz+BmmKZhcOMGVwRNUFNqCiQDVSlBkF0pzTQ1bUOzySJpOnTAoYAkffCBuq40x/MagH4pVaVK90tVKSQQ0N/qBrqbbW+3T+uuPBWM6P7E1Kp9XEuIAaQK2qOkVrOK2l3Rru2Zo52LQ222IRwVx/eoNOwiuqn6wNL36K6dJtnXccUZEUsPP0q7roag9B30llr0GNtKPU0gSeX7XzPFnIPkgz1vEfaDnjpKzkKv919Ues9R+j3lVhqQ+vpernXVlA5flt6Y81t6DY24U9zb0vcA389TsvYzAme7jwvAc9AVMpUSR0k8ow4LPa5rYdXuPh1DmpU51SuGSsJXamNdYQYN/byOMhWsLuRxHbTVNvV58csmtNPSv8AX2835XFdv32y5eFmqZWpyucXSNXKlepm7zLiSTlV5iYaGWB8P7e2koSaXsrJ+lwW/yobM5TxKqI0UdJag+x2o0IVKTPvcvdgOekOltqoom7SB+rzcvoaxaT0eypha3o0gnTMTwY92c2swUyzqpZV0HVEhPa2jnNhI6391x+50Xp1mC1r4CsutSG0myx7ufOM4vTxyr5GDhFasGDPOKBWNouWRTVnhzHstsjciupp1W4zxX7NZw4SQYHfhdDY6IzXMfgv2sXiTZFoh0HOV5j/EiU7OmIu7a/OCZbyxFXE/r9e4zvOtP4yZu1lTxBjxeeRFjhFiHhjgPGZKo8+BXvYp6+coqGMdAOqfS2vJH7mRxDjS6M6PwtDd4lAeHc8ivjUNsnl47mxDrcceGXM931lB/DzZj5rzoXU6uVdmattlcg0y2lgiwj6X0kmfuqRD4oRtK15axet8EK+py2smN23sz98IIpglxEYPoniF/8CpHzbfK82lJVrBDJNt3hAlhOoRwx59CwS+x1g3NDJlKVIhf5ULK760gqSsuK41fv6waVYiBEcQ72bdqalbFkcEIt6YulWOCEWQAcOCZRvINIfDKvTMmkgQPepOko0kFV+/F10c5aprnjIBN/AcFoaqVBkmH92CA9TRWu5essOH/hDfkk3IBkViEcq1/rQctM6Iy3rpap9mRjz8siwGqxoxe3i6xBAD/uj6dWZsmrp+WmVuxirz+0xQXwPT5xkWL4VmHP86a90tXf4oSdXnSJZ0TI2PPfGu+na1WH6soambNPu4eXWmzqUO/2rvTmve4+pie9I7TRnRaTlIdNtf6TyegpiM521HcQn46Kc61kXq0qHJYnAoSFJpYf+EoXcDjq7HSiO7IZIazZhdLW9EzqrbThEmWRZH/lTgJAfxd/Zl6ddRvaR2mRg/4h83PupXveW+iBv0UnBv/qZmBi/bktIvQzdH1Gs9Scvsq9iH7c8zxT9sEUbfY2H0s+FriWL1AO/ai11JP8dVK/txhG3eUTXX5xHBNaKOLwfxMu22Zd7Hwr1MsUH7CDvG4ojQUiltd6qLm4g4X6NP4JJQszpe80tHKFRdZHuXxRGKd47IOLiSY9+lJ8ZrUN4SXKY3njKWsF29O8mUXUMOqfvrnFfq6P8tqmtv7w4RPMLl0ccuqBy/xsOhN5dMUl8jb/Tf+2Qqcc0a3CJtpMJmqW7MRp5G5dw8WIsU2Rku6X8QBvwE8AqnVIuHnbh0qw8pwbyLHIQcmeaAR/S+6bC6Q5AOCcgTKm2fIuB0OLZ9arL36WzvJxdpO4KDAtKibyOMfqZ8kvTnDGOADB62/jk+x70yjr8+opu85f/2G4e1CWnfOt28tz+6dfdqopsSx9JeOtHbtVniVBG0fmzXFvLfgURavJ+xk0x7kMq2ePUAl/ZwqZI151ijdp3XvUqgNLLXM0d+4bmkkNV+sbQMnn0LvmtnbPKhyVJRiELwCsYaa7OsWtnKSLJWihKFEKyBEMBKDkhw7DLtknib4qxCn0gkEwmtTZnvbp+1lxjkpEoVlxVF7wGLPHmRXku105W2SdPo0BdE/YNyeWkAUbHwu+asiDUHCgBy66NqsqgoC89CkQJmqRUJvrFDW3zyH7/PfWXBh1CZ+9aoQzx4+1NUlP7xZSHPWwi/Rqq55SqqemISKZLQ7hCTyxjJ8pCyrChUQrhCZbY9pZKKfOkRml8dHOdoGT9SzCKWgleW1aoEbfwMynGnTOZU/vZ8qifjg/FfttjOVmitoOfU1lLEtnj1T6U9HjluF/Ic2O62QbXgL5fNEAxZFytzZg1m9dSHdwrKCnCHHMcW2qi05rE/K/of3yl3gUZNEdYCFZgiqiyQ3tsKP9OhQUX9uKIWThWZetlqkXNOlRacmn4HyqKabDuORBCw8sgiblNRLFg+GzeSx5iLd3zwVsVWO5geE5NlHjxD4IEefGYA1P+0+IW2oBQti2WqNubuqYyZn0+1zQssnKGs5kN6a0V58PFj7ubKdTnfjYQd8xYQhQUP8eGyTrJ0LbxoFDSVMUaQUygjuPAU0sA7LmQgCeITN1FRL9HrpaLVN4/f/kb53wWfbQEss/ekKI/5HNFUilk5BlrmmaUko+hUZfDAY+zj63N/RVuOHPuWVk0eivy0StQOf6Gjbzzz8KbFEFwkUoYRR7nvXk5jNRnk9qnw+mw8eGdh44LRbzuz6uaOa8WiaIz7lTwrtty2w5AQQjLCxpwLyuiZzhZThp9HLmZstjppIjVPcbMcnKFsfFGlEGFtd57nyBradlY+r5pIkjnAkOLOckaPrJvyYn6iqz8gyz90evacCS1DXwKEx+wrMOv3zbXPXeXXnVkrs+f5UunKubfPnrVtWCvszUN3hL497E1WFFT+bsX/hWttZO1/lxS+MUbZm4IBxxuGmfzuxX6V8MeXnb9K/meLVWjKZIb2oOJ67ANFlf+dXC+VeWf2JjNl4tX2MPJWZKJyFc11Ecuup/lH140rjbu1fSuC8Kr8CeS0AIdxaHRJsaobsXIuHuwMVbF9DeCcCns1b/GZdA4LJHBpv/7DiUCvWFZVM/xzZ5VyX9fBhLxqvPLMtyGS5JQTOAHcr5ACsGH1x+NIx7I0ntwSmHcxlf+wMwYj3OPKoANQ41E3sHJgj7PR5ekv01XErwWqHqk/GjICvU5wp97kSeP3UICcigeTRDc4a+lTFts+QSAYmz/Zjos0VaNWb8QxP4AjrymYv4i+0TeUdb64eCs2rlbuRR2nS0tI3NdLsj8Xj3/LUK0NeY9091NR2k6anpn+3/20c07GPwpz5t24ZF6NIRU6Qn3SpOX1k1xzPgW8V9jra+3ZhNfl48X4lr8armB1WmkgvnjTd0fvekPJ5e2m+Pw//G48795uqO3mLzZaINF2TfNHCuVYDkLuGMKiBsBbYRcOIK9SBaxWgSlPk/uHmGLt1CG74AwaU7aBP86j44vCGv18gzJDfbeUcP3WdqEXaAcyIQY0Y3ykkeTJ2SgKg6smd5DJlcaDk8FcP682ClzCh4bXi/XEnGX/sDtKEtzM71+R/OBTWwXCxNYJr54yC4Dz6sYBQsCXZyY8tMEeK/A+EeufP0ybGW7UX5t/z3hTXxXga/uN976ubfk6Wx4XY6foYc7IviPBLFUKN/ozd3GcfuXXRNliUZm3RegAlG8O3y+3nevDP46CGnzjwKbS39RSZnd/sQC3eIwDiC0+vZWgBzG15b8r6YcR+sSZy0PN8k3fd4ECpk4rQ5fVpx6CY4ZrVyB/81jXlDU7tppY6h2AzhyLt2BxMDySy8De4aZ/q+MIJ1e5XYdqXEqxnQM3QOmyvcOJFK52iG3fvWVu3kuzdJ2ztS3C2ZohvJBjYY+zX2oc0ixSQIgAtUr1xmG/zm7dQhU4HZRd0bnt90Bj7B0HyEowZj95IxdQvN2VTwPY6z4KseNoMLJYvzm2usd5IxFuSytb6KxUuQNgxN0J0YA6lkza6bNSupPVUdHFoIbCK8iRo6XDPI2vqx8r/yTQLRXBrP5JBxYWmL1nFy+KpNtulTQdPHS9WG6+LOtlJPWkqA5HAX3bkYK3cT1H/8xmnmYH5JvgT/JdLlbXB6Kku3Xjt4Oynir1iEOKS3+x4g69o6QXl6vGsovF53/ZOYtfIS0EUwtb/N23VNhcvm6tRaOo4XawWd6AlB5wThzgjPCC/h79USmXbBWXONfwpnFqw1qKkXRHAe35T41xTgF0dtYN4Aqp184Qldz13TBNwtdfGvAca/ld7FzWZZxD+yBovDSjzr9KJ6NWuBoJn46sUeT86wVpgYPiLoCtLoc8285Q5G9hIgZpwPg7HzAuwuLTkbwRoA2teGx+u1bgE+d52hV9Cg+M4oAfdCMBZpH0Q8PqfSm8en9ZmTTx0yXvUHzDZrrSFz2mSIO6uZs8hL7xLduqRqH9ni28/jC7JBvgC8QH7WqFxdUr4XjCgo4K4Chb8VcbmznuAuT1u63mbrieP/l0v99giFVvxChhF5MLZ7fpSJTvTAIc3fZrVJrd7R9FKtS1H346Netg983dUog5jr/2IShQg1oe5H/zDkNRGEWxiY0zp4SEcaxNqxJ5Vz2thBmAEY+SXAjP1SnNw7UNmjdWtgpkI3WSFKm74Pb8gNxOJPDbfcDm7g06EvdyA16TQC0v+WZp0a8V898MUi8gya6GYV/IIW2dtZ/gBZ7AD5/GBeBhrEVnKLAfZmq/tAnn2x0yVcyZ1gQVBvZz31+Dv6Sh3uNrpWV38l+oRedGf/kEE+ye8qJH0wkxzsrtqjSU905grKhcD6Op1ilLoLctFYi0BtM85NM/9Qc8bo3fdWr8/+qUOzbAjacyy6SjiFQ/TvW23IeNgLD8RwX2S5wOe82PQk99kq5x58o7rOCG6inbU1lQcmjpXb6a8uJ8Btqo/CCQQ+sfWH9Nw5DN3l4n9nEFDPcd7j8jGUON8TSMzRia375XcJ3JaVyUg1JSJBrezItNKZ5Am0p4FjNseemPHSchD7qf1uLRKfk0+1CPgt51WbEPf71+GG3LOjt66nv7XCYTFcQBWe8D3a3srdGv1bvdzlvdQleuL0Cb/pHBCz8uJfy4W9grfrRfYlBOD5BB27428sETR1937UeCT952huntWYQgoXl3ehpqukNJdePuGFuXTzNCycxcDkvRoi/cU9hPF/TctVkx9r4idRRzw6VRZ0d8ueZB7WnX9FYcHlPTfVoBaEbtz0GavkqZt4MPnIYP812Td7kiL/KpVv4UVXFS2EAuRTCL6SNVT0Hxd3TgCiEwiLw9TRrXaY2AKVvp7VxwmPO1QtN3w4UHbkkmvlVhqzIpmuUbMWGP5l4+2aQCs1e1tZ0QhBdzKeBaZIEVId9Uy52vHltOSKBZJ1lwg6YExbbeIWPk2ipdUk++Zcja0Qs36M2/BlhFvNHhnueReaB0ng7O/asfJ5YfL90d/I9F3bRGJkk+/h/JKHcmBdO3G3LhhBs/cHge9O+IcvVx/cQtBcF1Ld35DGgXCYTi2jknbWM4ycu++jZZwxNcU6FW21SN+38RuSa9l8mgRGFCeZXEFtLwAOzGaO9asese/B/4oIMUZ579levnZTk6qfS2jqa+riY4dfw5wbs9NV2RWWmkEOnxActeLFKvtwYWPxcPAjwPv5KfEHFHdAJ1NyLiQL6Appw2IHXPAajq/AF+cCMKKy4fxKWRRq7o2J3oPY3XYQNa/SSGv0YN+sezymB/rjB4yfInHQ+mYy8ddmjgEOhYxW82B3R5dTuWnAdWDrk9O8nn3gxt3n8qGfAlqgUpa1N0ew5vlZ0mVtyprBgRFnwP8KhAqSgWt7pbPJNZfjb1RbEaP+PaGKBlr9RHzpS626MSJ+QrfAZRD4ruwMzJ2haODT+78AOiFgVjxD3M5jefZ8rCX8Xm6ZrVxn1N7Xk01CrEtZQ8kkfSp3OpD47EtJ85BqqBOMRgOwYrCD3GbL1aqYRUzaStKcXbNaqUnx8Nzh6NIUQ4zczxsCsudtHTfXEMg3kzeye+tpx+57ENOI16sEkcfyl6OQpk6b1+gUT8PNkhuNwzMOxRCrmJDgSgI6R64Fi9hUEK5bq0Tniuk8BTvuWlUuh/d3woXOayXW1/vPt38lTi4406fE+Z/a4w9yc/RMd9mf7tNSZRwrAHaj8cjsoYTjvipmPAR16uMLtXpVxzlyEf4z0CDXjRikx3Fvd+5CZxDswY/xd7XEWSH0q5oJqePzaiI2QjEacV4t1jEWpEFMm0KE4HBzbHf8aHnC8XeI3NGACvT1QnGo1tbpOi+ExNNaimL53CHLwBDgQmy3jgpHC3++p8t7Q/1YhDpVTfktoOdc489sN37Sn8eQh0OJTc2hV4rioh8vszFSUvjCzzDMLL/LUyjrOM2D1vWY7Wrrt2K7pUmb3eYB2GAuEQ5Ak3NnW9e7axKEDcU7AoC4wwrMVswCYTdMIjBSnFs3Ne84qFbOJ1ihE/5A2S/DDa5Rajq8Nh7mrX+s0r6yAkqvMxrv/W8UVi0NKGWhx01kSMnSUn0sUtnO0IzlcXTBof9FQ9YEMS9VpBID8+9DVA8mvF3Lyi5hRi3dINNAFHxIeuuNtX1grfQo0blu3Nb7iyreImOLtShG9oMyEmufSX+a8xYxY5BvC7LGm5SBXcT95R0+K5N7i9RvlWGUQlJrlg3KZKSFdvtSLxMGtum9X32skD4Kt3p17MUpcjhxL9lkOVs1F9ZX2IfceK4na492dHDgtG+goBscfQp3Bobo4u29oJb7ibMgvavOnKakzRgWC5eZoPfE7vpTyUhA9Gicq292+8pX4YVwRugmpeU9yZFh/EpFawzpKUZH1rYxIo+JfoqS86SCOPNaZlwk4MBlbzeFAyZfNiAT+Tn9+KvV+BaDnRlLqbkl9TTiOBqngHJndvSgHB017LjnhDsqfUN/knmOPqEoQm7ojRxiVMUh8x1LbVJIO+c+jIYDvTOKvOrf5sgQbQmbAqiqSv2dXcek3SSDPda+icQd6FzQBQ//RK4J4Zf/X01Sub4hvyzSQKdyngzHA0+pCOfEIn1tewGEr1svdJP5fZsnJrNSamlIwpMLcnb/yIXjiOuwgVTsmUvRfT869rJonQ4ryrkUYl9euGsQemGiDwYXTVS0BczP+Qli4bkbtSYcDdxkzW2600Bvs3KSPygjFFBUXtbjx2CoEd+BrrCSunedVXGInjkRLpwFW0tH7p0pps1K/TX5ybOl/+uxgmWMIdkjPOhlpIL8WIYEb7Jo3JWABokCFj1xUi/GiYqG1LTH933tLYgtxmTav3qTMoHxTkAHG9S0lNqs9IBNIE7Fji+kP072as82UPTioqaWdptmtlMgPBU5AZpXWmVN/9mMo0PkUv1hguuChZ8oJ1UyZJr0K/kuYQyMoLZlRxKBU1tZ4lIfwM9s0chIbxJ5WRKQk5PAsR8TAtdxTBg2CaOzyF/N4F9Y0dZk9+tdvdUUQsd+c0RgI6QV6oKaD6he4dvrl1s9Bu/dK4D83wcqpeQlWrWwJTAj3QEWkM/bw2VP92T88Id/IqmMnSyLVlmQJ5w8U6HRcXgTjhDszkPVJhXeTkTOOO2f2zZZqMdWqTz641S0yaQnR0pBM0FFKP5szS6TABCzh4lsYKRUgz2sn/wbJRcYurpjuNo0lviEKcBmwm5s12o6DmrsAHLAaBSF1yIhB8swidgHBctygHSma3WeXNYrXdcfGK0dHTryEB2/aSoKxtvvYgiIjtMIMyVNhL3PJsyyI/xFRE1dd7FfN2gDjZYTGUyae3dNrCh5EooYMJU51RO5tZdkICXEfoJ5YuLs27DyDYtfv/ASbon4LaCJpmbsNyttNguT32pksGZgB/uimY7dKvhcVfr8lMY84/Ggl/QsB/jnnAtkmwt14EgrHLPxjaH1xTGxr4kGKzOL9HOJox707HbmlpY9Ly1lnGDPoFnaqx89OiIXISY7FITGt3qfWJSOynDtggzqtdOUxrw93EJzlsXNXmZJNYIC+VC2N3+ZCJ9vQedcrVbXXxIly/6ys5zYjodSdJ2awZ10hpYWw/r+rfnlYv/wOF5oUyM0ZONU2ygZMYLM9I8/ArJEM4WiFZosB3ucaUBil8TVO3wa2uEKb9bCCJt5OZss7uxb48VJmHhwvKdai1QS1fIuvpgnIp3tCaDmg+xMScd1p5T8mS1eKkRKVxR6H7+zb9lNzaIIxezLZT1m4O9SVDofPv+L1AjAvyREujs5XvLLXrYBz9cI8GDCZVqZM2njvePJxuSMFbeBTPZm7zUFoX7mqUmWV2fAESwc/81Irl+PxmE63eYD8ROTotb4gPcH7DtqdUCgjTpUCucYK1x8RkBRAZVqR23H8KsFoKgjjU8YjJYtgNucpNKtIKptSO3f8r1uFzLXj2xfDZ9SYetGMJThz9tjAdt1OQDWxJRDoIcJ6TiJ1xZVAI7cYhHdegi1LUFR28qo8g+4nv4LcqipJDvpbDCh/crLC7uziWInuYOR7d5HRSg5vn84xD5VdOM9DnXWS0o+fJmnMcsKrVD7Xo/MJ5yfPFOAxwz5tDjysMdB+mPzKsz+Y5TecmDAIgrNH6LAwrZUUQ9axOW+5jzRrzpBUcVLHvYAIDyojmXNA4KGMJeik/xNivQGF2K0Rfg+obO6AwqxOn0ZnK6aGxF7M9eepActd4f14DEOlORzn4qgCOnwH43UREnECQkcC3OBvBA3wplYtty6AdvK1wSzNhau8Xi08RvVENHHLWH8sPM+lj0DIV8ScXso+6BKGcKb8CiKHfYRU7aORYUkuCT5xvAvNjeYJDoTNcdZAlkbtUKXAn4asaIEStE/NwZ8qqcRJ8lhByLeGEvnW/qyuOZraTxMc5LJiaT/7CYJoW6djPqCy6ukozFAJTMLdWiA2TetqDvzsLVm62u+soHQ4FIWx6YvAgN0CRHaFHvPbrnZIO44zfR1j3XU8Y0JEodzI3AJCe1Vm+Sf740fBesg4Ox3Hi1bn02c9Rfg/Q8agtsxiv0FXutoDErJnUkxgWganY6L7NwAIhDyiILCzg0GaFGCYqOlzhqSA2rpRtFJdxff8KFYQJFG2+7bQVC2lf89nVhFoxmAqyibOC7GSTSnwJUVe/1vHYkI+6B/ryMxSmQZ22MF3vCeXhL4O5aWaLP5XJKTBVEDjy9lC9DI37r6OVKMkrKB8gj/q9UYkx9ywLuHAu+OdzgBLJfwdr7rVM88uyGhkBlBgrJhiD6ziZ1vXeddlf58MhF5eVApAvNemyKDddH8VG4yycUGFXLoB3ecAeAfGFVvN7DjpVZ4IV06Mt6L4m5HBbgQG8ocw9OtI3RJXmcIGdvzqLEkk82GUEfrriXKK2+0osPlsR3fQTjQrP4Y7sGPmi8sDlUnBMQRO3DJ/z8tV9ynvfXR6bA3HlTAEz7I9+Joo1mcraH7/Wt6kzWnWRAmwKOU+yhZ8E/BSsyU/1rNVZjmpsFs8M0S1mFAcsZsaTdep4yv+fqFroTep/8vcmXdAjDrnAJJVuo8eoioPVHkGYvRJl1D6e7I3gO9xC9AuYo3XSl13BzHUyuUT4hOcUn+zjLiHC2F7b+v4J0U5vvhaCCRtYeQ0ToQXstyG4qMtmVH4nBrmLON9EFFgnhQlg/pZ7euYGeYJwJf8H44+1iLBF0kRm91228f8NqVXjO6l9P+G6D2aLN4Y8ddzZ4iNOQD9IVrNOuMq+wDT4HQ+1qd0Jf22Zl7C9+YXAusQ5k3tcO1Iqtf35z4VYYDYE3CpG5nMsxPv1QlLUWjrWLrt95DQ75h8li99UGkBGpm5zJ4W9xNOpFkSCOymPpcm1SCWQwXbVUz2HCdXmAIuXhUPb7yNEXHbIyKgNxsYf9v6+05aSZOSHQLlQW7WUfBwWj0fZMSrN+KqY8XkFp+K/ajAL6E9CBhOROqM7YOBluxX6tS2t1iYyRVZ5ZbNyb3RYZ5iCqTZ5fB4ZTXILsND2uxPDIsjP7S/+r6t0BOUFQj0o6n8eDAJNo3PyBXkG9gKYB1ArGo1AzA2nAdWfm5THQGoaPyDxkoOSyxe67KqYXQkr5d5n3w5lUR3NkpUGjyA3ijVJa20DQ45TrjBfaVkyd7gelhOF2LWFFl1DUQRMgrjig8IY+OjGcI8ERXbrEOKGgteZve9LFT1ceYrHWaflEi9xbD7myewwxmxcrKHI1DUNVWDlLFNhHIZ4UbXRWxNF4pFFcLbFHFluZ85XmShHiEq6pYzdBYQkrKnv6ZDyfXmoVXk4sHnwgwlLoEQYqETfcO7uiKIOqYD3X15XirJ6/UB4d92s5ZEnj3JiDEJzAc5kOzWSjbv4BBclZgeU23/FNs1SaaLm+7jPhvKaowGm8N+C5dpSKLVJXffdRW5ijI7xZe6JRDfHE4tUDuNHGLsvFqAXq1DN0jA+yPMRiSLiWpppwPLftlp7rXgTawZboTJglmpC6OapFUq/GJxoIA1MvmsKDgoyI8OHEDyK0RE98O+5Pjvi7BG4B4v56mZoAmAYsrpO/BzSDwpUGKfV1DkZhsKt3XIvkWcY2sg0QrAOQ0W/DX5BujoiwOgalvIXsoqi2CHdh+BFBG9IWUIRsxR3T+pQ4P1gYMMa3BVDHxrN4FIEhevl7K1kr9eQ4pA24M5lyipxOOQNtDd1khwc/xxCQd9dvKoe3yu8SWHmfgTWF3kXPqu9rV/CureYnZRP9z57R3YEfyMxhDfgsMFdlj94FgAm7hNhxzJuHYm6KcHQ8Pcmyth4K3Li+gy4+oX5DXd1F8ETxaKd//Z1UI65f83LHQCaJqXcQDF5HHmYXlpcD0ssGLjdHlzGhGE4V8g3gdtGIPkZAlABUQFSiK7wmQlYLBmB3wfJeu0ioNhVA1GN/tiUw6BV0phABDv18G4jodhh+KrtYJ0kULD9gR3wflzEaDTfSOasZmDfK1xV2dDako+9a1LRuI4i0J2zKVRjm8mdSbAkqi0d8dIcBtxNCqo/KQpyB8E6h+2pGzOzcRNqmHRYljISQwUinYv/yA7JBGCLulyZhOc4UQN/fJ6ZEE51rgTwxiStYWpOrwiSOfz3XrumCI6XP/pGuWyvy8fFwwaMz9t907Yf3CR/soJHaG9R/B83Yga4p2/H0Z2nmHb/q/N4diXmFg4oiZJDO/EtZnFDxIn51n29kPbQ4iwKchwQdThgBMVZ5v1tQiby6b6t/jWQEGgH0VrvEvn7yRvGydQh54WsYCECuYpBlRTQ8eV9n9dUAIdkUcUR9f/djc/o5T55jcSzGI5NonPF5b3q5XUyBcGW7qsPZX0NQQXnhaO4XA8S0IEuoT9x/pSSBkYj2rdGAQAzzeesmfIx8c2myse8Nt8swbNWSya53oI5pmVj3a5C+MAtXS4gp4uprkgjI9w6D1SB8AA2OGA8pckyyOQ7wYI7GQwd6Eor+kwkSCdX3Us1GNUqFR+4fhRDXf3GmWQJUPu8L3qwpZi/ZEi/bDny1EAjEl6PhvE/W106M31TIYiOt58vpaBCuyZmKxW3oeNw5wT2qdn2V0S6Tj+5V2wUA0JlMlq7tUkAk93pAihbc0gv1KVzS5JaMNONhDbnwrcpJQoPq0sc4wuz9HeBAAx68bZ+uWbUtL5Mj4cdUAm821+djjnjZiKNr9Aa/xsZIi0qUAUS33ANUCvS+cjc36AeKvhvZG1DpXdAQDD41T0zq5l0NfbY9G6jBMx6KlEj7IwnCTF4NaC918bAyzfO5po4KAHozmXwyQoTd7ucWMKr0HiW9I39Fu9HSkG4oWeHVzw/FRFEJx+Z4sC9SNQZcFQAbp2rrGi1C/nj0qFjk6LGhGbphyBiU23XOMdTjrWLL1Dm39nIWOXcx+Yr34tpt2Nfp5zHx6trX75yGUh4ssGY0icjne7Zm4wAfJ5FsUK/ubZIgUiniEn36aL7FHYBqyApnXLGNMUz+8+15ljzWynxOyWJEQ5XM0cGfdmEZGoy3NpJ6+1K89OWiNY8qxNbN0951WVsWMMFjvpVG5XKQnBvA2Qk8nLu5vzK0XhhgJdPxvKXVtSv/4qhEOej5DJvXOKoZOOiGYE4Ek9NGGeGIYqrctbOX/QhuynXmhWDbCBLENkyg38C5LBq23QojWuWV5BxpT3RtzYa/RJ1ZajRKRZt/87PA9/e+z9Uogj6GlBqOyhm8ccnXFq5GNlZ8cjG7KedaDIzKGgZ7ZyUr8bL+3QC4SvIzCprS6fL0lzotDJuNYwMvkIYQFxU6Mp1+toAVqqH6rda1GPaRGTURQesh3aKVhe6QDErCyqLiJgcUhCGcJfaxO0WFRH+KY1xUW1oMDV42uHouYjAqCMX0UNKjfuVfWZZ9hWGQmsdTjJ48ziMUmeuX5YqgwI7sNdPcWkB7hubdn681IEsHCegFcJoDFbiPIFHLLN9n6OLOdbtxBzvy+zxmKevcoH+TH1BniSJhkmfbhmuukhwBM+8zIziY0ep4wg/zFQgPheLffUs1v9nCoX86o4w9kzQepebwhr2x2KQDTDCwRGWFXyqxV54H4pfTM4fi9daaYlffQy8yaDnagmKVQ8JMAalX1OWdRzfS4UgeMSgaR5OzfZzsW7rrgXPnsXIt/aFzG/xroUydZTQLrWV39bAs7/Q1kTbgYP8lcYMZVqG2Aaxl3kCy79CDMPmjrR76XZQWnqjr6wM/aLCURwAOc0tl6MgPqk9Csd5fbfQovaL/tGvFHYMADQcX8D4/K/PVxhRMyGt8H4vyAPSE7HlIFppThf0xvdI4tc2WcGvC6CShMbI3BkNaXcV/2Xkrt3OLgAD4kGwciDqS4nk/aSQUzcmXLB+5vqB/PrNjMZ6DRJG5916bq3kWmSGJFk+tr62820PMb2Aksr5unLMZruLjHX+L8Wbru1KRa7H6uSUaoAL3WuektwwMAULKpykNrEBDO5yKt2lvcOuhEIeMPX8NbuvAkOU71onMsvnxsjqvNe7babudK/PAX2k3W+3C+WRFyT3Az/PN4qTDb5lKEtBRONZq6wgko8NJKMr+2tj+K48n9layfuhTA26FdxOyNO+hn9ea31SmXpapT02UFSfm91dURJRMBOx20a/O3J2tY3khySPkrQmzbPBjnfbsGLhMrPy4RoXMxRBzhw/OvtAdNYivh/dYv+6OV6p9nkIS1rbBuUyaoCtREb5eaQ4Xj5oO7ohvlJUN8AYZwpWEKCESLDzJmkNExz69dr5jPrOv4rY2cJFoqIrKr22tDPNrHZLeQ8aX1xWBvW0nQb+aag2E8rYEErbsswe9uTL3islOQlzRLcao6kSbdxgrHJLH7JIlIZZXj9Y9cJ8NyjIFZT97AbDchwZvsgYvpGVI0G14gJ94/v6B8TxiOo9Bd1NSSKsGS8/JzExTjMeqeM11Ul80B6TmPci+VYSyUNbPVCSJNG9oqF29yIP+iattDHmP2JSbCotb2tM2PGhLqDhieu71lJE7I4ZMCh/k9Y1EVBsClYYPy9RfCHSoYj5sXaiyulEX65trs6L1BJMYb+KF8yMWXs0MYnaZTE7oTBi1pU+J6xNyj0lVyfkiEuI+OuZS9/maKm4yH3OhL1l+iTJruqmSpx9alE4WL126nZR1j29hCHkRQoD0ZXSa4th0dW9OsJkQFxtgYGepEntoVqMIMpjIx7X4gs8si4DhcdApGk0XBBtRlW06cqk2DE11Dtim+WrAt3IFle2F9lPiWoCkurHpeYMKDK2icnZnWHyENh2y682xzhLKI4XdKaU9PySPCRJbISUPkU5wkGMw6qLM2wZ4R0Q1mSGst+lAlxZLQWaLl3GHRoB0WB9N2ybdsAwhLOC8dsM+1aj8shyR/rZDnpROr3R7abICFnllbUxVBhb0hzjFDjrLOlDxiJFnoYRSyF8H1YaKCT1E3AK1RcT5MBLeYXNjrr2HKtFaYGciriMCREWWOzCBHH37xbwYiKYAbmxzA5UDWsoB4sEbEqJYuyiH0fgD58RHHB4Q3+JWIstjU+GS6K0JZ9fXyXlK2oA95tGgTpKX1TYdrgnNDUqSNxl5ooTa1ZW/Z9CU03jbJN0s3eOvV2z2L9OA0touLJdE4/7Y5/PPw3+WbWr4gSwNdQXNguk8tLoDRucvk//zGdXDKr+f7OxqfhCxiiYbQb7JKwvBnNcG9ThmC3IO+w6jbGWJOrfJaKdmJVMSLyZIRL1WzJcRN5Va3Fu1Dgcag142yYwe9e+rAJ2pk8sMxvSJKHNjb/nKRU+9ZNm5VcLtlV2ecpOl8rTJdjW+4e8RRVFTBrgeVSI0begFOSvqdxlvNYYKLX15d3XqFHf/eUxlTUypmAOakZhA7KfXscuPh97lXVGt+Mn9+JBYpNUkMiBprtpwGi8i62tpQrG7mjvmiK+afKWLLvh1JYDU4iqNsuQbW8UNl0f08BQbWg7QHU5UptEyjk0AJ2tKeotiIrEx6CcZU+qxLB8CTHeNz4RAPFqvvWTvR6TMHkoKThgsZsHjpmcGHBXZuswTa6oo9mE6sGQqEdPiKbqRYdE8i3ZZR+yDRIMmWAwAVz+TURYmvzul+sY6JqUrcYikNkb6ye+FB3OA/ANCA1ACK43iX2vJZmMYiLWd8wDyXIqlZSajs/QdSbkDCHhPMVIqLAKoTFePXuerk1bGcItDjOs2Wn5FDFxH66nAbOdGsTVEUPh2clSfFmSdpj3pGEkabiGrNzNVfIJ0/LZspw8yf2bKOXciDRt8PAAGHKRsNJEAEBFW8LXpT0a8yDcDTeclrbmIxMonKtqcyzCrRfNPDt+OfcGVPD5m+tm4DF3a0uwhpB5ptiVy+VR3OwUQHw4MbPkZ1N8p2aSrYzT7H3oKO6Ckm+LWVsdxQfPdEjGaho839KHad68ef9A8umv193Y2xAfQYP6I7u1nb7lgY0RJnPZ6gWaiR+Yk+ptLdwYai510wV9Tk+RmZH0IHfQwyltyHB2Pr1uw+R0f0EkDqfFE7ROGuYFxuNU5UGkPWC1HxK4MpFs2k0dfvfrewe4ObADmZTzgTDnQOy4Z3FngnJDAvJsNq/klLwTUsrVZHrUEmH1RzZjy5pNvsNsVQT7ycEI0VNeMxGTtsNEzpLN+Er23dpFoH32iKNLxzPtkC8p9WVRaJynbIfopKXOdL/hFi3eSDh3F9AyYX19wJvIUL6O/OUro6HD39clrlvKkjfsbUYqWB9ZS+mStfcveS19RItUxP0nd5Jm+hy+VnmJYYuTilZLDLqm+DwDt/r1X0H61uTXf7qia8fgp9yd3rLEqXGLQvuh0Lk7R25OYNcF/4TyKRs+ivyjfK+9d8duwFJ9bA3AoGdk/Z4ReGJ+X7zmX67T9Puj8Basy1rx0csE7gRaLR/99Jc9/KCUiddbitSTBa6OA6q2hHkzjhL9ovcjVAeOfKCr2r1Zr3l/tPzZ3qaYaCGee/1U8qLD2KO6A4X7RxYFaBVe96rT8g/DXkCNMQnmm9+8dJ55r84n7EYshrfpNXj5nv7nOoSTvi+7njqXw99GwpljtOLW4Xr2Kl7xLw937M+Gi35iaAniLM68eTiHyhb/LaLaIbWU4YEEQcrDNIAAL83cuclS/qFYfw6HFY+3aOrr5Y69Rax3LiieBbeUJeehiMW79G85wJwtqffX8gsBb+1KzGhl/Tka7BhccmZUgzbUxooJNts6rDub9ZCvfxhQ6aH9h+ge8PGIS+bAx1WBrp5GPf0TrsP6gcGAE9dkTPUybo7C/9++CimlI+ljRE6dV62BpZd+RzX84Bv3GY9+r72KD/BjDYwVIwlOfioPypnn4jngL0DLJbGa4kqxbIqfZfdVW2wPZimKcH3Vdz0NFqTMGItPMLM1SAPiAcs21VIUBtKEPFiq4MZn8jASq9d7ZBmiJ2DC3/TLzGs5KQnV8D4FdAgWwJhaTFPVMq3VvehrGpQUztR1uxuqn6xDMWeuqOa6xhPWNuQGRTJe82vZ+kMnKyq81VflwcnzwsBP7KftPg5gol7QBzDwrrpyKowaGAlrPZOycbaJR+4YGtdG3z06kQfFZTUALQ25Xr58zUPV+loC9aV2vAnIm3IB5Atb+CG5BTF+/O1/34bE/NWnterimZXctfowA1QPd3fzo90OtCy0cbnIYEi7sWLrh9dgOD58RGdCbu8+1/Py4wZvPVduPe+qXYE36iBSL0ee6aDOgOCf7qXQ7dSS0WEpVq9eHJ83VfvkYa/Rylpp7fY1rpvElgsZq0TUzW5pXyYmuzaOj/0rz7UGEoquUZXbw45rxm2/yS6w+uobBOx1FuWQeFxamXfY/1XZaxxk2SW687Rr6MMR/rFPGGjsOy24hDdwdnizy1AMVXkjVeBqQcTUWJ9IN0R+K1fusOYx8fSR7AFA+8yHuoRCb9uRcs3e2INZctq0u0qHoLSHTeXV/mdvUJS8nAE+iY3/ZK4JtGSLep6pD3A2t0NoDxCplPqfItvWsyKQwsNv4TBpThWxMCg7oyqXAqu7hjF6mkDgDBktm/NUvZW7WB46f6YhulUGjdYa3g95wcglE3oW5jcUV6G8tpLY/ojf4fOmu4a0uouH6Yim1Xkkb3Phf34e4BNLgZpWnRQLfIlC3j5w8MOmgPfElfgQ7/JV2nykV1KmhfQtE3ZwGwP4Dbh3/CqCyVo8LMdiLMXaRmdZo2KQwJR4NQgjHRyc/h/vSOtOD3RkCJYBSArhVIJTtxC+GnZV/5SXlE4+ERfTVd1VsOZt83saj13IJ6GND2/G1J0gjZE9+jzRB4HS7sJ2VFp5WvjJt/+5SIWme9BQsnjIe0I0gHhdAZPMH/Q0gXlzS3h9s5I0vvIsAzvuDuUj3fpt85VW4zveNvT6cL8k0PcncRWCyCmEnHe26zllLaoc3mQjQvwyJUBYVGrpPoarzvXi1UXTtWtmN6IyNTD5EcgbuCPiTrn+br1sL5jkLoPQGRy6u/vL+y8BWQW8zVjoctC+VICQxwYpuq9NJtvuxgkATnx7kRZdetZHVO8qmDqwSmC0R2MtBOC++AIsMTItFQ107xWKjLMCaUQgrD4NiSL5mKrpMXtI5c2+Osv9hd0lV5YaP8kxOTX0GBbgNczST7lSwOJQ4eFMWOcIJk/j2ly5TjGV14OemElG6aMYA2j9N9kujTYPqWh4wrdf/pf1AC26SekaChS+zp2OgWaWs/NMxRFr4nPK15Zl2nn3wQFSLMeKU08EyygKo5uVwmhoxqRi0tJAd1c4HI1oyaE1G7P9WAzpYrXUpbLSzBSNR04Gm2ucEQEszcCPLn4yn2srNk+ZMjJWderMOqlASexUbIRI0+WJRzOg0aYrNKoU69sGVSzCTYyq+/DysULPjsPDXBYwI2Y9Jh/+3S838N0v11CXA9LquDJrpY35FBI5yQDcI17DDw9osmAffEQA/PjzN5dZqhYjtagua0OWmVRK7Xkb80EG3J1/efUkYCERWsQosSo2hWT+39ilsJRE4lDfjgWC+JhGGe3xQCdmkzQRRnfoz8Z3e3TvUrxY2rj2U8pNHJxNYT9AEbCBz/IBKtI7AcM8n9YelHhfV7BGEt3zk1iWLAOIj5cXRN7k1XKIFilhZLBg/QAhPNiaEq1967RUh3nSmJpo+qQHg0exICPVuj0OoLpedAeEiY6pnI+9MC3zwAiglK0EeD9lLHCEVx01DVC7pUsNnigGGP9Ou1XphuEYl7fP7LnNF2YjGS0u3eyuzd1yoXnlq+0h36iDCbl0zLm5cUN0l7SIZNeeEolgZKJEwy/ZEzvLbZZLFbqe7fBx/tHqpBa77bWuN6k/RCa1eBlaOCC+3QDJ+xFJ7mR60vmvQBuMcXb/h3YtvdCUDW1GIMzXDaJksGqAkS77Fq8yeNbPgGeP+tV14p7cYA8sa/OoIIWkInU4lJPr9daHIXRLLhqDkFmdJyky3wn3cdHKqXRiHiOHUaYL5GvVbscjejS47sb0g+yPQreZQrmqd6HbMJRsx6F+TnYzRrYDFdoP1My1/SlqYppNXWsFYIMYPg+cPP7FhglQfYy+S7JPbQ/erIRCU6k5/Klh1o8G/wmCBZrYZVWKZJ/JAz2zlO7azBX9fO4W9swE9AX2HSlF4ZPUXlmUUmBaYVN2ckqNhDKTBscvfiiWWSURvFFks8NazAhe8uH6F/SRoHSefK2N1vAYJDJuMl7ADVGfTXGBkXw5xv2tgfEVM61ujRqepUNLEw+pHAOK4oBRX5b+f3zato4VN7fylZ/c+9Bw7UQi7KpoVC4lcfwGnaPwGAEY1vc7/YfKNKcVqcTXAU0qGqDopXubmw9if6ZyxyiPfYkk2Z2ihpPQI6qJppA/sdZ8qEasC9B5KfaxaCWmsyWkiKf6CGdoAjfXS/nDZKylgUxpS8iuhKtLNG0uij9dAltdwo2bH7z6AXtxJMqX0I0VbeUIxWVUyapX5qYvzCP84qG92SlBgaZ9IGywvMjXyBv3QM+SlYHfh9bROaOok1hByZm0T1r00oiZo1HIpMm6ku/ZFtT50XHdcTAgBzgbia8qgdeGDX71esRH8L0uN/oszEdOCt/Eo+9NQQ6b9OlOlhOeI80w0AesVhSFufltBB3KVKTBGj+i5bVbVe1xZ8w7Ul/0yWxzBEbGskhPEW/qqj9MgaT4YALujYXJ9j3P53U1q35Uxqq9r5/UZJMVVIiiw9Yni+xPN6bqRP1/g74KzQ/nR9wKpjNivPSzjSo09N/CAJA7cAY5aXEdG6157O0MvCZX4JW0rHtW/3MDH+l3v3yIuz//+i/rAXfEspw8kpt69csdhDb52X+2pe7qWa56hakXt44vc6XAmUCs62ld58+k6T1YEr4116tjw8/5yIKLhcPckoZa6O8ctXCsuHXEdk2n/JsFEscajay8QqG2QpKckgVadD/DS3mcqq0EfIoq7A8//qleF6nyRjrfSgG/64ePG0rHK4d/JBHNC01RLe7sCQM9MHGyum1X7yzd9CMvPkAe7m+98t2pcKP1jn1ZcwTXuragF9tZqQ7TmYz8CWkiN6rwZYnT91hAt0rPLGdFTDY9BpDT9CtNSYh4GOm51Ip2p7bFU28/XD7ZeJD0njkONEzmi2odvBf/73n749/9ch3b4BvjPLFN06WIBydjj7FhDj6qKjqkxUFoBtjl27A36ZLFgnfUpGDSs5z7KAvqDO/Nc4VmPAQKsWBsrPrUyzYfUw1mpO4rNNe1yAM4FAv+M06lF5jrf25l9CzojpF7l9xj7q+qO45uLP8kzkGUjChMzHf65b7m6qhevgM1649M6eao0s+Ux1Srk0C4nXTewGlPZ7op1p/LPuWhMo3Vev1NYH9eNCMTCB/e0br3eTgdqSHZ+a7zDEe+74MODjK0PWbc9q/LHVB3TIF90vkJj4EN0cMXktM7ppt6I7xy5hljlj4q9g+UfmsjhqmOC1c4ew9vKvvZEsl6LDGho4nT1Q+1Vmd7tsiq0h9vPhTDAKzgWz3GhtISrTLkuktu81dmBwZLy49mLw4l7Qy7d72Ui6h3UiWEXHc3l8jQlbQhmhc81XnoatNLV0pdockZcyGvCRV7/XX8np2S5E4HmVdkD/reiZIMD9jBKJ52j/4oVvGXvN7db4whfgcvDCCX77+Q7AXszrlBi/OPFVaU8jT1ns8XaU6DKPBJmMOMrpvfB974Ofre2gqTlwir8Kj5/4yAns816WwvyHDRHCGsaWn9Pb/rofGe2WeYO5+vc3P48+nh+rMajXAmsM/oNR+6bwGq86FkPggCgizamdTWdQ51209gSYKsLpanp1xm1ckCYf6Q0TVwKcxDE15UKudNN29Lz6QsiTCtqj9f2zpdSnx8DCXDd2Mg0zx3Fch2GmOnX3DEwbr+Lf86rB7tqRyNt8TzATfYzuhCh/XazXdfLkSVe3o4AK/EEEHP+WUGpypupRd1Ruepq6RB7wzVb+k1RzN1i7TCk3OiRen/8idxtxAAJdWlL/7zreXGxVOvNEyU3MsF4aBvxZODz9Kg23NLIwhTK1/Z6bpVIw5wJa8auyY218bWZVclHvHe3SdMafWeDZ3iRc8+K8f/sD6/RO6IffJSeBu0GXGrUa3Ttelzx+6wCXwkV+jpUzvS2m89IQv8tstbt60CaKv+vi8kGnPEanG+susHqoGvSVQrGHDERrJZPEzLaTjZOPsN8MJmLkZVetp0KybDY+LgkfY1oJ3smHwYzTuTQwD46aVrhDhwgNCgAjGoQSxDGRuX/nI82zdfXrjLBcrUPglOIJaZaFZsrsXR8ev3zxDWHFxwiizayb9nBnEAWen0chcxEj+9iHSI2HXEHsqxR6SIId21XfPZe50CJsOFTyPA4G4EVv6YPLldP/dXkGHJhEd6p56XLZzh4ONfbfCmSKB0SRN6xqFwhy7UlRzbs/feXWHvKINOv+D2DfUxGuRoCcSfU9IQ/Jb6muxzv/nVH1l4ygxEXUli7bh3QNxXN5E2rtOycv9tinICAS0SeQS5wSZMU9A9YxI2r4plzvZ34i9YQJAmwIvN5f22n3v/SaFeVihX8iS/X8X/VYz6qAzc5tuNIswQXBvCnUcNfzwbeZEresE9bqHq7p/nbV5ZpBk7CRK2spBCQUqS/kcbnLUYH2s7Gn3EmQ9yb1SYF6Qrc2zTH+zEEN4r6aa8bu/1/20C2aYUIs6GnmEpDLaLwbIWwCnWjM6c4VNce49K5k4zDCg2GPSlWnLvczckxPPyXs36kK/9hQk9EU+ldXZ4vycGSvj1IMQC5OqcktyfNt+eZ2ORc23NasXyvsN1nrPnpgceOBkhI4fLSk3wn9ErWQUdZf0wbEKfXY+uS9+2xLVFbQBgaOpkWf9TD0dddaD8s64Nqcu4yz8Rwf7cva067OriqRF/OsKfADFaLDAKsljk7f31fw5yAze5QdlxgcHyBV/p+y4fUhkOz+SJ7MfJ1sib2aHuQacx1k2TEOe0HDWbx34LacHAbam5J5jVbVxWECD8z43KY3d1HcDESSzJXQwbXuXqL8mu59cV8HEw49aqR9WQyF6dUkWPtPL7NAF+uWOVjgUhgnMOZO5QCbSrlePkp/W6a8sfQ5aqV0L/SAk1Y6XHBxTMLfYXMQ7f5K5nIH7GnnIVkfmCrD1ZaIbzHYEnSDFYhs5A/SKbT955+Mk47O+Zze7iYZwH8D44gL1L6qtzY006cGVApU9681qs6YacBjpk6GV6ACkt/ZuQUi8IA4e/3Vuu/hC51QuCyI2Reu/WaQRgtmdspHL2Pp5ptU3UUaCR9mzXveR1yJLksKDvAhZP/wq/4NKnyIST+nh7aPiRnZi4Dx9lnoClfHqwAs1x+bd7/VjJ1fyaixV6jbLtBs8qa9DQs76SN9TNLKmlgpt2/tvsJXS5gNd2ALsO6hrPyJrwxz+Llj16AeTo8QXEZBVUzP5SWBI+BujYlN8G6K1bduST+g/p46APKEQl4P/KPj+q7ZDxa0Fgk++MauW3pLB3e13d4T0Eg+aK8yCGaDFJ+c6g2f9ejieE5/StJdUQt1UQc732muvL85w39z4ZLsqLufWpcq/muRkAn/EaXwDkSD6p9kYz6A78rpQ26LYlil6RVSq8kqiWrJjDx5QHLvlHSN+TyW/8iWR/7v40nxnnsTTtiYyZoavJnUQmKT4Edcxk+PQC0sUdqgNfVnayAtYKkLAI4oWoBwuV8cLBSnm8fnBAcbxn9rB79ohH4o/2A2LqjDhiF7y96QOzsnLViEMRDG5dd/D++v7+dH53fMFkFsnMHbT1B6pJJHxX/MFOCBYpG60bA1zEb/kQKAtYC+ymTSuW+doOEujnFJ9lfbzw0zNxLsb9PVBh00q0WrFCE+KMhEV2IZaMlUC01z+CayQ+5u6Ch54cYsNNB4loSkG7c4/mWdxEMCojwlIwAblSAQbIxG0MiMo18xlc0G3m8obPjSe2M5mrUixkGiWgP+PpuV6wC+sSHTkWeWTa50cxSNjMF3MYTzr7b9ixKW4U9Ec8h6KcyUzUaLKOY+6UxviDpUxkUu27ECPYtj0MPBi/mvFXDs4IZ6J1NS9aOq6b1mlJS+VZUA83v3rfjJH0t+IZZBR3Gfud8A24GKypXJCuKRhFRtk6WVs5dlZHpHRCrDMw4tWB/AUh563UgoGcA7RVQquyWPDZ01nfSfsFIf85UXmU6+aik/XHX3Teu0zvkNov6SuB2UDzYuCgCxJUYBjLibndMcCGaFLb07gB4yUyUeTopc4HZjEDWK4FBHAhalstAqaxWJxrmqEPzbYo577nNmDc3/giIGGtj7D48fcPDuLJkZ+FsUG72cBs8Ar4N/gJPG455yO9tN955zMvjyeACpJie1pe3pR/2F/WbFIwlbYjbaHE2ZitTHymUixbSoFb7EdNM1jOGT8NbGPq189eNBliBBWs0eRWxroQFIISUG9tVJpKkMMT8qazANsscVRQ+X0wFSwD2aAMXC0apYLqZrfVYJsl40rgwckdfDb3naTX9EMKuBgUvHadc28b0q1Lge2kFMgkF0nYcjIwHhgt4hAEA4C9MTkdAA==) format('woff2');font-display:block}
+/* 版面：遊戲本身的像素風（深紫底、奶油色面板、墨色粗框）；上方選模型與 1000 局結果，下方棋盤＋兩位玩家各一張卡 */
+:root{
+  --page:#2a2230; --page-fg:#fff8e8; --page-fg2:rgba(255,248,232,.74); --page-line:rgba(255,248,232,.22);
+  --panel:#fff8e8; --panel2:#f6ecd6; --ink:#3f2631; --ink2:rgba(63,38,49,.76); --edge:#e6d6b8;
+  --p1:#2f7d55; --p2:#6d4aa0; --gold:#f2c14e; --win:#2f7d55; --lose:#b23a2a; --late:#8a7f86; --focus:#f2c14e;
+  --font:'Cubic11',"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+  --fs-s:14px; --fs-m:16px; --fs-l:20px; --fs-xl:28px;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){ :root:not([data-theme="dark"]){
+  --page:#e3d4b8; --page-fg:#3f2631; --page-fg2:rgba(63,38,49,.78); --page-line:rgba(63,38,49,.25); --focus:#6d4aa0; color-scheme:light } }
+:root[data-theme="light"]{ --page:#e3d4b8; --page-fg:#3f2631; --page-fg2:rgba(63,38,49,.78); --page-line:rgba(63,38,49,.25); --focus:#6d4aa0; color-scheme:light }
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--page);color:var(--page-fg);font-family:var(--font);font-size:var(--fs-m);line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
+.wrap{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+h1{font-size:var(--fs-xl);line-height:1.25;margin:0;font-weight:normal;text-wrap:balance}
+h2{font-size:var(--fs-l);margin:0;font-weight:normal;text-wrap:balance}
+h3{font-size:var(--fs-m);margin:0;font-weight:normal}
+p{margin:0}
+.sub{color:var(--page-fg2);max-width:65ch}
+.panel{background:var(--panel);color:var(--ink);border:3px solid var(--ink);box-shadow:0 5px 0 rgba(0,0,0,.28);padding:16px;min-width:0}
+.muted{color:var(--ink2)}
+.small{font-size:var(--fs-s)}
+.num{font-variant-numeric:tabular-nums}
+button,input{font:inherit}
+.btn{background:var(--panel);color:var(--ink);border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);border-radius:0;
+  padding:6px 12px;min-height:40px;cursor:pointer;touch-action:manipulation}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}
+.btn[aria-pressed="true"],.btn.on{background:var(--ink);color:var(--panel);box-shadow:0 4px 0 var(--gold)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.label{font-size:var(--fs-s);color:var(--ink2);letter-spacing:.06em}
+/* 選模型 */
+.models{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:12px}
+.models .btn{min-height:64px;text-align:left;padding:10px 14px;display:flex;flex-direction:column;gap:2px}
+.models .btn small{font-size:var(--fs-s);opacity:.8}
+/* 1000 局結果 */
+.summary{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px}
+.summary > div{display:flex;flex-direction:column;gap:12px;min-width:0}
+.rules{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:2px solid var(--ink);padding:0 8px;font-size:var(--fs-s);background:var(--panel2)}
+.obar{display:flex;height:30px;border:3px solid var(--ink);background:var(--ink);gap:2px}
+.obar span{display:block;height:100%}
+.olegend{display:flex;flex-wrap:wrap;gap:4px 16px}
+.olegend b{font-weight:normal;font-size:var(--fs-l)}
+.sw{display:inline-block;width:12px;height:12px;border:2px solid var(--ink);margin-right:6px;vertical-align:-1px}
+table.combo{border-collapse:collapse;font-size:var(--fs-s);font-family:var(--font);color:var(--ink);width:100%}
+.tscroll{overflow-x:auto}
+table.combo th,table.combo td{border:2px solid var(--ink);padding:4px 6px;text-align:center}
+table.combo th{font-weight:normal;background:var(--panel2)}
+table.combo td.win{outline:3px solid var(--gold);outline-offset:-5px}
+.hist{display:flex;flex-direction:column;gap:2px}
+.hist svg{width:100%;height:auto;display:block}
+/* 選 AI */
+.picker{display:flex;flex-direction:column;gap:12px}
+.filebtn{position:relative;overflow:hidden;display:inline-flex;align-items:center}
+.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.filebtn:focus-within{outline:3px solid var(--focus);outline-offset:2px}
+table.pairs{width:auto;min-width:100%}
+table.pairs td{padding:0}
+table.pairs th{white-space:nowrap}
+table.pairs td.diag{box-shadow:inset 0 0 0 2px var(--ink)}
+table.pairs button.cell{all:unset;box-sizing:border-box;display:block;width:100%;min-width:3.6em;min-height:40px;padding:6px;text-align:center;cursor:pointer;font-family:var(--font)}
+table.pairs button.cell[aria-pressed="true"]{outline:4px solid var(--ink);outline-offset:-4px;background:var(--ink);color:var(--panel)}
+table.pairs button.cell:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
+ul.descs{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:4px}
+ul.descs b{font-weight:normal}
+.msg{border:2px solid var(--ink);background:var(--panel2);padding:4px 8px}
+/* 成果報告 */
+.prose{display:flex;flex-direction:column;gap:12px}
+.prose ul,.prose ol{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:8px}
+.prose b{font-weight:normal;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:4px}
+.prose li{max-width:75ch}
+table.res td{text-align:right;white-space:nowrap}
+table.res th{white-space:nowrap}
+ol.stages{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+ol.stages li{border:3px solid var(--ink);background:var(--panel2);padding:10px;display:flex;flex-direction:column;gap:6px;font-size:var(--fs-s)}
+ol.stages h3{font-size:var(--fs-m)}
+ol.turns li{font-size:var(--fs-m)}
+/* 對局 */
+.stage{display:grid;grid-template-columns:minmax(0,540px) minmax(0,1fr);gap:20px;align-items:start}
+.boardcol{display:flex;flex-direction:column;gap:10px;min-width:0}
+#board{width:100%;max-width:540px;aspect-ratio:1/1;display:block;image-rendering:pixelated;background:var(--ink);touch-action:manipulation}
+.cards{display:flex;flex-direction:column;gap:14px;min-width:0}
+.card{display:flex;flex-direction:column;gap:8px}
+.card .who{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pill{color:var(--panel);padding:0 8px;border:2px solid var(--ink)}
+.bars{display:grid;grid-template-columns:2.2em minmax(0,1fr) 3.6em;gap:4px 8px;align-items:center}
+.bars .track{height:18px;background:var(--panel2);border:2px solid var(--ink);position:relative}
+.bars .fill{position:absolute;left:0;top:0;bottom:0}
+.bars .pick{font-size:var(--fs-s)}
+.bars .lab.chosen,.bars .pct.chosen{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.track.chosen{outline:3px solid var(--ink);outline-offset:1px}
+.result{border-width:3px}
+.pad{display:none;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(3,52px);gap:6px;justify-content:center}
+.pad.show{display:grid}
+.pad .btn{font-size:22px;padding:0}
+#padU{grid-area:1/2} #padL{grid-area:2/1} #padS{grid-area:2/2} #padR{grid-area:2/3} #padD{grid-area:3/2}
+input#seed{width:7em;border:3px solid var(--ink);background:var(--panel2);color:var(--ink);padding:5px 8px;min-height:40px;border-radius:0}
+.note{color:var(--page-fg2);max-width:70ch;font-size:var(--fs-s)}
+.note b{color:var(--page-fg);font-weight:normal}
+@media (max-width:820px){ ol.stages{grid-template-columns:minmax(0,1fr)} .models{grid-template-columns:repeat(3,minmax(0,1fr))} .stage{grid-template-columns:minmax(0,1fr)} .summary{grid-template-columns:minmax(0,1fr)} #board{margin:0 auto} }
+@media (max-width:520px){ .models{grid-template-columns:1fr 1fr} h1{font-size:24px} }
+@media (prefers-reduced-motion: reduce){ .btn:active{transform:none} }
+</style>
+
+<div class="wrap">
+  <header style="display:flex;flex-direction:column;gap:6px">
+    <h1>Other Half・看 AI 怎麼玩</h1>
+    <p class="sub">這裡的 AI 是神經網路，自己學會了這個合作遊戲，沒有人告訴它暗號是什麼。下面六個 AI 各跟自己的複本玩了幾千萬回合。你可以看它玩、跟它一起玩，或讓兩個各自練出來的 AI 一起玩看看。</p>
+  </header>
+
+  <section class="panel prose" aria-label="遊戲規則">
+    <h2>遊戲規則</h2>
+    <ul>
+      <li>10×10 的地圖上有紅圓、紅方、藍圓、藍方四格，位置每回合重抽。每回合抽一格當寶藏：1P 只知道寶藏的顏色，2P 只知道形狀。</li>
+      <li>兩人要分別站上寶藏和顏色、形狀都跟它相反的那格（兩格合稱<b>正確的那一對</b>）才成功，誰站哪格都可以。例：寶藏是紅圓，要站紅圓＋藍方；站成紅方＋藍圓就失敗。1P 只知道「紅」、2P 只知道「圓」，各自都分不出是哪一對。</li>
+      <li>不能說話，只能走位。每步可以上下左右走或停；在圖案格上停下就站定，之後不能再動。兩人都站定就結算：成功 +1、站錯 −1；50 步內沒有兩人都站定算超時，也是 −1。</li>
+      <li>開局兩人至少相距 4 格。另外有兩個限制：只看得到自己周圍 7×7 內的隊友，所以開局時看不到彼此；線索只在第 1 步出現，之後要自己記住。</li>
+    </ul>
+  </section>
+
+  <section class="panel picker" aria-label="選 AI">
+    <h2>選 AI</h2>
+    <div class="row" role="group" aria-label="哪一組">
+      <span id="groups" class="row"></span>
+      <label class="btn filebtn">開啟模型檔…<input id="file" type="file" accept=".json,application/json" multiple aria-label="開啟模型檔"></label>
+    </div>
+    <p class="small" id="gnote"></p>
+    <div id="gbody" class="picker"></div>
+    <p class="small msg" id="pick-msg" role="status" hidden></p>
+  </section>
+
+  <section class="panel summary" aria-label="事先跑好的統計">
+    <div>
+      <h2 id="s-title"></h2>
+      <div class="rules" id="s-rules"></div>
+      <p class="small muted" id="s-none" hidden>可以在下面直接看它們玩。</p>
+      <div id="s-has" style="display:flex;flex-direction:column;gap:12px">
+        <div class="obar" id="s-obar" role="img"></div>
+        <div class="olegend num" id="s-olegend"></div>
+        <p class="small muted">這些回合每一步都照 AI 給各動作的機率抽一個來走，跟下面選「照機率抽」一樣。</p>
+        <h3>什麼時候站定</h3>
+        <div id="s-lock" class="hist"></div>
+      </div>
+    </div>
+    <div id="s-right">
+      <h3>最後站在哪</h3>
+      <div id="s-combo"></div>
+    </div>
+  </section>
+  <section class="panel" style="display:flex;flex-direction:column;gap:14px" aria-label="遊戲畫面">
+    <div class="row" role="group" aria-label="怎麼玩">
+      <button class="btn" id="mode-watch" type="button">看 AI 玩</button>
+      <button class="btn" id="mode-human" type="button">跟 AI 玩</button>
+      <span id="side-pick" class="row">
+        <button class="btn" id="side-0" type="button">我當 1P</button>
+        <button class="btn" id="side-1" type="button">我當 2P</button>
+      </span>
+      <span id="mode-note" class="small muted"></span>
+    </div>
+    <div class="row">
+      <button class="btn" id="new" type="button">新的一回合</button>
+      <label class="row" style="gap:6px"><span class="label">回合編號</span><input id="seed" inputmode="numeric" autocomplete="off" aria-label="回合編號"></label>
+      <button class="btn" id="replay" type="button">重玩這一回合</button>
+    </div>
+    <div class="row">
+      <button class="btn" id="back" type="button" aria-label="上一步">◀ 上一步</button>
+      <button class="btn" id="play" type="button">播放</button>
+      <button class="btn" id="fwd" type="button" aria-label="下一步">下一步 ▶</button>
+      <span class="row" role="group" aria-label="AI 怎麼挑動作" style="gap:0">
+        <button class="btn" id="g-sample" type="button">照機率抽</button>
+        <button class="btn" id="g-greedy" type="button">都選最想走的</button>
+      </span>
+    </div>
+    <div class="stage">
+      <div class="boardcol">
+        <canvas id="board" width="528" height="528" tabindex="0" aria-label="棋盤"></canvas>
+        <p class="num" id="stepline"></p>
+        <p class="small muted" id="legend"></p>
+        <div class="pad" id="pad" aria-label="方向鍵">
+          <button class="btn" id="padL" data-a="3" type="button" aria-label="左">←</button><button class="btn" id="padU" data-a="1" type="button" aria-label="上">↑</button>
+          <button class="btn" id="padS" data-a="0" type="button" aria-label="停">停</button>
+          <button class="btn" id="padD" data-a="2" type="button" aria-label="下">↓</button><button class="btn" id="padR" data-a="4" type="button" aria-label="右">→</button>
+        </div>
+      </div>
+      <div class="cards">
+        <div class="panel result" id="result" hidden></div>
+        <div class="panel card" id="card0"></div>
+        <div class="panel card" id="card1"></div>
+      </div>
+    </div>
+  </section>
+
+  <p class="note"><b>AI 看得到什麼：</b>自己的位置、四個圖案格、自己的線索（正式規則下只在第 1 步）、還剩幾步、自己站定了沒。隊友的部分只看得到位置，而且正式規則下要在身邊 7×7 內才看得到（前幾關一直看得到）；它看不到隊友站定了沒，只能從隊友停在格子上不動去猜。每回合開始時，兩人的網路狀態（128 個數字）都歸零。</p>
+  <p class="note"><b>照機率抽／都選最想走的：</b>AI 每一步會給五個動作各一個機率（卡片上的長條）。照機率抽＝照這些機率抽一個來走，上面的統計就是這樣玩的；都選最想走的＝每一步都走最長那條。</p>
+  <p class="note"><b>開啟模型檔：</b>給研究團隊用，可以直接讀訓練程式匯出的模型檔（.json），不用改網頁。</p>
+</div>
+
+<script>
+// 以下從 pilot-game/game/index.html 原樣抽出（build.py）
+const ATLAS = {"idx":{"grass0":0,"grass1":1,"grass2":2,"bush":3,"tree":4,"pine":5,"p00":6,"p10":7,"p20":8,"p01":9,"p21":10,"p02":11,"p12":12,"p22":13,"sand":14,"human":15,"ai":16,"deer":17,"rabbit":18},"data":"data:image/png;base64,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"};
+const C = { page: '#2a2230', panel: '#fff8e8', ink: '#3f2631', ink2: 'rgba(63,38,49,.75)', edge: '#e6d6b8',
+  A: '#2f7d55', B: '#6d4aa0', gold: '#f2c14e', warn: '#b23a2a', ok: '#2f7d55',
+  red: '#d2453b', redHi: '#f39a7c', blue: '#2f6bd0', blueHi: '#8cb8f2', grey: '#8a7f86', greyHi: '#c9c0c4' };
+const FONT = s => `${s}px Cubic11, "PingFang TC", "Noto Sans TC", sans-serif`;
+function makeShape(shape, fill, hi) {
+  const c = document.createElement('canvas'); c.width = c.height = 16; const x = c.getContext('2d');
+  const inside = (px, py) => shape === 0 ? Math.hypot(px + .5 - 8, py + .5 - 8) <= 5.4 : (px >= 3 && px <= 12 && py >= 3 && py <= 12);
+  for (let py = 0; py < 16; py++) for (let px = 0; px < 16; px++) {
+    if (!inside(px, py)) continue;
+    const edge = !inside(px - 1, py) || !inside(px + 1, py) || !inside(px, py - 1) || !inside(px, py + 1);
+    x.fillStyle = edge ? C.ink : fill; x.fillRect(px, py, 1, 1);
+  }
+  x.fillStyle = hi;
+  if (shape === 0) { x.fillRect(6, 5, 2, 1); x.fillRect(5, 6, 1, 2); } else { x.fillRect(5, 5, 3, 1); x.fillRect(5, 6, 1, 2); }
+  return c;
+}
+const SHAPES = {};
+function shapeImg(s, c) { const k = s + ':' + c; if (!SHAPES[k]) SHAPES[k] = makeShape(s, [C.red, C.blue, C.grey][c], [C.redHi, C.blueHi, C.greyHi][c]); return SHAPES[k]; }
+function hash(x, y, k) { let h = (x * 374761393 + y * 668265263 + k * 2246822519) >>> 0; h = (h ^ h >>> 13) * 1274126177 >>> 0; return h ^ h >>> 16; }
+</script>
+<script>
+// Other Half 環境＋網路的 JS 版，網頁與 test_parity.js 共用同一份。
+// 環境照 src/otherhalf/env.py 逐行移植（碰撞結算順序、站定判定、solo 規則、觀測排法）；
+// 網路照 train.py 的 Net（Dense→ReLU→flax GRUCell→動作頭／估分頭），權重由 tools/export_web.py 匯出。
+(function (root) {
+  'use strict';
+  const N = 10, VIEW = 3, MAXSTEP = 50, OBS_DIM = 619;
+  const OUT_NONE = 0, OUT_SUCCESS = 1, OUT_WRONG = 2, OUT_TIMEOUT = 3;
+  const DXY = [[0, 0], [0, -1], [0, 1], [-1, 0], [1, 0]];   // 0 停、1 上、2 下、3 左、4 右
+  const OBS = { SELF: 0, PARTNER: 100, PATS: 200, HINT: 600, REMAIN: 604, LOCKED: 605, COORD: 606 };
+
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  }
+  // 同一局同一步同一人一定拿到同一個亂數：倒退再前進、重播同局號都會走出一樣的結果
+  function hashU(seed, t, i) {
+    let h = (Math.imul(seed >>> 0, 374761393) + Math.imul(t + 1, 668265263) + Math.imul(i + 7, 2246822519)) >>> 0;
+    h = Math.imul(h ^ h >>> 13, 1274126177) >>> 0; h = (h ^ h >>> 16) >>> 0;
+    return mulberry32(h)();
+  }
+
+  const cheb = (p, q) => Math.max(Math.abs(p[0] - q[0]), Math.abs(p[1] - q[1]));
+  const eq = (p, q) => p[0] === q[0] && p[1] === q[1];
+  const patAt = (pats, p) => pats.findIndex(q => eq(q, p));
+
+  // 開局：四格不重複、答案均勻、A 在空格、B 在空格且與 A 的 Chebyshev 距離 ≥ min_start_dist（分布同 env.reset；亂數源不同）
+  function reset(seed, P) {
+    const rand = mulberry32(seed);
+    const cells = [];
+    while (cells.length < 4) { const c = Math.floor(rand() * N * N); if (!cells.includes(c)) cells.push(c); }
+    const pats = cells.map(c => [c % N, Math.floor(c / N)]);
+    const ans = [rand() < 0.5 ? 0 : 1, rand() < 0.5 ? 0 : 1];
+    const free = []; for (let c = 0; c < N * N; c++) if (!cells.includes(c)) free.push([c % N, Math.floor(c / N)]);
+    const A = free[Math.floor(rand() * free.length)];
+    const okB = free.filter(q => cheb(q, A) >= P.min_start_dist);
+    const B = okB[Math.floor(rand() * okB.length)];
+    const solo = !!P.solo, sb = !!P.solo_b;
+    return { pats, ans, pos: [A.slice(), B.slice()], stays: [0, 0],
+      locked: [solo && sb, solo && !sb], lockPat: [-1, -1], t: 0, done: false, outcome: OUT_NONE };
+  }
+
+  const clone = S => ({ pats: S.pats, ans: S.ans, pos: S.pos.map(p => p.slice()), stays: S.stays.slice(),
+    locked: S.locked.slice(), lockPat: S.lockPat.slice(), t: S.t, done: S.done, outcome: S.outcome });
+  const ansK = S => S.ans[0] * 2 + S.ans[1];
+  function isCorrectPair(ans, i, j) {
+    const k = ans[0] * 2 + ans[1];
+    return i >= 0 && j >= 0 && i + j === 3 && (i === k || i === 3 - k);
+  }
+
+  // 一步（env.step）：兩人同時決定、一起結算；搶同格或互換＝兩人都留原地；走進對方所在而對方沒離開＝走的人留原地（先算 0 再算 1）
+  function step(S0, acts, P) {
+    if (S0.done) return clone(S0);
+    const S = clone(S0);
+    const eff = acts.map((a, i) => S0.locked[i] ? 0 : a);
+    const cur = S0.pos;
+    const tgt = eff.map((a, i) => {
+      const x = cur[i][0] + DXY[a][0], y = cur[i][1] + DXY[a][1];
+      return (x < 0 || y < 0 || x >= N || y >= N) ? cur[i].slice() : [x, y];
+    });
+    const clash = eq(tgt[0], tgt[1]) || (eq(tgt[0], cur[1]) && eq(tgt[1], cur[0]));
+    let fin = clash ? cur.map(c => c.slice()) : tgt.map(t => t.slice());
+    const c0 = !clash && eq(tgt[0], cur[1]) && eq(fin[1], cur[1]);
+    const fin0 = c0 ? cur[0].slice() : fin[0];
+    const c1 = !clash && eq(tgt[1], cur[0]) && eq(fin0, cur[0]);
+    const fin1 = c1 ? cur[1].slice() : fin[1];
+    fin = [fin0, fin1];
+    const kk = ansK(S0);
+    for (let i = 0; i < 2; i++) {
+      const onPat = patAt(S0.pats, fin[i]);
+      let st = (eff[i] === 0 && onPat >= 0) ? S0.stays[i] + 1 : 0;   // 只有「停」算（D17）
+      let can = st >= 1 && S0.t >= P.min_lock_step;
+      if (i === 0) can = can && (!P.a_waits_b || S0.locked[1]);
+      const nl = !S0.locked[i] && can;
+      if (nl) { S.locked[i] = true; S.lockPat[i] = onPat; }
+      S.pos[i] = S0.locked[i] ? cur[i].slice() : fin[i];
+      S.stays[i] = S0.locked[i] ? S0.stays[i] : st;
+    }
+    S.t = S0.t + 1;
+    const both = S.locked[0] && S.locked[1];
+    const lpSolo = P.solo_b ? S.lockPat[1] : S.lockPat[0];
+    const soloOk = P.solo_pair ? (lpSolo === kk || lpSolo === 3 - kk) : lpSolo === kk;
+    const correct = P.solo ? soloOk : isCorrectPair(S0.ans, S.lockPat[0], S.lockPat[1]);
+    const timeout = !both && S.t >= MAXSTEP;
+    S.done = both || timeout;
+    S.outcome = both ? (correct ? OUT_SUCCESS : OUT_WRONG) : (timeout ? OUT_TIMEOUT : OUT_NONE);
+    return S;
+  }
+
+  const visible = (S, i, P) => !!P.full_view || cheb(S.pos[i], S.pos[1 - i]) <= VIEW;
+  // 此刻 i 拿到的線索：[顏色或 null, 形狀或 null]
+  function hintOf(S, i, P) {
+    const shown = S.t < P.hint_steps;
+    return [shown && (i === 0 || P.both_hints) ? S.ans[0] : null, shown && (i === 1 || P.both_hints) ? S.ans[1] : null];
+  }
+
+  // 觀測（env.observe）：自己 100＋對方 100（看得到才有）＋四圖案 400＋線索 4＋剩餘步數＋自己是否站定＋座標 13
+  function observe(S, i, P, useCoords = true) {
+    const o = new Float32Array(OBS_DIM);
+    const me = S.pos[i], ot = S.pos[1 - i], vis = visible(S, i, P);
+    o[OBS.SELF + me[1] * N + me[0]] = 1;
+    if (vis) o[OBS.PARTNER + ot[1] * N + ot[0]] = 1;
+    S.pats.forEach((q, k) => { o[OBS.PATS + k * 100 + q[1] * N + q[0]] = 1; });
+    const h = hintOf(S, i, P);
+    if (h[0] !== null) o[OBS.HINT + h[0]] = 1;
+    if (h[1] !== null) o[OBS.HINT + 2 + h[1]] = 1;
+    o[OBS.REMAIN] = (MAXSTEP - S.t) / MAXSTEP;
+    o[OBS.LOCKED] = S.locked[i] ? 1 : 0;
+    if (useCoords) {
+      const c = [me[0] / (N - 1), me[1] / (N - 1), vis ? ot[0] / (N - 1) : 0, vis ? ot[1] / (N - 1) : 0, vis ? 1 : 0];
+      S.pats.forEach(q => c.push(q[0] / (N - 1), q[1] / (N - 1)));
+      c.forEach((v, k) => { o[OBS.COORD + k] = v; });
+    }
+    return o;
+  }
+
+  // ---------- 網路 ----------
+  function b64ToF32(s) {
+    let bytes;
+    if (typeof atob === 'function') { const bin = atob(s); bytes = new Uint8Array(bin.length); for (let k = 0; k < bin.length; k++) bytes[k] = bin.charCodeAt(k); }
+    else bytes = new Uint8Array(Buffer.from(s, 'base64'));
+    return new Float32Array(bytes.buffer, bytes.byteOffset, bytes.byteLength / 4);
+  }
+  function loadNet(model) {
+    const W = {};
+    for (const [k, v] of Object.entries(model.weights)) W[k] = { a: b64ToF32(v.b64), shape: v.shape };
+    return { W, H: model.hidden, useCoords: model.use_coords !== false };
+  }
+  // y = x @ W (+ b)；W 是 (in, out) 列優先
+  function matvec(x, Wm, b) {
+    const [nin, nout] = Wm.shape, A = Wm.a, y = new Float64Array(nout);
+    if (b) for (let j = 0; j < nout; j++) y[j] = b.a[j];
+    for (let i = 0; i < nin; i++) { const xi = x[i]; if (xi === 0) continue; const r = i * nout; for (let j = 0; j < nout; j++) y[j] += xi * A[r + j]; }
+    return y;
+  }
+  const sig = v => 1 / (1 + Math.exp(-v));
+  // 一步：回傳新的記憶 h、五個動作的分數、估分
+  function forward(net, h, obs) {
+    const W = net.W, H = net.H;
+    let o = obs;
+    if (!net.useCoords) { o = Float32Array.from(obs); o.fill(0, OBS.COORD); }
+    const x = matvec(o, W.fc_w, W.fc_b); for (let j = 0; j < H; j++) x[j] = Math.max(0, x[j]);
+    const ir = matvec(x, W.ir_w, W.ir_b), iz = matvec(x, W.iz_w, W.iz_b), inn = matvec(x, W.in_w, W.in_b);
+    const hr = matvec(h, W.hr_w), hz = matvec(h, W.hz_w), hn = matvec(h, W.hn_w, W.hn_b);
+    const h2 = new Float64Array(H);
+    for (let j = 0; j < H; j++) {
+      const r = sig(ir[j] + hr[j]), z = sig(iz[j] + hz[j]), n = Math.tanh(inn[j] + r * hn[j]);
+      h2[j] = (1 - z) * n + z * h[j];
+    }
+    const logits = Array.from(matvec(h2, W.pi_w, W.pi_b));
+    const value = matvec(h2, W.v_w, W.v_b)[0];
+    return { h: h2, logits, value };
+  }
+  function softmax(l) { const m = Math.max(...l), e = l.map(v => Math.exp(v - m)), s = e.reduce((a, b) => a + b, 0); return e.map(v => v / s); }
+  function pick(probs, u, greedy) {
+    if (greedy) { let b = 0; for (let k = 1; k < probs.length; k++) if (probs[k] > probs[b]) b = k; return b; }
+    let c = 0; for (let k = 0; k < probs.length; k++) { c += probs[k]; if (u < c) return k; }
+    return probs.length - 1;
+  }
+
+  const api = { N, VIEW, MAXSTEP, OBS_DIM, OBS, DXY, OUT_NONE, OUT_SUCCESS, OUT_WRONG, OUT_TIMEOUT,
+    mulberry32, hashU, cheb, eq, patAt, reset, clone, step, observe, visible, hintOf, ansK, isCorrectPair,
+    loadNet, forward, softmax, pick };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.OH = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+</script>
+<script>
+// 讀檔版檢視器的畫面與操作。規則、觀測、網路都在 core.js（OH），這裡只管讀檔、歷史、輸入、繪圖。
+// 模型不塞進網頁：開頁先讀 models/manifest.json（分組、顯示名稱、說明、檔名），選到哪個模型才去讀它的 .json。
+// 也可以用「開啟模型檔」讀本機的 .json（tools/export_web.py 匯出的格式）。
+'use strict';
+const $ = id => document.getElementById(id);
+const COLOR_NAME = ['紅', '藍'], SHAPE_NAME = ['圓', '方'];
+const ACT_NAME = ['停', '上', '下', '左', '右'];
+const PCOL = [C.A, C.B], PNAME = ['1P', '2P'];
+const OUT_TEXT = { 1: '成功', 2: '站錯', 3: '超時' };
+const KIND = { treasure: '寶藏', opposite: '相反的那格', other: '其他格', none: '沒站定' };
+const cellName = k => COLOR_NAME[k >> 1] + SHAPE_NAME[k & 1];
+const pct = (v, d = 1) => (v * 100).toFixed(d) + '%';
+const signed = v => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(2);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+// ---------- 讀檔 ----------
+const BASE = 'models/';
+let MAN = { groups: [] };                 // manifest：groups[{id,title,note,pairable,pairs,models[{id,file,name,desc}]}]
+const MODELS = {}, ENTRY = {}, GROUP_OF = {}, PAIRS = {}, nets = {};
+async function getJSON(url) { const r = await fetch(url); if (!r.ok) throw new Error(`${url}：${r.status}`); return r.json(); }
+function register(gr) { for (const e of gr.models) { ENTRY[e.id] = e; GROUP_OF[e.id] = gr; } }
+async function ensureModel(id) {
+  if (MODELS[id]) return;
+  const m = await getJSON(BASE + ENTRY[id].file);
+  checkModel(m, ENTRY[id].file);
+  MODELS[id] = m;
+}
+async function ensurePairs(gr) { if (gr.pairs && !PAIRS[gr.id]) PAIRS[gr.id] = (await getJSON(BASE + gr.pairs)).pairs; }
+function checkModel(m, what) {
+  if (!m || !m.weights || !m.level_params || !m.hidden) throw new Error(`${what} 不是模型檔（缺權重或規則設定）`);
+  if (m.obs_dim !== OH.OBS_DIM) throw new Error(`${what} 的輸入長度 ${m.obs_dim} 跟這個檢視器的遊戲（${OH.OBS_DIM}）不同，可能是別版規則練的`);
+}
+const sameRules = (a, b) => JSON.stringify(a.level_params) === JSON.stringify(b.level_params);
+
+const app = {
+  group: null, pair: [null, null], mode: 'watch', side: 1, greedy: false, seed: 0,
+  frames: [], k: 0, playing: false, timer: null, busy: '',
+};
+const M = (i = 0) => MODELS[app.pair[i]];
+const P = () => M(0).level_params;
+const net = i => nets[app.pair[i]] || (nets[app.pair[i]] = OH.loadNet(M(i)));
+const nameOf = id => ENTRY[id].name;
+const aiLabel = id => GROUP_OF[id].pairable ? nameOf(id) : `${nameOf(id)}練完的 AI`;   // 訓練過程那組：「第 3 關練完的 AI」
+const G = () => MAN.groups.find(g => g.id === app.group);
+const sp = t => (/^[A-Za-z0-9]/.test(t) ? ' ' : '') + t + (/[A-Za-z0-9]$/.test(t) ? ' ' : '');   // 中文句子裡夾英文名稱時前後加空格
+const pairTitle = () => P().solo ? `${aiLabel(app.pair[0])} 自己玩` : app.pair[0] === app.pair[1] ? `${aiLabel(app.pair[0])} 跟自己的複本一起玩` : `1P ${nameOf(app.pair[0])}＋2P ${nameOf(app.pair[1])}`;
+const isHuman = i => app.mode === 'human' && i === app.side;
+const soloIdle = i => P().solo && i === (P().solo_b ? 0 : 1);   // 第 1 關不動的那位
+const hintWords = (h) => {
+  if (h[0] !== null && h[1] !== null) return `寶藏是${COLOR_NAME[h[0]]}色${SHAPE_NAME[h[1]]}形`;
+  if (h[0] !== null) return `寶藏是${COLOR_NAME[h[0]]}色`;
+  if (h[1] !== null) return `寶藏是${SHAPE_NAME[h[1]]}形`;
+  return null;
+};
+
+// ---------- 對局歷史 ----------
+// frames[k]＝第 k 步之前的狀態；hIn＝進這一步時兩人的記憶；dec＝這一步兩人的選擇（AI：機率、估分、動作）
+function decide(f) {
+  if (f.dec || f.S.done) return;
+  const dec = [null, null];
+  for (let i = 0; i < 2; i++) {
+    if (isHuman(i)) { dec[i] = { human: true, act: null, h: f.hIn[i] }; continue; }
+    const o = OH.observe(f.S, i, P(), net(i).useCoords);
+    const out = OH.forward(net(i), f.hIn[i], o);
+    const probs = OH.softmax(out.logits);
+    const act = OH.pick(probs, OH.hashU(app.seed, f.S.t, i), app.greedy);
+    dec[i] = { probs, value: out.value, act, h: out.h };
+  }
+  f.dec = dec;
+}
+function newGame(seed) {
+  stop();
+  app.seed = seed >>> 0;
+  app.frames = [{ S: OH.reset(app.seed, P()), hIn: [new Float64Array(M(0).hidden), new Float64Array(M(1).hidden)], dec: null }];
+  app.k = 0;
+  decide(app.frames[0]);
+  $('seed').value = String(app.seed);
+  render();
+}
+const latest = () => app.k === app.frames.length - 1;
+const waitingHuman = () => app.mode === 'human' && latest() && !app.frames[app.k].S.done;
+function advance(humanAct) {
+  const f = app.frames[app.k];
+  if (f.S.done) return false;
+  if (!latest()) { app.k++; return true; }
+  decide(f);
+  if (app.mode === 'human') { if (humanAct === undefined) return false; f.dec[app.side].act = humanAct; }
+  const S2 = OH.step(f.S, f.dec.map(d => d.act), P());
+  const nf = { S: S2, hIn: f.dec.map(d => d.h), dec: null };
+  app.frames.push(nf); app.k++;
+  if (app.mode === 'watch') decide(nf);
+  return true;
+}
+// 改「怎麼挑動作」：從目前這一步重新算，後面的歷史丟掉
+function regreedy(g) {
+  app.greedy = g;
+  app.frames.length = app.k + 1;
+  const f = app.frames[app.k];
+  if (app.mode === 'watch' || !f.dec) { f.dec = null; if (app.mode === 'watch') decide(f); }
+  else for (let i = 0; i < 2; i++) if (!isHuman(i) && f.dec[i]) {
+    f.dec[i].act = OH.pick(f.dec[i].probs, OH.hashU(app.seed, f.S.t, i), app.greedy);
+  }
+  render();
+}
+function play() {
+  if (app.mode !== 'watch') return;
+  if (app.frames[app.k].S.done) app.k = 0;
+  app.playing = true;
+  const tick = () => {
+    if (!app.playing) return;
+    if (!advance() || app.frames[app.k].S.done) { app.playing = false; render(); return; }
+    render(); app.timer = setTimeout(tick, 420);
+  };
+  render(); app.timer = setTimeout(tick, 300);
+}
+function stop() { app.playing = false; clearTimeout(app.timer); }
+function lockSteps() {   // 每人第幾步站定、站在哪格（只看到目前這一步為止）
+  const out = [null, null];
+  for (let i = 0; i < 2; i++) for (let k = 0; k <= app.k; k++) {
+    const S = app.frames[k].S;
+    if (S.locked[i]) { out[i] = { step: k, pat: S.lockPat[i] }; break; }
+  }
+  return out;
+}
+const kindOf = (S, pat) => pat < 0 ? 'none' : pat === OH.ansK(S) ? 'treasure' : pat === 3 - OH.ansK(S) ? 'opposite' : 'other';
+
+// ---------- 棋盤 ----------
+const cv = $('board'), g = cv.getContext('2d');
+const TS = 48, OX = 24, OY = 24;
+const atlasImg = new Image(); atlasImg.src = ATLAS.data; atlasImg.onload = () => drawBoard();
+function spr(name, x, y, size) { const i = ATLAS.idx[name]; g.drawImage(atlasImg, i * 16, 0, 16, 16, x, y, size, size); }
+function tag(s, cx, y, color, size = 18) {
+  g.font = FONT(size); const w = Math.ceil(g.measureText(s).width) + 14, h = size + 10;
+  const x = Math.max(2, Math.min(cv.width - w - 2, cx - w / 2));
+  g.fillStyle = C.ink; g.fillRect(x, y, w, h); g.fillStyle = color; g.fillRect(x + 3, y + 3, w - 6, h - 6);
+  g.fillStyle = C.panel; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, x + w / 2, y + h / 2 + 2);
+}
+function frameBox(x, y, color, w) { g.fillStyle = color; g.fillRect(x, y, TS, w); g.fillRect(x, y + TS - w, TS, w); g.fillRect(x, y, w, TS); g.fillRect(x + TS - w, y, w, TS); }
+function arrow(cx, cy, a, color) {   // 這一步要走的方向
+  g.save(); g.translate(cx, cy);
+  const ang = { 1: -Math.PI / 2, 2: Math.PI / 2, 3: Math.PI, 4: 0 }[a];
+  g.rotate(ang); g.fillStyle = C.ink;
+  g.fillRect(14, -6, 20, 12); g.beginPath(); g.moveTo(30, -13); g.lineTo(44, 0); g.lineTo(30, 13); g.closePath(); g.fill();
+  g.fillStyle = color; g.fillRect(16, -3, 18, 6); g.beginPath(); g.moveTo(33, -8); g.lineTo(40, 0); g.lineTo(33, 8); g.closePath(); g.fill();
+  g.restore();
+}
+function drawBoard() {
+  if (!app.frames.length) return;
+  const f = app.frames[app.k], S = f.S, Pm = P();
+  g.imageSmoothingEnabled = false;
+  g.fillStyle = C.page; g.fillRect(0, 0, cv.width, cv.height);
+  g.fillStyle = C.ink; g.fillRect(OX - 6, OY - 6, OH.N * TS + 12, OH.N * TS + 12);
+  for (let y = 0; y < OH.N; y++) for (let x = 0; x < OH.N; x++) { const h = hash(x, y, app.seed) % 10; spr(h < 7 ? 'grass0' : h < 9 ? 'grass1' : 'grass2', OX + x * TS, OY + y * TS, TS); }
+  const k = OH.ansK(S), human = app.mode === 'human' ? app.side : -1;
+  const hintH = human >= 0 ? OH.hintOf(S, human, Pm) : null;
+  const showAns = human < 0 || S.done || (hintH[0] !== null && hintH[1] !== null);   // 跟 AI 玩：只畫你自己知道的
+  S.pats.forEach((q, i) => {
+    const x = OX + q[0] * TS, y = OY + q[1] * TS;
+    spr('sand', x, y, TS); g.drawImage(shapeImg(i & 1, i >> 1), x, y, TS, TS);
+    if (showAns && (i === k || (!Pm.solo && i === 3 - k) || (Pm.solo && Pm.solo_pair && i === 3 - k))) frameBox(x, y, C.gold, 5);
+    if (showAns && i === k) { g.fillStyle = C.ink; g.fillRect(x + TS - 15, y + 1, 14, 14); g.fillStyle = C.gold; g.fillRect(x + TS - 10, y + 2, 4, 12); g.fillRect(x + TS - 14, y + 6, 12, 4); }
+  });
+  // 走過的路
+  for (let i = 0; i < 2; i++) {
+    if (soloIdle(i)) continue;
+    g.fillStyle = PCOL[i];
+    for (let j = 0; j < app.k; j++) { const p = app.frames[j].S.pos[i]; g.globalAlpha = .35 + .4 * j / Math.max(1, app.k); g.fillRect(OX + p[0] * TS + TS / 2 - 4, OY + p[1] * TS + TS / 2 - 4, 8, 8); }
+    g.globalAlpha = 1;
+  }
+  const vis = i => human < 0 || i === human || S.done || OH.visible(S, human, Pm);
+  if (!Pm.full_view) for (let i = 0; i < 2; i++) {          // 虛線框：這位玩家看得到夥伴的範圍（7×7）
+    if (soloIdle(i) || (human >= 0 && i !== human)) continue;
+    const me = S.pos[i], x0 = Math.max(0, me[0] - OH.VIEW), y0 = Math.max(0, me[1] - OH.VIEW), x1 = Math.min(OH.N, me[0] + OH.VIEW + 1), y1 = Math.min(OH.N, me[1] + OH.VIEW + 1);
+    g.strokeStyle = C.panel; g.lineWidth = 5; g.setLineDash([8, 6]);
+    g.strokeRect(OX + x0 * TS + 2, OY + y0 * TS + 2, (x1 - x0) * TS - 4, (y1 - y0) * TS - 4);
+    g.strokeStyle = PCOL[i]; g.lineWidth = 3; g.strokeRect(OX + x0 * TS + 2, OY + y0 * TS + 2, (x1 - x0) * TS - 4, (y1 - y0) * TS - 4); g.setLineDash([]);
+  }
+  const order = [0, 1].sort((i, j) => S.pos[i][1] - S.pos[j][1]);
+  const shown = shownDecision();
+  for (const i of order) {
+    if (!vis(i)) continue;
+    const p = S.pos[i], px = OX + p[0] * TS, py = OY + p[1] * TS;
+    if (S.locked[i]) frameBox(px, py, PCOL[i], 5);
+    spr(isHuman(i) ? 'human' : 'ai', px, py - TS * 0.15, TS);
+    const pi = OH.patAt(S.pats, p);
+    if (pi >= 0) { const m = 22; g.fillStyle = C.panel; g.fillRect(px + TS - m - 3, py + TS - m - 3, m + 4, m + 4); g.drawImage(shapeImg(pi & 1, pi >> 1), px + TS - m - 1, py + TS - m - 1, m, m); }
+    if (shown.d && shown.ahead && shown.d[i] && !S.locked[i] && shown.d[i].act > 0) arrow(px + TS / 2, py + TS / 2, shown.d[i].act, PCOL[i]);
+    const st = S.locked[i] ? '・站定' : '';
+    tag(PNAME[i] + st, px + TS / 2, p[1] === 0 ? py + TS + 2 : py - TS * 0.15 - 26, PCOL[i]);
+  }
+}
+
+// ---------- 側邊：兩位玩家 ----------
+// 看 AI 自己玩、或翻回前面的步：顯示「這一步它怎麼選」（還沒走）；跟 AI 玩的最新一步：它的選擇要等你走了才揭曉，先顯示上一步的
+function shownDecision() {
+  const f = app.frames[app.k];
+  if (waitingHuman()) return app.k > 0 ? { d: app.frames[app.k - 1].dec, t: app.k - 1, ahead: false } : { d: null, t: -1, ahead: false };
+  if (f.S.done) return app.k > 0 ? { d: app.frames[app.k - 1].dec, t: app.k - 1, ahead: false } : { d: null };
+  return { d: f.dec, t: app.k, ahead: true };
+}
+function barsHTML(d, i) {
+  const col = PCOL[i];
+  return '<div class="bars num" role="list">' + d.probs.map((p, a) => {
+    const ch = a === d.act;
+    return `<span class="lab${ch ? ' chosen' : ''}" role="listitem">${ACT_NAME[a]}</span>` +
+      `<span class="track${ch ? ' chosen' : ''}"><span class="fill" style="width:${(p * 100).toFixed(1)}%;background:${col}"></span></span>` +
+      `<span class="pct${ch ? ' chosen' : ''}">${pct(p, p < 0.1 ? 1 : 0)}</span>`;
+  }).join('') + '</div>';
+}
+function cardHTML(i) {
+  const f = app.frames[app.k], S = f.S, Pm = P(), sd = shownDecision();
+  const who = isHuman(i) ? '你' : soloIdle(i) ? '不動' : aiLabel(app.pair[i]);
+  const secret = app.mode === 'human' && !S.done;   // 跟 AI 玩時，局結束前不透露答案相關的資訊
+  let h = `<div class="who"><span class="pill" style="background:${PCOL[i]}">${PNAME[i]}</span><h3>${who}</h3></div>`;
+  if (soloIdle(i)) return h + `<p class="small">這一關只有 ${PNAME[1 - i]} 在走，${PNAME[i]} 開局就站定在原地，不會動。</p>`;
+  const hw = hintWords(OH.hintOf(S, i, Pm));
+  const always = Pm.hint_steps >= OH.MAXSTEP;
+  if (secret && !isHuman(i)) h += `<p class="small">線索：只有它自己知道，這回合結束後揭曉</p>`;
+  else if (secret && !hw) h += `<p class="small">線索：開局看過，要記住</p>`;
+  else h += `<p class="small">線索：${hw ? hw + (always ? '（一直看得到）' : '') : (Pm.hint_steps > 0 ? `開局看過「${hintWords(OH.hintOf({ ...S, t: 0 }, i, Pm))}」，第 ${Pm.hint_steps} 步後收起來，要記住` : '沒有線索')}</p>`;
+  if (!Pm.solo) h += `<p class="small">隊友：${Pm.full_view ? '一直看得到' : (OH.visible(S, i, Pm) ? '在虛線框內，看得到' : '在虛線框外，看不到')}</p>`;
+  const ls = lockSteps()[i];
+  if (ls) h += `<p class="small">第 ${ls.step} 步站定在${cellName(ls.pat)}${secret ? '' : `（${KIND[kindOf(S, ls.pat)]}）`}</p>`;
+  if (isHuman(i)) {
+    if (!S.done && S.locked[i]) h += `<p class="small muted">你已站定。按任一方向鍵或「停」，這一步就結算，AI 繼續走。</p>`;
+    if (!S.done && !S.locked[i]) h +=`<p class="small muted">${matchMedia('(pointer:coarse)').matches ? '用棋盤下的方向鍵走，「停」＝停。' : '方向鍵或 WASD 走，空白鍵＝停。'}在圖案格上停＝站定。</p>`;
+    return h;
+  }
+  if (!sd.d || !sd.d[i]) {
+    if (waitingHuman()) h += `<p class="small muted">它已經想好第 1 步了，你走了之後才揭曉。</p>`;
+    return h;
+  }
+  const d = sd.d[i], stepN = sd.t + 1;
+  if (S.locked[i] && sd.ahead) return h + `<p class="small muted">已站定，之後的動作不算數。</p>`;
+  h += `<p class="small">${sd.ahead ? `第 ${stepN} 步它想怎麼走` : `第 ${stepN} 步它是這樣選的${waitingHuman() ? `（第 ${stepN + 1} 步要等你走了才揭曉）` : ''}`}：<b style="font-weight:normal">走「${ACT_NAME[d.act]}」</b></p>`;
+  h += barsHTML(d, i);
+  h += `<p class="small">預期得分：<span class="num">${signed(d.value)}</span>（越接近 +1 越覺得會成功，越接近 −1 越覺得會失敗；離結束越遠，估計打的折扣越多，所以開局時通常不高）</p>`;
+  return h;
+}
+function resultHTML() {
+  const S = app.frames[app.k].S, ls = lockSteps();
+  const pts = { 1: '+1', 2: '−1', 3: '−1' }[S.outcome];
+  const why = { 1: P().solo ? '站上寶藏' : '兩人站滿正確的那一對', 2: '站錯格', 3: P().solo ? `${OH.MAXSTEP} 步內沒站定` : `${OH.MAXSTEP} 步內沒有兩人都站定` }[S.outcome];
+  const col = { 1: C.ok, 2: C.warn, 3: C.grey }[S.outcome];
+  const lines = [0, 1].filter(i => !soloIdle(i)).map(i => ls[i] ? `${PNAME[i]} 第 ${ls[i].step} 步站定在${cellName(ls[i].pat)}（${KIND[kindOf(S, ls[i].pat)]}）` : `${PNAME[i]} 沒站定`);
+  return `<div class="who"><span class="pill" style="background:${col}">${OUT_TEXT[S.outcome]}</span><h3>${why}（${pts} 分）</h3></div>` +
+    `<p class="small">寶藏是${cellName(OH.ansK(S))}${P().solo ? '' : `，正確的那一對是${cellName(OH.ansK(S))}＋${cellName(3 - OH.ansK(S))}`}。</p>` +
+    lines.map(l => `<p class="small">${l}</p>`).join('');
+}
+
+function render() {
+  const f = app.frames[app.k], S = f.S, Pm = P();
+  $('mode-watch').setAttribute('aria-pressed', String(app.mode === 'watch'));
+  $('mode-human').setAttribute('aria-pressed', String(app.mode === 'human'));
+  $('mode-human').disabled = !!Pm.solo;
+  $('side-pick').hidden = app.mode !== 'human';
+  for (let i = 0; i < 2; i++) $('side-' + i).setAttribute('aria-pressed', String(app.side === i));
+  $('mode-note').textContent = Pm.solo ? '這一關只有 1P 在走，2P 開局就站定不動，所以只能看 AI 自己玩。'
+    : app.mode === 'human' ? `你和${sp(aiLabel(app.pair[1 - app.side]))}同時出手：你選好動作，這一步才一起結算。` : '';
+  $('g-sample').setAttribute('aria-pressed', String(!app.greedy));
+  $('g-greedy').setAttribute('aria-pressed', String(app.greedy));
+  $('play').textContent = app.playing ? '暫停' : '播放';
+  $('play').disabled = app.mode !== 'watch';
+  $('back').disabled = app.k === 0;
+  $('fwd').disabled = S.done && latest() || waitingHuman();
+  const rem = OH.MAXSTEP - S.t;
+  $('stepline').textContent = `回合編號 ${app.seed}・已走 ${S.t} 步，還剩 ${rem} 步` + (latest() ? '' : `（在看第 ${app.k} 步，後面還有）`);
+  $('legend').textContent = (app.mode === 'human' && !S.done && !(OH.hintOf(S, app.side, Pm).every(v => v !== null)) ? '' :
+    Pm.solo ? '金框＋星號＝寶藏。' : '金框＝正確的那一對，星號＝寶藏。') + '彩色小點＝走過的路，箭頭＝這一步要走的方向。';
+  $('pad').classList.toggle('show', app.mode === 'human' && matchMedia('(pointer:coarse)').matches);
+  $('result').hidden = !S.done;
+  if (S.done) $('result').innerHTML = resultHTML();
+  $('card0').innerHTML = cardHTML(0); $('card1').innerHTML = cardHTML(1);
+  drawBoard();
+}
+
+// ---------- 事先跑好的統計 ----------
+// 兩人不同模型：讀這組的配對統計；同一個模型：配對統計有就用，沒有就用模型檔裡自己搭檔的統計
+function statsNow() {
+  const pr = PAIRS[app.group] && PAIRS[app.group][`${app.pair[0]}|${app.pair[1]}`];
+  if (pr) return pr;
+  return app.pair[0] === app.pair[1] ? M(0).stats : null;
+}
+function ruleChips(Pm) {
+  const r = [];
+  r.push(Pm.solo ? '一個人玩' : '兩個人玩');
+  r.push(Pm.both_hints ? (Pm.solo ? '知道寶藏的顏色和形狀' : '兩人都知道寶藏的顏色和形狀') : '1P 知道顏色、2P 知道形狀');
+  r.push(Pm.hint_steps >= OH.MAXSTEP ? '線索一直看得到' : Pm.hint_steps === 1 ? '線索只在第 1 步' : `線索只在前 ${Pm.hint_steps} 步`);
+  if (!Pm.solo) r.push(Pm.full_view ? '隊友一直看得到' : '隊友在 7×7 內才看得到');
+  r.push(Pm.solo ? (Pm.solo_pair ? '站上那一對任一格就成功' : '站上寶藏就成功') : '兩人站滿正確的那一對就成功');
+  r.push(`最多 ${OH.MAXSTEP} 步`);
+  return r;
+}
+function renderSummary() {
+  const st = statsNow(), Pm = P();
+  $('s-rules').innerHTML = ruleChips(Pm).map(s => `<span class="chip">${s}</span>`).join('');
+  $('s-none').hidden = !!st; $('s-has').hidden = !st; $('s-right').hidden = !st;
+  if (!st) { $('s-title').textContent = `${pairTitle()}，沒有事先跑好的統計`; return; }
+  $('s-title').textContent = `${pairTitle()}，${st.episodes.toLocaleString('en-US')} 回合的結果`;
+  const parts = [['成功', st.success, C.ok], ['站錯', st.wrong, C.warn], ['超時', st.timeout, C.grey]];
+  $('s-obar').innerHTML = parts.map(([n, v, c]) => v > 0 ? `<span title="${n} ${pct(v, 0)}" style="width:${v * 100}%;background:${c}"></span>` : '').join('');
+  $('s-obar').setAttribute('aria-label', parts.map(([n, v]) => `${n} ${pct(v, 0)}`).join('，'));
+  $('s-olegend').innerHTML = parts.map(([n, v, c]) => `<span><span class="sw" style="background:${c}"></span>${n} <b>${pct(v, 0)}</b></span>`).join('');
+  const lc = st.lock_combos, K = ['treasure', 'opposite', 'other', 'none'];
+  const get = (a, b) => lc[`${a}|${b}`] || 0;
+  if (Pm.solo) {
+    const me = Pm.solo_b ? 1 : 0;
+    const v = a => K.reduce((s, b) => s + (me === 0 ? get(a, b) : get(b, a)), 0);
+    $('s-combo').innerHTML = `<p class="small">只看 ${PNAME[me]}（另一位開局就站定不動）：</p><div class="tscroll"><table class="combo num"><tr>${K.map(a => `<th>${KIND[a]}</th>`).join('')}</tr>` +
+      `<tr>${K.map(a => `<td class="${a === 'treasure' ? 'win' : ''}">${pct(v(a), v(a) < 0.01 ? 1 : 0)}</td>`).join('')}</tr></table></div>` +
+      `<p class="small muted">相反的那格＝跟寶藏顏色、形狀都相反的那格。</p>`;
+  } else {
+    const win = get('treasure', 'opposite') + get('opposite', 'treasure');
+    $('s-combo').innerHTML = `<p class="small">一人站寶藏、一人站相反的那格：<b style="font-weight:normal" class="num">${pct(win, 0)}</b>（1P 站寶藏 ${pct(get('treasure', 'opposite'), 0)}、2P 站寶藏 ${pct(get('opposite', 'treasure'), 0)}）</p>` +
+      `<div class="tscroll"><table class="combo num"><tr><th>1P＼2P</th>${K.map(b => `<th>${KIND[b]}</th>`).join('')}</tr>` +
+      K.map(a => `<tr><th>${KIND[a]}</th>${K.map(b => { const v = get(a, b), w = (a === 'treasure' && b === 'opposite') || (a === 'opposite' && b === 'treasure');
+        return `<td class="${w ? 'win' : ''}" style="${v > 0 ? `background:rgba(242,193,78,${(0.15 + 0.6 * Math.sqrt(v)).toFixed(2)})` : ''}">${v > 0 ? pct(v, v < 0.01 ? 1 : 0) : '–'}</td>`; }).join('')}</tr>`).join('') +
+      `</table></div><p class="small muted">列＝1P 站在哪，欄＝2P 站在哪；金框＝成功的兩種站法。相反的那格＝跟寶藏顏色、形狀都相反的那格（和寶藏合成正確的那一對）。</p>`;
+  }
+  $('s-lock').innerHTML = [0, 1].filter(i => !(Pm.solo && i === (Pm.solo_b ? 0 : 1))).map(i => histSVG(st.lock_step_hist[i], i, st.episodes)).join('');
+}
+function histSVG(hist, i, n) {
+  const tot = hist.reduce((a, b) => a + b, 0);
+  let c = 0, med = 0; for (let s = 0; s < hist.length; s++) { c += hist[s]; if (c >= tot / 2) { med = s; break; } }
+  const W = 320, H = 70, L = 4, B = 18, bw = (W - 2 * L) / hist.length, mx = Math.max(...hist);
+  const ink = C.ink;
+  let s = `<svg viewBox="0 0 ${W} ${H + 6}" role="img" aria-label="${PNAME[i]} 站定的步數分布，中位數第 ${med} 步">`;
+  s += `<line x1="${L}" x2="${W - L}" y1="${H - B}" y2="${H - B}" stroke="${ink}" stroke-width="1.5"/>`;
+  hist.forEach((v, k) => { if (!v) return; const h = (H - B - 6) * v / mx;
+    s += `<rect x="${(L + k * bw + 0.5).toFixed(1)}" y="${(H - B - h).toFixed(1)}" width="${(bw - 1).toFixed(1)}" height="${h.toFixed(1)}" fill="${PCOL[i]}"><title>第 ${k} 步站定：${v} 回合</title></rect>`; });
+  for (let k = 0; k <= 50; k += 10) s += `<text x="${(L + (k + 0.5) * bw).toFixed(1)}" y="${H}" font-size="11" text-anchor="middle" fill="${ink}" font-family="Cubic11, sans-serif">${k}</text>`;
+  s += `<line x1="${(L + (med + 0.5) * bw).toFixed(1)}" x2="${(L + (med + 0.5) * bw).toFixed(1)}" y1="2" y2="${H - B}" stroke="${ink}" stroke-width="1.5" stroke-dasharray="3 2"/></svg>`;
+  return `<p class="small"><span class="pill" style="background:${PCOL[i]}">${PNAME[i]}</span> 有站定的回合裡，一半在第 <span class="num">${med}</span> 步以前站定；另有 ${n - tot} 回合沒站定</p>` + s;
+}
+
+// ---------- 操作 ----------
+const randSeed = () => 1 + Math.floor(Math.random() * 99999);
+// ---------- 選模型 ----------
+function msg(t) { $('pick-msg').textContent = t || ''; $('pick-msg').hidden = !t; }
+async function setPair(a, b) {
+  try {
+    msg('載入中…');
+    const gr = GROUP_OF[a];
+    await Promise.all([ensureModel(a), ensureModel(b), ensurePairs(gr)]);
+    if (!sameRules(MODELS[a], MODELS[b])) { msg(`${nameOf(a)} 和 ${nameOf(b)} 是在不同規則下練的，不能一起玩。`); return; }
+    msg('');
+  } catch (e) { msg('讀不到模型檔：' + e.message); return; }
+  stop();
+  app.group = GROUP_OF[a].id; app.pair = [a, b];
+  if (P().solo) app.mode = 'watch';
+  renderPicker(); renderSummary(); newGame(app.seed);
+}
+function setGroup(id) {
+  const gr = MAN.groups.find(g => g.id === id), d = gr.default || [gr.models[0].id, gr.models[0].id];
+  setPair(d[0], d[1]);
+}
+function renderPicker() {
+  $('groups').innerHTML = '';
+  for (const gr of MAN.groups) {
+    const b = document.createElement('button');
+    b.className = 'btn'; b.type = 'button'; b.textContent = gr.title;
+    b.setAttribute('aria-pressed', String(gr.id === app.group));
+    b.onclick = () => { if (gr.id !== app.group) setGroup(gr.id); };
+    $('groups').appendChild(b);
+  }
+  const gr = G(); if (!gr) return;
+  $('gnote').innerHTML = gr.note || '';
+  const body = $('gbody'); body.innerHTML = '';
+  const ids = gr.models.map(e => e.id);
+  if (gr.pairable && PAIRS[gr.id]) {                        // 配對表：列＝1P、欄＝2P，格子＝這一組事先跑的成功率，點了就換
+    const pr = PAIRS[gr.id];
+    let h = '<div class="tscroll"><table class="combo num pairs"><tr><th>1P＼2P</th>' + ids.map(j => `<th>${nameOf(j)}</th>`).join('') + '</tr>';
+    for (const i of ids) {
+      h += `<tr><th>${nameOf(i)}</th>`;
+      for (const j of ids) {
+        const st = pr[`${i}|${j}`], on = app.pair[0] === i && app.pair[1] === j;
+        const bg = st ? `background:rgba(242,193,78,${(0.1 + 0.8 * st.success).toFixed(2)})` : '';
+        h += `<td class="${i === j ? 'diag' : ''}" style="${bg}"><button type="button" class="cell" data-a="${i}" data-b="${j}" aria-pressed="${on}" ` +
+          `aria-label="1P ${nameOf(i)}，2P ${nameOf(j)}${st ? `，成功率 ${pct(st.success, 0)}` : ''}">${st ? pct(st.success, 0) : '–'}</button></td>`;
+      }
+      h += '</tr>';
+    }
+    body.innerHTML = h + '</table></div>';
+    body.querySelectorAll('button.cell').forEach(b => b.onclick = () => setPair(b.dataset.a, b.dataset.b));
+  } else if (gr.pairable) {                                 // 沒有配對統計：1P、2P 各挑一個
+    for (let s = 0; s < 2; s++) {
+      const row = document.createElement('div'); row.className = 'row';
+      row.innerHTML = `<span class="pill" style="background:${PCOL[s]}">${PNAME[s]}</span>`;
+      for (const id of ids) {
+        const b = document.createElement('button'); b.className = 'btn'; b.type = 'button'; b.textContent = nameOf(id);
+        b.setAttribute('aria-pressed', String(app.pair[s] === id));
+        b.onclick = () => { const p = app.pair.slice(); p[s] = id; if (GROUP_OF[p[1 - s]] !== gr) p[1 - s] = id; setPair(p[0], p[1]); };
+        row.appendChild(b);
+      }
+      body.appendChild(row);
+    }
+  } else {                                                  // 兩人用同一個模型
+    const grid = document.createElement('div'); grid.className = 'models'; grid.style.setProperty('--n', ids.length);
+    for (const e of gr.models) {
+      const b = document.createElement('button'); b.className = 'btn'; b.type = 'button';
+      b.innerHTML = `${e.name}<small>${e.desc || ''}</small>`;
+      b.setAttribute('aria-pressed', String(app.pair[0] === e.id));
+      b.onclick = () => setPair(e.id, e.id);
+      grid.appendChild(b);
+    }
+    body.appendChild(grid);
+  }
+  if (gr.pairable && gr.models.some(e => e.desc)) {
+    const ul = document.createElement('ul'); ul.className = 'small descs';
+    ul.innerHTML = gr.models.filter(e => e.desc).map(e => `<li><b>${e.name}</b>：${e.desc}</li>`).join('');
+    body.appendChild(ul);
+  }
+}
+let nFile = 0;
+const fileLabel = n => { const b = n.replace(/\.json$/i, ''), m = b.match(/^m([1-6])$/), g = b.match(/^stage([1-4])$/);   // 訓練程式匯出的檔名 → 跟清單同樣的名稱
+  return m ? `AI ${m[1]}` : g ? `第 ${g[1]} 關` : b; };
+$('file').addEventListener('change', async e => {   // 可一次選多個檔
+  const files = [...e.target.files]; e.target.value = '';
+  let first = null;
+  for (const f of files) {
+    if (f.name === 'pairs.json' || f.name === 'manifest.json') continue;   // 整個資料夾選進來時跳過清單與配對統計
+    let m;
+    try { m = JSON.parse(await f.text()); checkModel(m, f.name); } catch (err) { msg(err instanceof SyntaxError ? `${f.name} 不是 JSON 檔` : err.message); return; }
+    let gr = MAN.groups.find(g => g.id === 'files');
+    if (!gr) { gr = { id: 'files', title: '自己開的檔', note: '這裡放你從電腦開的模型檔。同規則練的可以一起玩。', pairable: true, models: [] }; MAN.groups.push(gr); }
+    const id = 'f' + (++nFile), e2 = { id, name: fileLabel(f.name), file: null };
+    gr.models.push(e2); register(gr); MODELS[id] = m;
+    first = first || id;
+  }
+  if (first) setPair(first, first);
+});
+
+$('mode-watch').onclick = () => { if (app.mode !== 'watch') { app.mode = 'watch'; newGame(app.seed); } };
+$('mode-human').onclick = () => { if (app.mode !== 'human' && !P().solo) { app.mode = 'human'; newGame(app.seed); cv.focus(); } };
+$('side-0').onclick = () => { app.side = 0; newGame(app.seed); cv.focus(); };
+$('side-1').onclick = () => { app.side = 1; newGame(app.seed); cv.focus(); };
+$('new').onclick = () => newGame(randSeed());
+$('replay').onclick = () => { const v = parseInt($('seed').value, 10); newGame(Number.isFinite(v) && v >= 0 ? v : app.seed); };
+$('seed').addEventListener('keydown', e => { if (e.key === 'Enter') $('replay').click(); });
+$('back').onclick = () => { stop(); if (app.k > 0) app.k--; render(); };
+$('fwd').onclick = () => { stop(); advance(); render(); };
+$('play').onclick = () => { if (app.playing) { stop(); render(); } else play(); };
+$('g-sample').onclick = () => { stop(); regreedy(false); };
+$('g-greedy').onclick = () => { stop(); regreedy(true); };
+function humanMove(a) {
+  if (!waitingHuman()) return;
+  const S = app.frames[app.k].S;
+  advance(S.locked[app.side] ? 0 : a); render();
+}
+document.querySelectorAll('#pad .btn').forEach(b => b.addEventListener('click', () => humanMove(+b.dataset.a)));
+const KEYS = { ArrowUp: 1, KeyW: 1, ArrowDown: 2, KeyS: 2, ArrowLeft: 3, KeyA: 3, ArrowRight: 4, KeyD: 4, Space: 0 };
+addEventListener('keydown', e => {
+  if (e.target && (e.target.tagName === 'INPUT' || (e.target.tagName === 'BUTTON' && e.code === 'Space'))) return;
+  if (e.repeat || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (app.mode === 'human') {
+    if (e.code in KEYS) { e.preventDefault(); humanMove(KEYS[e.code]); }
+  } else if (e.target === cv) {   // 看 AI 玩時，棋盤有焦點：← → 換步、空白鍵播放／暫停
+    if (e.code === 'ArrowLeft') { e.preventDefault(); $('back').click(); }
+    else if (e.code === 'ArrowRight') { e.preventDefault(); $('fwd').click(); }
+    else if (e.code === 'Space') { e.preventDefault(); $('play').click(); }
+  }
+});
+
+(async () => {
+  try { MAN = await getJSON(BASE + 'manifest.json'); } catch (e) {
+    msg(location.protocol === 'file:' ? '直接點兩下開網頁時，瀏覽器不讓網頁讀資料夾裡的模型檔。請照說明用本機伺服器開，或按「開啟模型檔」選 models 資料夾裡的模型檔。'
+      : '讀不到模型清單：' + e.message);
+    return;
+  }
+  MAN.groups.forEach(register);
+  app.seed = 2026;
+  setGroup(MAN.groups[0].id);
+})();
+if (document.fonts && document.fonts.load) document.fonts.load('18px Cubic11').then(() => drawBoard()).catch(() => {});
+
+</script>

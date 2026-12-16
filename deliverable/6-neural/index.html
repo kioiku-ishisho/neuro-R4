@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 的網路狀態分析</title>
+<style>
+:root{
+  --bg:#fbfaf7; --fg:#222; --fg2:#5d5d5d; --line:#dedad2; --card:#ffffff; --accent:#1f7a52;
+  --serif:"Noto Serif TC","Source Han Serif TC","PMingLiU",serif;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --bg:#1c1c1e; --fg:#e8e6e1; --fg2:#a9a6a0; --line:#3a3a3c; --card:#ffffff; --accent:#5cc49a; } }
+:root[data-theme="dark"]{ --bg:#1c1c1e; --fg:#e8e6e1; --fg2:#a9a6a0; --line:#3a3a3c; --card:#ffffff; --accent:#5cc49a; }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--serif);font-size:17px;line-height:1.85;padding:32px 16px 64px}
+main{max-width:760px;margin:0 auto}
+h1{font-family:var(--sans);font-size:28px;line-height:1.35;margin:0 0 8px;font-weight:700}
+.lede{color:var(--fg2);margin:0 0 32px}
+h2{font-family:var(--sans);font-size:20px;margin:40px 0 10px;font-weight:700}
+h2 .n{color:var(--accent);margin-right:.4em}
+p{margin:0 0 14px}
+figure{margin:20px 0 26px}
+figure img{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:8px}
+figcaption{font-family:var(--sans);font-size:14px;line-height:1.7;color:var(--fg2);margin-top:8px}
+figcaption b{color:var(--fg);font-weight:700}
+.tscroll{overflow-x:auto;margin:12px 0 20px}
+table{border-collapse:collapse;font-family:var(--sans);font-size:14.5px;line-height:1.6;width:100%;min-width:520px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{font-weight:700;border-bottom:2px solid var(--fg2)}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{font-family:var(--sans);font-size:14px;color:var(--fg2)}
+ul{margin:0 0 14px;padding-left:1.3em}
+li{margin:4px 0}
+h3{font-family:var(--sans);font-size:17px;margin:26px 0 6px;font-weight:700}
+figure.half{max-width:520px}
+.qtable{min-width:900px}
+.qtable td:first-child{white-space:normal;min-width:12em}
+.tscroll.wide{width:min(1040px,calc(100vw - 32px));margin-left:50%;transform:translateX(-50%)}
+.kind{font-size:12.5px;color:var(--fg2);white-space:nowrap}
+code{overflow-wrap:anywhere}
+tr.grp td{background:var(--line);font-weight:700;font-size:13.5px}
+</style>
+<style>
+:root{--red:#d2453a;--blue:#2f6fd0;--tile:#e9b98a;--ok:#1f7a52}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --ok:#5cc49a; } }
+:root[data-theme="dark"]{ --ok:#5cc49a; }
+.pairs{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;font-family:var(--sans);font-size:14.5px;margin:6px 0 4px}
+.pair{display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;color:#222}
+.pair.ok{border:2px solid var(--ok)}
+.pair .tag{margin-left:6px;color:#5d5d5d}
+.pair.ok .tag{color:#1f7a52;font-weight:700}
+.tile{width:30px;height:30px;background:var(--tile);border-radius:3px;display:grid;place-items:center;flex:none}
+.tile i{display:block;width:18px;height:18px}
+.tile .c{border-radius:50%}
+.tile .r{background:var(--red)} .tile .b{background:var(--blue)}
+.pairs-fig{margin:8px 0 28px}
+figure.half{max-width:520px}
+</style>
+</head>
+<body>
+<main>
+<h1>AI 的網路狀態分析</h1>
+<figure class="pairs-fig">
+<div class="pairs" role="img" aria-label="兩對圖案：紅圓加藍方是正確的那一對；紅方加藍圓是另一對。">
+  <div class="pair ok"><span class="tile"><i class="c r"></i></span>＋<span class="tile"><i class="b"></i></span><span class="tag">正確的那一對</span></div>
+  <div class="pair"><span class="tile"><i class="r"></i></span>＋<span class="tile"><i class="c b"></i></span><span class="tag">另一對</span></div>
+</div>
+<figcaption>遊戲規則：每回合隨機抽一個答案（一個顏色加一個形狀，例如紅色、圓形）。1P 只知道答案的顏色，2P 只知道答案的形狀，這是兩人各自的私有資訊。正確的那一對是符合答案的那格（紅圓），加上顏色和形狀都相反的那格（藍方）；兩人要分別站上這兩格才算成功，單獨一人分不出是哪一對。完整規則見〈任務內容與設計理念〉，行為結果見〈AI 的行為分析〉。</figcaption>
+</figure>
+
+<p class="lede">AI 每一步把看到的東西更新進 128 個數字，再帶到下一步，這 128 個數字稱為網路狀態。1P 的顏色要到兩人第一次互相看到之後，才影響到 2P 的網路狀態：看到後第 25 步，把 2P 這時的網路狀態換成「1P 拿另一個顏色」那一版的，有 49%～68% 的回合 2P 會改站新的那一對（另一版裡正確的那一對；第 1 節）。直接從網路狀態讀隊友的私有資訊，看到之後讀對率上升，而且讀得出光靠看過的畫面讀不到的部分；但看到之前就已讀得出一些，所以「讀得出」本身不能證明資訊傳過去了（第 2 節）。照 Zhang 等人（2025）的方法找出 1P 和 2P 的網路狀態一起變化的部分，裡面主要是兩人都看得到的東西（第幾步、圖案在哪），同一開局另一次玩出來、沒有跟這個 1P 一起玩過的 2P 也一樣（第 3 節）。</p>
+
+<h2><span class="n">1</span>1P 的私有資訊什麼時候進入 2P 的網路狀態</h2>
+<p>〈AI 的行為分析〉發現：同一個開局玩兩次，只把 1P 拿到的顏色換掉，2P 最後站的那一對有 84%～87% 跟著換。2P 拿到的形狀兩次相同，它只能從 1P 的走法得知顏色變了。這一節問 2P 在哪一步已經把這個資訊存進網路狀態。</p>
+<p>做法是交換網路狀態（圖 1）。原版裡 1P 拿紅色，另一版只把 1P 換成藍色，兩版的地圖、起點與隨機數都相同。在第 t 步，把原版 2P 的網路狀態換成另一版 2P 同一步的網路狀態，之後原版照常玩完。交換之後，原版的 2P 看到的仍是原版的畫面，只有網路狀態來自另一版。原版的 2P 若因此改站新的那一對（另一版裡正確的那一對），表示換入的網路狀態已經帶著足以改變選擇的資訊。</p>
+<p>比較用兩種對照，交換的也是另一版的網路狀態，但另一版的 1P 指的仍是原本那一對：「換私有資訊，但指向同一對」讓 1P 拿藍色，同時把它眼中所有圖案的顏色對調；「只讓走法隨機不同」不換顏色，只讓 1P 的走法隨機不同。兩種對照裡 1P 的走法都和原版不同，但沒有帶來新的那一對的資訊。</p>
+<figure>
+<a href="figs/fig1_method.png" target="_blank"><img src="figs/fig1_method.png" alt="做法示意：上排原版、下排另一版，各為 2P 每一步的網路狀態。兩人第一次互相看到之前兩排相同；第 t 步把下排的狀態換到上排，看原版 2P 最後站原來那一對還是新的那一對。"></a>
+<figcaption><b>圖 1　交換網路狀態的做法。</b>兩人第一次互相看到之前，兩版 2P 的網路狀態完全相同（灰）；看到之後開始不同。在第 t 步交換，之後原版照常進行。</figcaption>
+</figure>
+<p>在兩人第一次互相看到的那一步交換，原版 2P 只有 1%～2% 改站新的那一對；看到後第 10 步交換是 9%～27%，第 20 步 33%～63%，第 25 步 49%～68%。兩種對照一直在 1%～4%（圖 2）。</p>
+<figure>
+<a href="figs/fig2_when.png" target="_blank"><img src="figs/fig2_when.png" alt="交換時間與改站比例：綠線（AI 1）從約 2% 升到第 25 步的 68%，綠色色帶（六個 AI）在第 25 步為 49%～68%；兩條灰色對照線一直在 5% 以下。"></a>
+<figcaption><b>圖 2　越晚交換，原版 2P 越常改站新的那一對。</b>三條線都是 AI 1（六個 AI 中最高的），色帶是六個 AI 的範圍。圖以換 1P 的顏色、看 2P 描述；數值是這個方向與反方向（換 2P 的形狀、看 1P）的平均，兩個方向結果相近。</figcaption>
+</figure>
+
+<h2><span class="n">2</span>從網路狀態讀隊友的私有資訊</h2>
+<p>第 1 節換的是整份網路狀態。這一節直接問：每一步的網路狀態裡，讀不讀得出隊友的私有資訊（1P 讀 2P 的形狀，2P 讀 1P 的顏色），讀對率隨回合內的時間怎麼變。自己的私有資訊相同的步分開讀，所以亂猜是 0.5；這時讀出隊友的私有資訊，等於讀出哪一對才正確。</p>
+<p>讀得出不一定是網路自己存下的：一個 AI 看過的畫面，包括它看過的隊友走過的路，本身就帶著隊友的私有資訊。所以用同一種讀法，另外只用「看過的畫面」讀一次：把這一步與之前看過的畫面整理成一組數字（自己與圖案的位置、第幾步、看過的隊友走過的路），不用網路狀態。網路狀態讀得比它準的部分，才是光靠看過的畫面讀不到、網路狀態裡另外有的。</p>
+<p>看到隊友之後，兩種讀法都上升（圖 3）。看到後第 21～30 步，AI 1～4 的網路狀態讀對率 0.88～0.94，只用看過的畫面 0.65～0.73。AI 5、6 的網路狀態只有 0.58、0.62，低於只用看過的畫面（0.68、0.73），但兩者合在一起讀是 0.79、0.83，仍比只用看過的畫面高。所以六個 AI 的網路狀態裡，都有光靠看過的畫面讀不到的、隊友的私有資訊。</p>
+<p>讀得出不等於傳過來了。兩人第一次互相看到之前，網路狀態的讀對率已有 0.52～0.60；整回合都沒碰面的回合（每個 AI 22～132 回合）也有 0.57～0.77。但第 1 節的成對重玩裡，看到之前兩版 2P 的網路狀態完全相同：這時換掉 1P 的私有資訊，改變不了 2P 的網路狀態，所以這部分不是隊友傳過來的。一個可能的來源是：到這一步都還沒碰到隊友，表示隊友不在自己走過的地方，而隊友往哪走跟它的私有資訊有關。因此圖 3 要看的是看到之後比看到之前多出來的部分；私有資訊有沒有傳過去，由第 1 節的交換回答。</p>
+<figure>
+<a href="figs/fig_read.png" target="_blank"><img src="figs/fig_read.png" alt="讀對率隨第一次互相看到之後的步數上升：網路狀態（綠實線，AI 1）從看到前約 0.60 升到第 21～30 步約 0.94；只用看過的畫面（灰虛線）從約 0.54 升到約 0.73。綠色色帶下緣是 AI 5、6，約 0.6。"></a>
+<figcaption><b>圖 3　看到隊友之後，網路狀態讀得出隊友的私有資訊；AI 1～4 比只用看過的畫面讀得準。</b>兩條線是 AI 1，色帶是六個 AI 的範圍（網路狀態色帶的下緣是 AI 5、6）。兩條線用同一種讀法。讀對率是隊友私有資訊為 0 的步與為 1 的步各自讀對比例的平均，亂猜為 0.5；看到前就高於 0.5 的原因見正文。只用兩人都還沒站定的步；1P 讀 2P 與 2P 讀 1P 合在一起算。</figcaption>
+</figure>
+
+<h2><span class="n">3</span>兩人網路狀態一起變化的部分</h2>
+<p>Zhang 等人（2025）分析兩隻互動的老鼠與兩個互動的 AI 時，在雙方同一時間的活動中，找出兩邊一起變化最多的方向（共享方向）。一個方向是 128 個數字的一種組合：把某一步的 128 個數字各乘上固定的倍數再相加，得到這一步在這個方向上的數值。這個方法替 1P、2P 各挑一個方向，使兩人的數值在所有步裡一起變化得最多。他們再看哪些行為能解釋這些數值。這一節用同樣的方法分析 1P 與 2P 的網路狀態。</p>
+<p>兩人看著同一張地圖、經歷同樣的步數，網路狀態即使沒有互動也可能一起變化，所以拿同一個 1P，配上三種 2P 比較：真隊友是跟它一起玩的 2P；假隊友是同一開局（同一張地圖、同樣的私有資訊）另一次遊戲裡的 2P，沒有跟這個 1P 一起玩過；未訓練網路是結構相同、還沒訓練過的網路，不自己玩，而是把真隊友 2P 每一步看到的畫面原封不動餵給它。在第一個共享方向上，1P 與 2P 的相關，真隊友為 0.96～0.98，假隊友 0.95～0.97，未訓練網路為 0.50～0.60（圖 4）。真隊友與假隊友的相關只差 0.01 左右，未訓練網路低得多。</p>
+<figure>
+<a href="figs/fig3_example.png" target="_blank"><img src="figs/fig3_example.png" alt="三張散點圖，每一點是一步，橫軸是 1P、縱軸是 2P 在第一個共享方向上的數值：真隊友與假隊友排成一直線（相關 0.96、0.95），未訓練網路散開（相關 0.59）。"></a>
+<figcaption><b>圖 4　同一個 1P 配三種 2P，兩人在第一個共享方向上的數值。</b>每一點是一步（AI 1，從全部 2,000 回合隨機取 4,000 步）。三組各自找共享方向。</figcaption>
+</figure>
+<p>接著用幾項資訊（第幾步與圖案位置、自己的位置、隊友的位置等）去解釋前兩個共享方向上的數值，看每一項單獨貢獻多少。三組都以「第幾步、圖案在哪」貢獻最大：真隊友 35%～47%，假隊友 37%～47%，未訓練網路 28%～38%；其他各項都不超過 5%。真隊友與假隊友在每一項的差距都在 2.2 個百分點以內（圖 5）。</p>
+<figure>
+<a href="figs/fig4_plsc.png" target="_blank"><img src="figs/fig4_plsc.png" alt="共享方向的數值由哪些資訊解釋：三組都以第幾步與圖案位置最大；真隊友與假隊友幾乎等長。"></a>
+<figcaption><b>圖 5　三組的共享方向主要都跟兩人看得到的東西有關。</b>每一項的長度是它單獨的貢獻：把這一項打亂後重新解釋，解釋量少掉多少（占前兩個共享方向總變化的百分比）；各項合計低於全部項目一起的解釋量（真隊友 60%～78%），差額是幾項共同解釋、分不出歸屬的部分。長條是六個 AI 的平均，黑點是各 AI。私有資訊在共享方向裡的貢獻幾乎為 0，沒有畫；網路狀態裡讀不讀得出隊友的私有資訊，見第 2 節。</figcaption>
+</figure>
+
+<h2><span class="n">方法</span></h2>
+<h3>資料</h3>
+<p>六個 AI 與〈AI 的行為分析〉相同：AI 1（訓練步驟邊試邊調，中途挑選過），加上把這套做法整理成固定流程、重練 10 次裡成功的五個（〈AI 的架構與訓練〉）。各自跟自己的複本一起玩，在正式規則下玩 2,000 回合，六個 AI 用同一批開局。網路狀態是 AI 在每一步看完該步畫面、決定該步動作時的 128 個數字。</p>
+
+<h3>第 1 節：交換網路狀態</h3>
+<p>以換 1P 的顏色、看 2P 為例（換 2P 的形狀、看 1P 的做法對稱）。成對重玩用同一批開局與同一組隨機數，玩以下幾個版本：原版；只把 1P 的顏色換掉的另一版；以及兩種對照版。「換私有資訊，但指向同一對」把 1P 的顏色換掉，同時把它眼中所有圖案的顏色對調，1P 指的仍是原本那兩格，但它的輸入與走法都改變。「只讓走法隨機不同」不換顏色，只讓 1P 每一步用另一組隨機數決定動作。</p>
+<p>交換時重玩原版：第 t 步 2P 的動作照原版決定後，把帶進下一步的 2P 網路狀態換成另一版同一步的狀態，之後兩人照常互動到回合結束（2P 走法一變，兩人之後看到的畫面也跟著變）。t 從任一版裡兩人第一次互相看到的那一步起算，取第 0、2、4、6、8、10、13、16、20、25、30 步；另在第一次互相看到前 2 步做程式檢查，此時兩版狀態相同，六個 AI 改站都是 0。</p>
+<p>只用交換那一步兩版的 1P、2P 都還沒站定、回合還沒結束，且原版 2P 最後有站定的回合；1P 站定後，它站的格子本身就透露答案，所以排除。每回合的結果分三類：2P 最後站的那一對與原版相同、改站新的那一對、到第 50 步都沒站定。圖 2 是「改站新的那一對」占全部有效回合的比例。各 AI 的結果（兩個方向平均）：</p>
+<div class="tscroll wide"><table class="qtable"><thead><tr><th>AI</th><th class="num">第一次互相看到時交換</th><th class="num">第 10 步交換</th><th class="num">第 20 步交換</th><th class="num">第 25 步交換</th><th class="num">兩種對照（第 0～30 步）</th><th class="num">第 25 步交換後沒站定</th></tr></thead><tbody>
+<tr><td style="white-space:nowrap">AI 1</td><td class="num">2%</td><td class="num">27%</td><td class="num">63%</td><td class="num">68%</td><td class="num">2%～4%</td><td class="num">17%</td></tr>
+<tr><td style="white-space:nowrap">AI 2</td><td class="num">2%</td><td class="num">17%</td><td class="num">49%</td><td class="num">58%</td><td class="num">1%～4%</td><td class="num">17%</td></tr>
+<tr><td style="white-space:nowrap">AI 3</td><td class="num">1%</td><td class="num">9%</td><td class="num">33%</td><td class="num">49%</td><td class="num">1%～3%</td><td class="num">18%</td></tr>
+<tr><td style="white-space:nowrap">AI 4</td><td class="num">1%</td><td class="num">18%</td><td class="num">50%</td><td class="num">57%</td><td class="num">1%～4%</td><td class="num">19%</td></tr>
+<tr><td style="white-space:nowrap">AI 5</td><td class="num">1%</td><td class="num">12%</td><td class="num">38%</td><td class="num">50%</td><td class="num">1%～4%</td><td class="num">18%</td></tr>
+<tr><td style="white-space:nowrap">AI 6</td><td class="num">1%</td><td class="num">10%</td><td class="num">42%</td><td class="num">53%</td><td class="num">1%～3%</td><td class="num">20%</td></tr>
+</tbody></table></div>
+<p>越晚交換，到第 50 步都沒站定的回合也越多（第 25 步交換為 17%～20%，對照 4%～6%），所以圖 2 在第 30 步略降。</p>
+<p>換入的網路狀態與原版的差距（把 128 個數字當成一個點，兩點的距離）隨交換時間變大：另一版在第 0 步約 1、第 30 步約 8～9；兩種對照在第 30 步約 2～3.5。依差距分組時，差距 3 以下三者相近；差距 5 以上時另一版為 47%～60%、對照 4%～16%，但對照在這個範圍的回合很少。</p>
+<div class="tscroll wide"><table class="qtable"><thead><tr><th>換入的網路狀態與原版的差距</th><th class="num">另一版（1P 拿藍色）</th><th class="num">對照：換私有資訊，但指向同一對</th><th class="num">對照：只讓走法隨機不同</th></tr></thead><tbody>
+<tr><td>0–1</td><td class="num">0%～2%<span class="kind">（2,744～4,509 回合）</span></td><td class="num">1%<span class="kind">（7,942～9,659 回合）</span></td><td class="num">1%～2%<span class="kind">（4,420～7,096 回合）</span></td></tr>
+<tr><td>1–2</td><td class="num">2%～4%<span class="kind">（2,340～4,032 回合）</span></td><td class="num">2%～3%<span class="kind">（3,293～5,328 回合）</span></td><td class="num">2%～4%<span class="kind">（5,150～8,191 回合）</span></td></tr>
+<tr><td>2–3</td><td class="num">3%～6%<span class="kind">（1,614～2,752 回合）</span></td><td class="num">3%～6%<span class="kind">（1,219～2,412 回合）</span></td><td class="num">2%～5%<span class="kind">（1,932～3,689 回合）</span></td></tr>
+<tr><td>3–5</td><td class="num">5%～16%<span class="kind">（2,494～3,543 回合）</span></td><td class="num">4%～8%<span class="kind">（766～1,360 回合）</span></td><td class="num">3%～6%<span class="kind">（1,028～1,891 回合）</span></td></tr>
+<tr><td>5 以上</td><td class="num">47%～60%<span class="kind">（4,290～7,538 回合）</span></td><td class="num">8%～16%<span class="kind">（182～614 回合）</span></td><td class="num">4%～11%<span class="kind">（210～675 回合）</span></td></tr>
+</tbody></table></div>
+<p>同一批回合指在第 0、2、4、6、8、10、13、16 步每一步都符合上述條件的回合（每個 AI 1,527～1,714 回合）：第 16 步交換的改站比例為 22%～53%，對照 2%～4%。一個回合在某一步交換後改站時，之後每一步交換也都改站的比例為 53%～73%（不算第一次改站就在第 16 步的回合）。</p>
+
+<h3>第 2 節：讀隊友的私有資訊</h3>
+<p>資料同上，只用回合還沒結束、兩人都還沒站定的步（每個 AI 14 萬～15 萬步，1P 與 2P 合計）。每一步要讀的是隊友的私有資訊（0／1）；自己的私有資訊是 0 與是 1 的步分開讀。正文的兩種讀法都用梯度提升樹（許多小決策樹的組合，能處理非直線的關係）：網路狀態先用主成分分析壓成 32 個數字再讀；看過的畫面不用網路狀態。回合分三份，兩份學、一份讀，輪流三次，同一回合的步不會同時在學與讀兩邊；梯度提升樹每次最多用 1,200 回合學。讀對率是隊友私有資訊為 0 的步與為 1 的步各自讀對比例的平均。把每一回合每個人要讀的私有資訊整段換成別回合的再讀一次，讀對率為 0.49～0.50。</p>
+<p>看過的畫面包含：這一步看得到的東西（自己的位置、看得到時的隊友位置、四格圖案的位置、第幾步、自己和隊友離各圖案的距離），以及看過的隊友走過的路（最後一次看到隊友的位置與隔了幾步、隊友最近兩次的移動、隊友曾經離各圖案最近多近、隊友對各圖案靠近與離開的次數、總共看到隊友幾步、看到後隊友第一次移動的方向）。這些是手工挑的摘要。</p>
+<p>另外兩種讀法列在下表：兩者合在一起（看過的畫面加上壓成 32 個數字的網路狀態，梯度提升樹）；線性讀網路狀態（128 個數字，邏輯斯迴歸）。線性讀法在每個 AI 都比梯度提升樹低，所以正文不用它比較。合在一起讀的訓練回合跟其他讀法一樣只有 1,200，特徵較多，在 AI 1～4 反而略低於只用網路狀態。</p>
+<div class="tscroll wide"><table class="qtable"><thead><tr><th>AI</th><th class="num">第一次互相看到之前：網路狀態／看過的畫面</th><th class="num">看到後第 21～30 步：網路狀態／看過的畫面</th><th class="num">看到後第 21～30 步：兩者合在一起</th><th class="num">看到後第 21～30 步：線性讀網路狀態</th><th class="num">整回合沒碰面：網路狀態</th></tr></thead><tbody>
+<tr><td style="white-space:nowrap">AI 1</td><td class="num">0.60／0.54</td><td class="num">0.94／0.73</td><td class="num">0.90</td><td class="num">0.69</td><td class="num">0.77<span class="kind">（95 回合）</span></td></tr>
+<tr><td style="white-space:nowrap">AI 2</td><td class="num">0.59／0.53</td><td class="num">0.91／0.73</td><td class="num">0.88</td><td class="num">0.64</td><td class="num">0.75<span class="kind">（132 回合）</span></td></tr>
+<tr><td style="white-space:nowrap">AI 3</td><td class="num">0.52／0.49</td><td class="num">0.92／0.65</td><td class="num">0.85</td><td class="num">0.63</td><td class="num">0.76<span class="kind">（32 回合）</span></td></tr>
+<tr><td style="white-space:nowrap">AI 4</td><td class="num">0.53／0.51</td><td class="num">0.88／0.71</td><td class="num">0.87</td><td class="num">0.67</td><td class="num">0.69<span class="kind">（28 回合）</span></td></tr>
+<tr><td style="white-space:nowrap">AI 5</td><td class="num">0.52／0.52</td><td class="num">0.58／0.68</td><td class="num">0.79</td><td class="num">0.56</td><td class="num">0.57<span class="kind">（50 回合）</span></td></tr>
+<tr><td style="white-space:nowrap">AI 6</td><td class="num">0.52／0.51</td><td class="num">0.62／0.73</td><td class="num">0.83</td><td class="num">0.59</td><td class="num">0.60<span class="kind">（22 回合）</span></td></tr>
+</tbody></table></div>
+
+<h3>第 3 節：共享方向</h3>
+<p>只用兩人都還沒站定、回合還沒結束、有效步至少 8 步的回合。回合隨機分成兩半，一半找方向、一半計算解釋量，換三種分法取平均。兩人的網路狀態各自標準化後做偏最小平方相關（PLSC），取前兩個方向為共享方向。</p>
+<p>共享方向不是每回合各算一次：一回合扣掉站定後通常只剩 20～40 步，比網路狀態的 128 個數字還少，估不準。因此把一半回合的所有有效步串在一起，每個 AI 只算一組共享方向。依 Zhang 等人的判準（一個方向上兩人一起變化的量與相關都要高於基準的第 97.5 百分位，只算從第一個方向起連續通過的），以假隊友為基準（依回合重抽 60 次）時六個 AI 為 0～4 個（三個 AI 為 2 個），所以固定取兩個；不要求連續時通過 18～36 個。</p>
+<p>判斷共享方向是否顯著，需要一個「沒有互動時」的比較基準。Zhang 等人把其中一隻的時間序列整段平移錯開。這裡試了同樣的做法：在每一回合內把 2P 的序列循環平移 3 步到「回合長度減 3」步，再把各回合接起來，重複 60 次。結果六個 AI 有 125～127 個方向（共 128 個）高於這個基準，平移後第一個方向的相關平均為 0.58～0.78，真隊友為 0.96～0.98。兩人的輸入都有同一個倒數步數，平移會連這個時間對齊一起拆掉，所以這個基準只能說明兩人有時間對齊的共同變化，分不出其中哪些來自互動。因此改以假隊友為基準：假隊友保留同一張地圖與同一個步數，只少了兩人實際的互動。這個方法只看每一步兩人數值的共變，不看步與步的先後，所以回合之間的接縫不影響結果；平移在各回合內循環，不會跨到別的回合。</p>
+<p>解釋用的資訊分八項：第幾步與四個圖案的座標、自己的位置（100 格）、自己的私有資訊所指的兩格、隊友現在的位置（看得到時的 100 格與看不看得到）、隊友最後被看到的位置與隔了幾步、隊友 3 步後的位置、隊友的私有資訊所指的兩格、兩人合起來該站的那一對。「隊友」是該網路在自己那一回合的真正隊友。解釋用線性迴歸，在找方向的那一半回合裡調好，在另一半回合計算解釋量。某一項「只有它解釋得了的部分」＝全部項目的解釋量減去把該項打亂後重新計算的解釋量；隨時間變的項目在回合內循環平移，整回合不變的項目在回合間打亂，各三次取平均。</p>
+<p>私有資訊三項不報數值的理由：用 0／1 標籤表示時，自己的私有資訊在完整網路狀態中的解釋量為 0（解釋量是網路狀態的變化有多少能由它說明，跟讀不讀得出是兩回事；第 2 節讀的是隊友的私有資訊）。改用所指兩格的座標時，完整網路狀態中自己的兩格為 1.8%～4.4%，但在 AI 1 上把自己的私有資訊故意改錯（例如 1P 拿紅色，卻代入兩個藍色圖案的座標）後重算，數值幾乎不變（3.9% 與 3.8%；共享方向中「那一對」為 3.8%～4.0% 與 4.1%）。四個圖案依顏色或依形狀分成兩半的方式每回合固定，兩半座標合起來就是四格座標，所以這個數值量到的是分組的幾何，不是私有資訊。這三項保留在模型裡，但不報數值。其餘各項六個 AI 的範圍（%；三組各自找共享方向）：</p>
+<div class="tscroll wide"><table class="qtable"><thead><tr><th>解釋用的資訊</th><th class="num">共享方向：真隊友</th><th class="num">共享方向：假隊友</th><th class="num">共享方向：未訓練網路</th></tr></thead><tbody>
+<tr><td>第幾步、圖案在哪（兩人都看得到）</td><td class="num">35.4～46.7</td><td class="num">37.4～46.8</td><td class="num">27.5～37.9</td></tr>
+<tr><td>自己的位置</td><td class="num">0.7～1.4</td><td class="num">0.6～1.4</td><td class="num">1.3～4.4</td></tr>
+<tr><td>隊友現在的位置（看得到時）</td><td class="num">−0.1～0.1</td><td class="num">−0.2～0.1</td><td class="num">1.6～5.0</td></tr>
+<tr><td>隊友最後被看到的位置（與隔了幾步）</td><td class="num">0.9～3.4</td><td class="num">0.8～3.8</td><td class="num">1.1～2.2</td></tr>
+<tr><td>隊友 3 步後的位置</td><td class="num">0.0～0.5</td><td class="num">−0.1～0.4</td><td class="num">0.0～0.1</td></tr>
+<tr class="grp"><td colspan="4">合計（模型另含私有資訊三項，見上文）</td></tr>
+<tr><td>全部項目一起的解釋量</td><td class="num">60.2～77.7</td><td class="num">60.6～81.8</td><td class="num">72.6～75.9</td></tr>
+<tr><td>這兩個方向占網路狀態總變化</td><td class="num">19.8～22.5</td><td class="num">18.9～21.7</td><td class="num">11.5～14.4</td></tr>
+</tbody></table></div>
+<p>Zhang 等人圖 6 的其餘分析見同資料夾的<a href="zhang-fig6/index.html">〈逐項對照 Zhang 等人（2025）的圖 6〉</a>（<code>zhang-fig6/index.html</code>）。</p>
+
+<h3>限制</h3>
+<ul>
+<li>交換的是整份網路狀態，分不出其中存的是 1P 的私有資訊，還是 2P 因此決定要去的那一對。第 2 節也一樣：自己的私有資訊固定時，隊友的私有資訊就等於哪一對正確，兩者分不開。</li>
+<li>第 2 節讀得出隊友的私有資訊是相關，不是因果：看到之前、整回合沒碰面時也讀得出一些（見正文）。</li>
+<li>第 2 節的「看過的畫面」是手工挑的摘要，可能漏掉畫面裡的其他資訊（例如自己找過哪些地方），所以「網路狀態裡另外有的」可能高估。</li>
+<li>能改變 2P 網路狀態的，只有被 2P 看到的 1P 位置（看到之前兩版完全相同），所以「第一次互相看到之後才開始」是遊戲規則的結果；本頁量的是之後的累積。</li>
+<li>另一版的網路狀態與原版的差距比對照大；差距很大時，對照的回合很少。</li>
+<li>第 3 節用線性方法。在共享方向裡看不到私有資訊，不代表網路狀態裡沒有（見第 1、2 節）。</li>
+<li>1P 與 2P 是同一個 AI 的兩份複本；Zhang 等人的兩個 AI 是分別訓練的。</li>
+</ul>
+
+<h2><span class="n">參考文獻</span></h2>
+<p class="refs">Zhang, X., Phi, N., Li, Q., Gorzek, R., Zwingenberger, N., Huang, S., Zhou, J. L., Kingsbury, L., Raam, T., Wu, Y. E., Wei, D., Kao, J. C., &amp; Hong, W. (2025). Inter-brain neural dynamics in biological and artificial intelligence systems. <i>Nature</i>, 645, 991–1001. https://doi.org/10.1038/s41586-025-09196-4</p>
+</main>
+</body>
+</html>

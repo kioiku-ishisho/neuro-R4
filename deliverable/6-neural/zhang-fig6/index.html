@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>逐項對照 Zhang 圖 6</title>
+<style>
+:root{
+  --bg:#fbfaf7; --fg:#222; --fg2:#5d5d5d; --line:#dedad2; --card:#ffffff; --accent:#1f7a52;
+  --serif:"Noto Serif TC","Source Han Serif TC","PMingLiU",serif;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --bg:#1c1c1e; --fg:#e8e6e1; --fg2:#a9a6a0; --line:#3a3a3c; --card:#ffffff; --accent:#5cc49a; } }
+:root[data-theme="dark"]{ --bg:#1c1c1e; --fg:#e8e6e1; --fg2:#a9a6a0; --line:#3a3a3c; --card:#ffffff; --accent:#5cc49a; }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--serif);font-size:17px;line-height:1.85;padding:32px 16px 64px}
+main{max-width:760px;margin:0 auto}
+h1{font-family:var(--sans);font-size:28px;line-height:1.35;margin:0 0 8px;font-weight:700}
+.lede{color:var(--fg2);margin:0 0 32px}
+h2{font-family:var(--sans);font-size:20px;margin:40px 0 10px;font-weight:700}
+h2 .n{color:var(--accent);margin-right:.4em}
+p{margin:0 0 14px}
+figure{margin:20px 0 26px}
+figure img{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:8px}
+figcaption{font-family:var(--sans);font-size:14px;line-height:1.7;color:var(--fg2);margin-top:8px}
+figcaption b{color:var(--fg);font-weight:700}
+.tscroll{overflow-x:auto;margin:12px 0 20px}
+table{border-collapse:collapse;font-family:var(--sans);font-size:14.5px;line-height:1.6;width:100%;min-width:520px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{font-weight:700;border-bottom:2px solid var(--fg2)}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{font-family:var(--sans);font-size:14px;color:var(--fg2)}
+ul{margin:0 0 14px;padding-left:1.3em}
+li{margin:4px 0}
+h3{font-family:var(--sans);font-size:17px;margin:26px 0 6px;font-weight:700}
+figure.half{max-width:520px}
+.qtable{min-width:900px}
+.qtable td:first-child{white-space:normal;min-width:12em}
+.tscroll.wide{width:min(1040px,calc(100vw - 32px));margin-left:50%;transform:translateX(-50%)}
+.kind{font-size:12.5px;color:var(--fg2);white-space:nowrap}
+code{overflow-wrap:anywhere}
+tr.grp td{background:var(--line);font-weight:700;font-size:13.5px}
+</style><style>
+:root{--red:#d2453a;--blue:#2f6fd0;--tile:#e9b98a;--ok:#1f7a52}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --ok:#5cc49a; } }
+:root[data-theme="dark"]{ --ok:#5cc49a; }
+.pairs{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;font-family:var(--sans);font-size:14.5px;margin:6px 0 4px}
+.pair{display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;color:#222}
+.pair.ok{border:2px solid var(--ok)}
+.pair .tag{margin-left:6px;color:#5d5d5d}
+.pair.ok .tag{color:#1f7a52;font-weight:700}
+.tile{width:30px;height:30px;background:var(--tile);border-radius:3px;display:grid;place-items:center;flex:none}
+.tile i{display:block;width:18px;height:18px}
+.tile .c{border-radius:50%}
+.tile .r{background:var(--red)} .tile .b{background:var(--blue)}
+.pairs-fig{margin:8px 0 28px}
+figure.half{max-width:520px}
+</style><style>caption{caption-side:top;text-align:left;font-family:var(--sans);font-size:14px;color:var(--fg2);padding-bottom:6px}ol.lede{padding-left:1.4em}ol.lede li{margin:4px 0}</style>
+</head>
+<body>
+<main>
+<h1>逐項對照 Zhang 等人（2025）的圖 6</h1>
+<p class="lede">Zhang 等人（2025）讓兩個 AI 互動，再用一整組分析看兩者的網路狀態（他們論文的圖 6）。這裡把能套用到本遊戲的每一項，都在六個 AI 上做一次。為了跟「沒有互動」比較，另外訓練了三個非社交 AI：網路跟六個 AI 一樣，但看不到隊友，分數也各算各的。三項結果：</p>
+<ol class="lede">
+<li>1P 與 2P 的網路狀態有一個高度一致的共享方向，但同一開局、沒有一起玩過的假隊友也一樣一致（第 1 節）。</li>
+<li>從網路狀態讀得出的隊友行為很少：六個 AI 都讀得出的只有「隊友停」（第 3 節）。</li>
+<li>拿掉 2P 的前兩個共享方向，成功率下降；改拿掉假隊友的共享方向、或 2P 自己變化最大的兩個方向，成功率也下降，而這三種拿法拿掉的第一個方向幾乎是同一個（第 4 節）。</li>
+</ol>
+
+<h2><span class="n">1</span>兩人一起變化的部分有多大</h2>
+<p>第一個共享方向上，1P 與 2P 的相關是 0.96～0.98；換成假隊友是 0.95～0.97，前 10 個共享方向兩組也分不開（圖 1）。共享方向的找法與〈AI 的網路狀態分析〉相同：在 1P 與 2P 同一步的網路狀態中，各找一個方向，讓兩邊投影上去的數值盡量一起變化。假隊友是同一開局、但另一次玩出來的 2P，兩人沒有一起玩過。把原本 2P 每一步看到的畫面餵給未訓練網路，相關只有 0.50～0.60。非社交 AI 是 0.59～0.94，但它們很早就站定，可用的步數只有 7,400～13,500 步，六個 AI 約 70,000 步。</p>
+<figure><a href="figs/b2_1_size.png" target="_blank"><img src="figs/b2_1_size.png" alt="四組的第一個共享方向相關，與前 10 個共享方向的相關"></a><figcaption><b>圖 1</b>　左：第一個共享方向上 1P 與 2P 的相關，每一點是一個 AI。右：前 10 個共享方向的相關，每條線是一個 AI，顏色同左圖。</figcaption></figure>
+<p>每一步把 128 個數字的順序打亂後，第一個共享方向幾乎全部消失，只剩 0%～6%（圖 2）。時間對不上時則剩得多：2P 換成別回合同一步的網路狀態，還剩 73%～85%；2P 在回合內錯開時間，剩 27%～52%。非社交 AI 三種分別是 0%～1%、90%～139%、30%～54%。</p>
+<figure><a href="figs/b2_2_disrupt.png" target="_blank"><img src="figs/b2_2_disrupt.png" alt="三種打亂之後第一個共享方向還剩幾成"></a><figcaption><b>圖 2</b>　三種打亂之後，第一個共享方向還剩幾成（1＝沒變，0＝跟完全打亂一樣）。每一點是一個 AI。</figcaption></figure>
+
+<h2><span class="n">2</span>從網路狀態讀得出哪些自己的行為</h2>
+<p>25 種行為裡，六個 AI 都明顯讀得出的只有「原地等」與「站定」（圖 3）。這裡用 1P 或 2P 出這一步動作前的網路狀態，猜它這一步做了哪一種行為，讀對率 0.5 是亂猜。比較的基準有兩個：未訓練網路（同一個畫面序列餵給隨機權重的同樣網路），以及只看畫面（只用這一步看到的畫面與第幾步，沒有前面的記錄）。六個 AI 都比兩個基準中較高的那個多 0.05 以上，才算明顯讀得出。「看得到隊友」「撞牆」只看畫面就讀得比網路狀態好：看得到隊友 1.00 比 0.88～0.93，撞牆 0.87～0.91 比 0.67～0.74。</p>
+<figure><a href="figs/b1_2_own.png" target="_blank"><img src="figs/b1_2_own.png" alt="25 種行為的讀對率"></a><figcaption><b>圖 3</b>　從網路狀態讀自己這一步的行為。每一列一種行為；綠點是六個 AI，灰點是未訓練網路，方框是只看畫面，紫色是非社交 AI 在它自己的回合上。非社交 AI 的回合裡各種行為的比例不同（表 1），數字不能直接跟六個 AI 比。</figcaption></figure>
+
+<h2><span class="n">3</span>網路狀態裡的隊友</h2>
+<p>隊友這一步的動作，六個 AI 都明顯讀得出的只有「隊友停」：讀對率 0.76～0.82，兩個基準最高 0.64～0.76（圖 4）。隊友往上、下、左、右走，六個 AI 裡只有 1～3 個明顯讀得出（0.57～0.67）；隊友走近或走離自己，都讀不出。這裡只用看得到隊友的步。兩人同時出手，所以用的是自己出手前、隊友這一步還沒發生時的網路狀態。改用下一步、已經看到隊友走到哪的網路狀態，結果幾乎相同。非社交 AI 看不到隊友，讀隊友的動作也有 0.58～0.68。</p>
+<figure><a href="figs/b1_3_partner_t.png" target="_blank"><img src="figs/b1_3_partner_t.png" alt="隊友這一步動作的讀對率"></a><figcaption><b>圖 4</b>　從自己出手前的網路狀態讀隊友這一步的動作。圖例同圖 3。</figcaption></figure>
+<p>整份網路狀態裡，只能用隊友行為解釋的比例是 1.5%～2.3%，未訓練網路 0.9%～1.5%，非社交 AI 約 0（圖 5 左）。做法是用自己的行為、隊友的行為與共同的情境（第幾步、看不看得到隊友）一起解釋網路狀態，再看拿掉隊友那一組後少解釋了多少。只看第一個共享方向時，六個 AI（0.2%～1.1%）沒有比未訓練網路（0.5%～1.7%）高（圖 5 右）。</p>
+<figure><a href="figs/b4_1_partner_var.png" target="_blank"><img src="figs/b4_1_partner_var.png" alt="只能用隊友行為解釋的比例"></a><figcaption><b>圖 5</b>　只能用隊友行為解釋的比例。左：整份網路狀態；右：第一個共享方向。每一點是一個 AI。</figcaption></figure>
+<p>訓練過程中，這個比例大多低於未訓練網路（圖 6）。這裡只看網路狀態中直接決定動作的部分，並讓每一關的存檔在它自己那一關的規則下玩。第 2 到第 4 關兩人一直看得到彼此，未訓練網路是 3.3%～6.6%，訓練過的是 0.1%～3.4%，每一關都是未訓練網路較高。第 5 關（正式規則）訓練過的 0.3%～1.0%，未訓練網路 0.7%～1.8%，五個 AI 裡四個是未訓練網路較高。</p>
+<figure><a href="figs/b4_2_stages.png" target="_blank"><img src="figs/b4_2_stages.png" alt="訓練過程中只能用隊友行為解釋的比例"></a><figcaption><b>圖 6</b>　AI 2～6 在各關結束時的存檔。實線是訓練過的網路，虛線是把同一批回合的畫面餵給未訓練網路。各關見〈AI 的架構與訓練〉，第 3 關前段用的是簡化練習版；第 1 關隊友不動，不算。</figcaption></figure>
+<p>這個比例跟成功率沒有一致的關係（圖 7）。六個 AI 成功率 68%～79%，比例 0.3%～1.0%；同一套流程重練、沒有學會的五個 AI（本頁各重玩 2,000 回合，成功率 12%～35%；〈AI 的架構與訓練〉是另一次評估的 11%～33%），比例 0.7%～2.2%。兩群各自聚在一起，所以不算整體的相關。</p>
+<figure><a href="figs/b4_3_vs_perf.png" target="_blank"><img src="figs/b4_3_vs_perf.png" alt="只能用隊友行為解釋的比例與表現"></a><figcaption><b>圖 7</b>　11 個 AI，每一點一個。縱軸同圖 6（正式規則）。被隊友擋住、看得到隊友是兩個人合計、每一步的比例。</figcaption></figure>
+
+<h2><span class="n">4</span>拿掉共享方向</h2>
+<p>把 2P 的前兩個共享方向拿掉，成功率從 68%～79% 降到 50%～71%，多出來的主要是超時（圖 8）。做法是在 2P 每一步出動作前，把它的網路狀態在這兩個方向上的部分拿掉，網路狀態本身照原樣帶到下一步。比較用兩種拿法：拿掉假隊友的前兩個共享方向，成功率 54%～74%；拿掉 2P 自己變化最大的兩個方向，63%～70%。三種拿法都拿掉網路狀態 20%～25% 的變化，而且第一個方向幾乎是同一個方向。六個 AI 都是拿掉真隊友的方向掉得比假隊友多，六個裡五個比拿掉變化最大的方向多。被隊友擋住、看得到隊友的比例和兩人距離幾乎沒變。</p>
+<figure><a href="figs/b5_1_success.png" target="_blank"><img src="figs/b5_1_success.png" alt="拿掉共享方向後的成功率與超時"></a><figcaption><b>圖 8</b>　四種情況下的成功率（左）與超時（右），每條灰線是一個 AI，各玩 2,000 回合。</figcaption></figure>
+
+<h2><span class="n">5</span>共享方向用的是不是同一批數字</h2>
+<p>對第一個共享方向影響最大的 13 個數字，跟對「共享以外變化最大的方向」影響最大的 13 個，六個 AI 都沒有共用；隨機挑的話平均會共用 1.3 個（圖 9）。第一與第二個共享方向共用 0～2 個。</p>
+<figure><a href="figs/b3_2_overlap.png" target="_blank"><img src="figs/b3_2_overlap.png" alt="兩個方向共用幾個數字"></a><figcaption><b>圖 9</b>　每個方向取影響最大的 13 個數字（128 個的 10%），看兩個方向共用幾個。</figcaption></figure>
+
+<h2><span class="n">方法</span></h2>
+<h3>資料</h3>
+<p>六個 AI 與〈AI 的網路狀態分析〉相同，各自與自己的複本一起玩，在正式規則下玩 2,000 回合，用同一批開局。網路狀態是出這一步動作前的 128 個數字。除非另外說明，只用該人還沒站定的步。</p>
+<h3>非社交 AI</h3>
+<p>三個非社交 AI 用同樣的網路與輸入格式，但隊友的位置一律給 0；計分各算各的：站定的格子合自己的私有資訊 +1，不合 −1，超時 −1。先在私有資訊一直顯示的版本練約 77 萬回合，再在正式規則下練約 256 萬回合；AI 2～6 各練了約 3,460 萬回合。兩個複本一起玩時，因為看不到彼此，常搶同一格（表 1）。Zhang 等人另有一種看得到隊友、但分數各算各的非社交 AI，這裡沒有做。</p>
+<div class="tscroll"><table>
+<caption>表 1　六個 AI 與三個非社交 AI 在正式規則下的行為（各 2,000 回合）</caption>
+<thead><tr><th></th><th class="num">成功</th><th class="num">站錯</th><th class="num">超時</th><th class="num">站到合自己線索的格</th><th class="num">被隊友擋住的步</th><th class="num">看得到隊友的步</th><th class="num">平均步數</th></tr></thead><tbody><tr><td>AI 1</td><td class="num">79%</td><td class="num">14%</td><td class="num">7%</td><td class="num">47%</td><td class="num">2%</td><td class="num">41%</td><td class="num">41</td></tr><tr><td>AI 2</td><td class="num">72%</td><td class="num">11%</td><td class="num">17%</td><td class="num">46%</td><td class="num">2%</td><td class="num">40%</td><td class="num">44</td></tr><tr><td>AI 3</td><td class="num">77%</td><td class="num">11%</td><td class="num">12%</td><td class="num">46%</td><td class="num">2%</td><td class="num">42%</td><td class="num">44</td></tr><tr><td>AI 4</td><td class="num">76%</td><td class="num">13%</td><td class="num">11%</td><td class="num">46%</td><td class="num">2%</td><td class="num">51%</td><td class="num">42</td></tr><tr><td>AI 5</td><td class="num">76%</td><td class="num">11%</td><td class="num">13%</td><td class="num">47%</td><td class="num">1%</td><td class="num">41%</td><td class="num">43</td></tr><tr><td>AI 6</td><td class="num">68%</td><td class="num">11%</td><td class="num">22%</td><td class="num">44%</td><td class="num">2%</td><td class="num">49%</td><td class="num">44</td></tr><tr><td>非社交 AI 1</td><td class="num">4%</td><td class="num">51%</td><td class="num">45%</td><td class="num">73%</td><td class="num">18%</td><td class="num">68%</td><td class="num">32</td></tr><tr><td>非社交 AI 2</td><td class="num">3%</td><td class="num">52%</td><td class="num">44%</td><td class="num">75%</td><td class="num">22%</td><td class="num">71%</td><td class="num">30</td></tr><tr><td>非社交 AI 3</td><td class="num">3%</td><td class="num">55%</td><td class="num">43%</td><td class="num">75%</td><td class="num">22%</td><td class="num">70%</td><td class="num">30</td></tr></tbody>
+</table></div>
+<h3>共享方向與打亂（第 1、5 節）</h3>
+<p>只用兩人都還沒站定、至少有 8 步的回合，把這些步串在一起，兩人的網路狀態各自標準化後找共享方向。三種打亂照 Zhang 等人的做法，各做 20 次後重找共享方向：每一步把兩人各自 128 個數字的順序打亂；2P 換成別回合同一步（兩邊那一步都要有效）；2P 在回合內循環錯開 3 步以上。剩幾成＝（打亂後第一個共享方向的共變 − 完全打亂的共變）÷（原本的共變 − 完全打亂的共變），完全打亂是每一步打亂數字順序再讓每個數字各自錯開時間。Zhang 等人用「顯著的共享方向有幾個」比較各組，在這裡這個數字會被單一一個方向剛好過不過門檻左右，所以不報。第 5 節的「影響」是每個數字在方向上的權重平方；共享以外變化最大的方向，是把前兩個共享方向拿掉後，網路狀態變化最大的方向。</p>
+<h3>讀行為（第 2、3 節）</h3>
+<p>行為的定義同〈AI 的行為分析〉。每種行為各用一個邏輯斯迴歸，兩類各自加權，依回合分 5 份輪流測試，讀對率是兩類各自答對比例的平均。只看畫面的輸入是自己位置、看得到時的隊友位置、四格圖案的位置、第幾步，以及第一步的私有資訊。正例少於 200 步的行為不報。</p>
+<h3>只能用隊友行為解釋的比例（第 3 節）</h3>
+<p>用 1P 與 2P 都還沒站定的步。自己的行為是位置、動作與不牽涉隊友的行為；隊友的行為是隊友的位置、動作與走近／走離自己；共同的情境是第幾步、看不看得到隊友，以及牽涉隊友的自身行為。三組一起做脊迴歸（單數回合擬合、雙數回合測試），比例＝完整模型的解釋量 − 把隊友那一組在回合內錯開時間後重擬的解釋量（3 次平均）。直接決定動作的部分是網路狀態乘上出動作那一層的權重再乘回來；未訓練網路用它自己的那一層。</p>
+<h3>拿掉共享方向（第 4 節）</h3>
+<p>同一批開局與隨機數，只改 2P 出動作時用的網路狀態。三種拿法的第一個方向夾角的餘弦是 0.98～0.999；真隊友與假隊友的第二個方向也接近（0.89～0.98），跟變化最大的第二個方向不同（0.01～0.70）。圖 8 的直線是 2,000 回合成功率的 95% 信賴區間。</p>
+<h3>跟 Zhang 等人的差別</h3>
+<p>Zhang 等人的兩個 AI 是分別訓練的兩個網路，角色也不同（追的與逃的）；這裡 1P、2P 是同一個 AI 的兩個複本，角色對稱，所以比較兩種角色的那一格（他們的圖 6n）不做；圖 6o 是老鼠的資料。兩人共享方向在一回合裡的例子，見〈AI 的網路狀態分析〉圖 3。</p>
+
+<h2><span class="n">限制</span></h2>
+<ul>
+<li>非社交 AI 只練了 AI 2～6 約十分之一的量，而且常互相擋路；凡是跟它比較的結果，都混著這兩項差別。</li>
+<li>讀行為與解釋比例都是線性方法，讀不出不代表網路狀態裡沒有。</li>
+<li>三種拿法的第一個方向幾乎相同，所以第 4 節分不出「共享方向」本身有沒有特別的作用。</li>
+</ul>
+
+<h2><span class="n">參考文獻</span></h2>
+<p class="refs">Zhang, X., Phi, N., Li, Q., Gorzek, R., Zwingenberger, N., Huang, S., Zhou, J. L., Kingsbury, L., Raam, T., Wu, Y. E., Wei, D., Kao, J. C., &amp; Hong, W. (2025). Inter-brain neural dynamics in biological and artificial intelligence systems. <i>Nature</i>, 645, 991–1001. https://doi.org/10.1038/s41586-025-09196-4</p>
+</main>
+
+</body>
+</html>

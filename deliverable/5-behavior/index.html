@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 行為分析</title>
+<style>
+:root{
+  --bg:#fbfaf7; --fg:#222; --fg2:#5d5d5d; --line:#dedad2; --card:#ffffff; --accent:#1f7a52;
+  --serif:"Noto Serif TC","Source Han Serif TC","PMingLiU",serif;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --bg:#1c1c1e; --fg:#e8e6e1; --fg2:#a9a6a0; --line:#3a3a3c; --card:#ffffff; --accent:#5cc49a; } }
+:root[data-theme="dark"]{ --bg:#1c1c1e; --fg:#e8e6e1; --fg2:#a9a6a0; --line:#3a3a3c; --card:#ffffff; --accent:#5cc49a; }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--serif);font-size:17px;line-height:1.85;padding:32px 16px 64px}
+main{max-width:760px;margin:0 auto}
+h1{font-family:var(--sans);font-size:28px;line-height:1.35;margin:0 0 8px;font-weight:700}
+.lede{color:var(--fg2);margin:0 0 32px}
+h2{font-family:var(--sans);font-size:20px;margin:40px 0 10px;font-weight:700}
+h2 .n{color:var(--accent);margin-right:.4em}
+p{margin:0 0 14px}
+figure{margin:20px 0 26px}
+figure img{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:8px}
+figcaption{font-family:var(--sans);font-size:14px;line-height:1.7;color:var(--fg2);margin-top:8px}
+figcaption b{color:var(--fg);font-weight:700}
+.tscroll{overflow-x:auto;margin:12px 0 20px}
+table{border-collapse:collapse;font-family:var(--sans);font-size:14.5px;line-height:1.6;width:100%;min-width:520px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{font-weight:700;border-bottom:2px solid var(--fg2)}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{font-family:var(--sans);font-size:14px;color:var(--fg2)}
+ul{margin:0 0 14px;padding-left:1.3em}
+li{margin:4px 0}
+h3{font-family:var(--sans);font-size:17px;margin:26px 0 6px;font-weight:700}
+figure.half{max-width:520px}
+.qtable{min-width:900px}
+.qtable td:first-child{white-space:normal;min-width:12em}
+.tscroll.wide{width:min(1040px,calc(100vw - 32px));margin-left:50%;transform:translateX(-50%)}
+.kind{font-size:12.5px;color:var(--fg2);white-space:nowrap}
+code{overflow-wrap:anywhere}
+tr.grp td{background:var(--line);font-weight:700;font-size:13.5px}
+</style>
+<style>
+:root{--red:#d2453a;--blue:#2f6fd0;--tile:#e9b98a;--ok:#1f7a52}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --ok:#5cc49a; } }
+:root[data-theme="dark"]{ --ok:#5cc49a; }
+.pairs{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;font-family:var(--sans);font-size:14.5px;margin:6px 0 4px}
+.pair{display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;color:#222}
+.pair.ok{border:2px solid var(--ok)}
+.pair .tag{margin-left:6px;color:#5d5d5d}
+.pair.ok .tag{color:#1f7a52;font-weight:700}
+.tile{width:30px;height:30px;background:var(--tile);border-radius:3px;display:grid;place-items:center;flex:none}
+.tile i{display:block;width:18px;height:18px}
+.tile .c{border-radius:50%}
+.tile .r{background:var(--red)} .tile .b{background:var(--blue)}
+.pairs-fig{margin:8px 0 28px}
+figure.half{max-width:520px}
+</style>
+<style>
+.replay{border:1px solid var(--line);border-radius:6px;padding:12px 14px 10px;background:#fff;color:#222}
+.replay button{font-family:var(--sans);font-size:14px;border:1px solid #cfcac0;background:#fff;color:#222;border-radius:4px;padding:4px 10px;cursor:pointer}
+.replay button[aria-pressed="true"]{background:#1f7a52;border-color:#1f7a52;color:#fff}
+.rp-top{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;font-family:var(--sans)}
+.rp-rounds,.rp-ctrl{display:flex;gap:6px;align-items:center}
+.rp-lab{font-size:14px;color:#5d5d5d;margin-right:2px}
+.rp-play{min-width:6.5em}
+.rp-time{display:flex;align-items:center;gap:12px;margin:12px 0 2px;font-family:var(--sans);font-size:14px}
+.rp-tlab{white-space:nowrap;min-width:5.2em}
+.rp-track{position:relative;flex:1;padding-bottom:16px}
+.rp-slider{width:100%;margin:0;accent-color:#1f7a52}
+.rp-mark{position:absolute;bottom:-2px;transform:translateX(-50%);font-size:13px;line-height:1}
+.rp-m0{color:#e0a400}.rp-md{color:#c0392b}
+.rp-msg{font-family:var(--sans);font-size:15px;line-height:1.6;min-height:3.2em;margin:6px 0 8px;color:#222}
+.rp-maps{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rp-title{font-family:var(--sans);font-size:15px;text-align:center;margin-bottom:4px;font-weight:700}
+.rp-svg{width:100%;height:auto;display:block}
+.rp-legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-family:var(--sans);font-size:13.5px;margin-top:10px;color:#333}
+.rp-dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.rp-ring{display:inline-block;width:14px;height:14px;border-radius:2px;border:2.5px solid #222;margin-right:5px;vertical-align:-2px}
+.replay figcaption{margin-top:12px}
+@media (max-width:560px){.rp-maps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>AI 的行為分析</h1>
+<figure class="pairs-fig">
+<div class="pairs" role="img" aria-label="兩對圖案：紅圓加藍方是正確的那一對；紅方加藍圓是另一對。">
+  <div class="pair ok"><span class="tile"><i class="c r"></i></span>＋<span class="tile"><i class="b"></i></span><span class="tag">正確的那一對</span></div>
+  <div class="pair"><span class="tile"><i class="r"></i></span>＋<span class="tile"><i class="c b"></i></span><span class="tag">另一對</span></div>
+</div>
+<figcaption>遊戲規則的關鍵：四個圖案分成兩對。1P 只知道答案的顏色（例如紅色），2P 只知道形狀（例如圓形），所以單獨一人分不出是哪一對；兩人站定在正確的那一對（一人一格）才算成功。不交換資訊的話，最多只能猜中一半（50%）。完整規則見〈任務內容與設計理念〉。</figcaption>
+</figure>
+
+<p class="lede">AI 跟自己的複本一起玩 Other Half，六個 AI 的成功率是 68%～79%，超過不交換資訊時的上限 50%。成功要靠看得到隊友、用到自己的私有資訊。只把其中一人的私有資訊換掉，另一人最後站的那一對有 84%～87% 會跟著換；這個改變在兩人第一次互相看到之後才開始。</p>
+
+<h2><span class="n">1</span>AI 有學會玩這個遊戲嗎？</h2>
+<p>有。遊戲裡的 AI（以下稱 AI 1）跟自己的複本一起玩，2,000 回合裡成功 79%，比不交換資訊時最好的玩法（兩人事先約好固定站一對）的 50% 高，所以它們一定從對方的走法拿到了資訊（圖 1）。用同一套流程另外練成的五個 AI，跟 AI 1 合稱六個 AI，成功率是 68%～79%。照寫好的約定傳訊的 Bot 是 89%；隨機移動和未訓練網路都不到 1%。</p>
+<figure>
+<a href="figs/fig1_success.png" target="_blank"><img src="figs/fig1_success.png" alt="橫條圖：隨機移動與未訓練網路不到 1%，事先約好固定站一對 50%，AI 1 79%（六個 AI 68% 到 79%），Bot 89%；50% 以右是淡綠底，標註超過 50% 一定有從隊友的走法拿到資訊。"></a>
+<figcaption><b>圖 1　成功率。</b>每一列玩 2,000 回合。AI 1 下方的細線是六個 AI 的範圍。數字與其他細節見方法。</figcaption>
+</figure>
+
+<h2><span class="n">2</span>AI 的成功依賴哪些東西？</h2>
+<p>成功要靠看得到隊友、用到自己的私有資訊，而且兩人看地圖的方向要一致。檢查方式是一次只改一樣東西，其他完全相同，看成功率怎麼變（圖 2）。本節在另一種運算硬體上重跑，原版成功率因此是 78%（第 1 節是 79%）：</p>
+<ul>
+<li>看不到隊友：從 78% 掉到 31%。兩人可以互相穿過：不變。</li>
+<li>兩人的私有資訊換成亂數：掉到 40%。亂數有一半機會剛好對，所以大約是原來的一半。</li>
+<li>只轉其中一人看到的地圖：掉到 19%～50%；兩人的地圖一起轉：幾乎不變（79%～81%）。</li>
+<li>AI 1 的隊友換成另一個獨立練出來的 AI：掉到 16%～22%，比不交換資訊的 50% 還低。</li>
+</ul>
+<figure>
+<a href="figs/fig2_depends.png" target="_blank"><img src="figs/fig2_depends.png" alt="點圖，分成隊友、私有資訊、地圖三組：原版 78%；看不到隊友 31%；隊友換成另一個 AI 16% 到 22%；兩人可以互相穿過 78%；兩人的私有資訊換成亂數 40%；只轉一人的地圖 19% 到 50%；兩人的地圖一起轉 79% 到 81%。"></a>
+<figcaption><b>圖 2　一次改一樣東西之後的成功率。</b>綠點是 AI 1；綠線是同一項有多種做法時 AI 1 的範圍（例如 7 種旋轉或鏡像、5 個不同的隊友）；灰條是六個 AI 的範圍。另外 12 項（例如圖案位置清零、每步清空網路狀態）見方法的表。</figcaption>
+</figure>
+
+<h2><span class="n">3</span>資訊有沒有從一人傳到另一人？</h2>
+<p>有。只把一人的私有資訊換掉，另一人自己的私有資訊不變，最後站的那一對有 84%～87% 跟著換（六個 AI；AI 1 是 86%）。</p>
+<p>做法是同一個開局玩兩次：一次照原樣（原版），一次只把 1P 的顏色換成另一個顏色（另一版）。這時兩人合起來指向的是另一對，以下稱<b>新的那一對</b>。2P 拿到的私有資訊兩次都一樣，它唯一能知道「1P 的資訊變了」的管道，是看到 1P 怎麼走。圖 3 可以播放這樣的例子：兩人互相看到之前，兩邊的 2P 走法完全一樣；在這三個例子裡，2P 的位置在互相看到之後 3～17 步才第一次兩邊不同，最後站到新的那一對。</p>
+<figure class="replay" id="replay">
+<div class="rp-top">
+  <div class="rp-rounds" role="group" aria-label="選擇例子">
+    <span class="rp-lab">例子</span>
+    <button type="button" data-r="0" aria-pressed="true">1</button>
+    <button type="button" data-r="1" aria-pressed="false">2</button>
+    <button type="button" data-r="2" aria-pressed="false">3</button>
+  </div>
+  <div class="rp-ctrl">
+    <button type="button" class="rp-step" data-d="-1" aria-label="上一步">‹</button>
+    <button type="button" class="rp-play" aria-label="播放">▶ 播放</button>
+    <button type="button" class="rp-step" data-d="1" aria-label="下一步">›</button>
+  </div>
+</div>
+<div class="rp-time">
+  <span class="rp-tlab">第 <b class="rp-t">0</b> 步</span>
+  <div class="rp-track">
+    <input type="range" class="rp-slider" min="0" max="50" value="0" aria-label="步數">
+    <span class="rp-mark rp-m0" title="第一次互相看到">★</span>
+    <span class="rp-mark rp-md" title="2P 開始走得不一樣">◆</span>
+  </div>
+</div>
+<p class="rp-msg" aria-live="polite"></p>
+<div class="rp-maps">
+  <div><div class="rp-title">原版</div><svg class="rp-svg" data-v="0" viewBox="-4 -4 308 308" role="img" aria-label="原版的地圖"></svg></div>
+  <div><div class="rp-title">只把 1P 的顏色換掉</div><svg class="rp-svg" data-v="1" viewBox="-4 -4 308 308" role="img" aria-label="只把 1P 的顏色換掉的地圖"></svg></div>
+</div>
+<div class="rp-legend">
+  <span><i class="rp-dot" style="background:#2f7d55"></i>1P（知道顏色）</span>
+  <span><i class="rp-dot" style="background:#6d4aa0"></i>2P（知道形狀）</span>
+  <span><i class="rp-ring"></i>已站定（框住那格）</span>
+  <span><b style="color:#e0a400">★</b> 兩人第一次互相看到時 2P 的位置</span>
+  <span><b style="color:#c0392b">◆</b> 2P 開始走得不一樣</span>
+</div>
+<figcaption><b>圖 3　同一個開局玩兩次（AI 1，按播放）。</b>兩邊用同一個開局、同一組隨機數，右邊只把 1P 的顏色換掉；2P 拿到的私有資訊兩邊相同。三個例子照事先定的規則挑出：原版成功、換掉 1P 的顏色後 2P 換到新的那一對，且「兩人第一次互相看到的步數」「2P 站定的步數」最接近這類回合的中位數。1P 的走法從一開始就不同，因為它拿到的資訊不同。</figcaption>
+</figure>
+<script src="replay_data.js"></script>
+<script>
+(function () {
+  var D = window.REPLAY || [], root = document.getElementById('replay');
+  if (!D.length || !root) return;
+  var NS = 'http://www.w3.org/2000/svg', C = 30, TRAIL = 7;
+  var RED = '#d2453a', BLUE = '#2f6fd0', TILE = '#e9b98a', P1 = '#2f7d55', P2 = '#6d4aa0';
+  var svgs = root.querySelectorAll('.rp-svg'), slider = root.querySelector('.rp-slider');
+  var tEl = root.querySelector('.rp-t'), msg = root.querySelector('.rp-msg'), play = root.querySelector('.rp-play');
+  var m0 = root.querySelector('.rp-m0'), md = root.querySelector('.rp-md');
+  var cur = 0, t = 0, timer = null, end = 0;
+  function el(tag, a, parent) { var e = document.createElementNS(NS, tag); for (var k in a) e.setAttribute(k, a[k]); if (parent) parent.appendChild(e); return e; }
+  function cx(p) { return p[0] * C + C / 2; } function cy(p) { return p[1] * C + C / 2; }
+  function base(svg, R) {
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    el('rect', { x: 0, y: 0, width: 300, height: 300, fill: '#fbfaf6', stroke: '#8a8a8a', 'stroke-width': 1.5 }, svg);
+    for (var i = 1; i < 10; i++) {
+      el('line', { x1: i * C, y1: 0, x2: i * C, y2: 300, stroke: '#e6e2da', 'stroke-width': 1 }, svg);
+      el('line', { x1: 0, y1: i * C, x2: 300, y2: i * C, stroke: '#e6e2da', 'stroke-width': 1 }, svg);
+    }
+    R.pats.forEach(function (p, k) {
+      var x = p[0] * C, y = p[1] * C, col = (k >> 1) ? BLUE : RED;
+      el('rect', { x: x + 2, y: y + 2, width: C - 4, height: C - 4, fill: TILE, rx: 2 }, svg);
+      if (k & 1) el('rect', { x: x + 8, y: y + 8, width: C - 16, height: C - 16, fill: col }, svg);
+      else el('circle', { cx: x + C / 2, cy: y + C / 2, r: 8, fill: col }, svg);
+    });
+    return { trails: el('g', {}, svg), star: el('text', { 'font-size': 18, 'text-anchor': 'middle', fill: '#e0a400', stroke: '#5a4400', 'stroke-width': 0.6, visibility: 'hidden' }, svg),
+             diverge: el('text', { 'font-size': 14, 'text-anchor': 'middle', fill: '#c0392b', visibility: 'hidden' }, svg),
+             agents: el('g', {}, svg) };
+  }
+  var layers = [];
+  function load(r) {
+    cur = r; var R = D[r];
+    end = Math.max(R.versions[0].pos.length, R.versions[1].pos.length) - 1;
+    slider.max = end;
+    layers = [base(svgs[0], R), base(svgs[1], R)];
+    layers.forEach(function (L, v) {
+      var p = R.versions[v].pos[Math.min(R.t0, R.versions[v].pos.length - 1)][1];
+      L.star.textContent = '★'; L.star.setAttribute('x', cx(p) + 9); L.star.setAttribute('y', cy(p) - 6);
+      var q = R.versions[v].pos[Math.min(Math.max(R.td - 1, 0), R.versions[v].pos.length - 1)][1];
+      L.diverge.textContent = '◆'; L.diverge.setAttribute('x', cx(q) - 10); L.diverge.setAttribute('y', cy(q) + 16);
+    });
+    m0.style.left = (R.t0 / end * 100) + '%'; md.style.left = (R.td / end * 100) + '%';
+    root.querySelectorAll('.rp-rounds button').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.r === r)); });
+    stop(); draw(0);
+  }
+  function draw(nt) {
+    t = Math.max(0, Math.min(end, nt)); var R = D[cur];
+    slider.value = t; tEl.textContent = t;
+    layers.forEach(function (L, v) {
+      var V = R.versions[v], i = Math.min(t, V.pos.length - 1);
+      while (L.trails.firstChild) L.trails.removeChild(L.trails.firstChild);
+      while (L.agents.firstChild) L.agents.removeChild(L.agents.firstChild);
+      [0, 1].forEach(function (a) {
+        var col = a ? P2 : P1;
+        for (var s = Math.max(1, i - TRAIL + 1); s <= i; s++) {
+          var p0 = V.pos[s - 1][a], p1 = V.pos[s][a], age = i - s;
+          if (p0[0] === p1[0] && p0[1] === p1[1]) continue;
+          el('line', { x1: cx(p0), y1: cy(p0), x2: cx(p1), y2: cy(p1), stroke: col, 'stroke-width': a ? 5 : 3.5,
+                       'stroke-linecap': 'round', opacity: (0.75 * (1 - age / TRAIL)).toFixed(2) }, L.trails);
+        }
+        var p = V.pos[i][a], locked = V.locked[i][a];
+        var ax = cx(p), ay = cy(p), rr = 9.5;
+        if (locked) {   // 站定：圈住那格，角色縮小放到右上角，讓底下的圖案看得到
+          el('rect', { x: p[0] * C, y: p[1] * C, width: C, height: C, fill: 'none', stroke: '#222', 'stroke-width': 2.5, rx: 3 }, L.agents);
+          ax += 11; ay -= 11; rr = 7.5;
+        }
+        el('circle', { cx: ax, cy: ay, r: rr, fill: col, stroke: '#fff', 'stroke-width': 2 }, L.agents);
+        var tx = el('text', { x: ax, y: ay + rr * 0.45, 'font-size': rr * 1.25, 'font-weight': 700, 'text-anchor': 'middle', fill: '#fff' }, L.agents);
+        tx.textContent = a ? '2' : '1';
+      });
+      L.star.setAttribute('visibility', t >= R.t0 ? 'visible' : 'hidden');
+      L.diverge.setAttribute('visibility', t >= R.td ? 'visible' : 'hidden');
+    });
+    var s;
+    if (t < R.t0) s = '兩人還沒看到對方。2P 拿到的私有資訊兩邊相同，所以兩邊的 2P 走法完全一樣。';
+    else if (t < R.td) s = '第 ' + R.t0 + ' 步兩人第一次互相看到（★）。到這裡為止，兩邊的 2P 走法仍然一樣。';
+    else if (t < end) s = '第 ' + R.td + ' 步起，兩邊的 2P 走得不一樣了（◆）。';
+    else s = '兩邊的 2P 站定在不同的那一對：右邊的 2P 跟著 1P 換掉的資訊，站到新的那一對。';
+    msg.textContent = s;
+  }
+  function stop() { if (timer) clearTimeout(timer); timer = null; play.textContent = '▶ 播放'; play.setAttribute('aria-label', '播放'); }
+  function tick() {
+    var R = D[cur];
+    if (t >= end) { stop(); return; }
+    draw(t + 1);
+    var pause = (t === R.t0 || t === R.td) ? 1800 : 380;
+    timer = setTimeout(tick, pause);
+  }
+  function start() { if (t >= end) draw(0); play.textContent = '❚❚ 暫停'; play.setAttribute('aria-label', '暫停'); timer = setTimeout(tick, 300); }
+  play.addEventListener('click', function () { timer ? stop() : start(); });
+  root.querySelectorAll('.rp-step').forEach(function (b) { b.addEventListener('click', function () { stop(); draw(t + (+b.dataset.d)); }); });
+  slider.addEventListener('input', function () { stop(); draw(+slider.value); });
+  root.querySelectorAll('.rp-rounds button').forEach(function (b) { b.addEventListener('click', function () { load(+b.dataset.r); }); });
+  load(0);
+})();
+</script>
+<p>被換掉資訊的 1P，走法本來就會變。所以要排除「2P 只是因為看到 1P 走得不一樣就亂掉」：另做三種對照，被改的人走法都會不同，但它的資訊仍指向原來那一對。「只讓走法隨機不同」是每一步改用另一組隨機數抽動作；「換私有資訊，但指向同一對」是換掉私有資訊，同時把它眼中四格的顏色（或形狀）對調；「只在一步改走法」是只在原版與另一版第一次動作不同的那一步，強迫它改走另一版的動作。三種對照下，另一人最後站的那一對跟原版不同的只有 4%～8%（六個 AI；AI 1 是 5%～7%，圖 4a）。</p>
+<p>把所有回合平均起來看，另一人比原版多靠近新的那一對的格數，在兩人第一次互相看到之後約 4～6 步開始跟對照不同（圖 4b 畫的是「只讓走法隨機不同」這一種）；上面的例子量的則是單一回合裡 2P 的位置第一次兩邊不同的步數。之後差距慢慢加大，到第 40 步左右才接近 Bot 最後的幅度。Bot 改得快很多，第 20 步就已經走到。</p>
+<figure>
+<a href="figs/fig4a_pairs.png" target="_blank"><img src="figs/fig4a_pairs.png" style="max-width:560px" alt="長條圖，另一人最後站的那一對跟原版不同的回合：換掉私有資訊 86%，三種對照 6%、7%、5%。"></a>
+<a href="figs/fig4b_timing.png" target="_blank"><img src="figs/fig4b_timing.png" style="margin-top:12px" alt="曲線，橫軸是第一次互相看到後的步數，AI 1 換掉私有資訊的綠線從第 4 到 6 步開始上升，第 40 步約 8 格；對照「只讓走法隨機不同」的灰線一直在 0 附近；Bot 的黑色虛線約第 5 到 15 步急升。"></a>
+<figcaption><b>圖 4　換掉一人的私有資訊之後，另一人怎麼改。</b>a，另一人最後站的那一對跟原版不同的回合比例。長條是 AI 1，黑點是另外五個 AI；換 1P、換 2P 兩種平均。三種對照的做法見正文。b，另一人比原版多靠近新的那一對幾格（換 1P 的私有資訊，另一人是 2P）；色帶是 95% 信賴區間。</figcaption>
+</figure>
+<p>另一人是看到對方哪一種走法才改的，目前分不出來。</p>
+
+<h2><span class="n">4</span>看得到的一個習慣</h2>
+<p>AI 站定之前，多半會先在圖案格旁邊原地等一步（在一般地板上按停，位置不變），再走上去站定。走上圖案格之後站定的，67% 在前一步原地等過；走上去之後又走開的，只有 3%（圖 5）。六個 AI 都這樣；Bot 不會。這個習慣跟溝通有沒有關係，本頁的分析沒有回答。</p>
+<figure class="half">
+<a href="figs/fig5_pause.png" target="_blank"><img src="figs/fig5_pause.png" alt="長條圖：後來在格上站定的，前一步原地等 67%；後來又走開的 3%；另外五個 AI 的點在 51% 到 63% 與 5% 到 7%。"></a>
+<figcaption><b>圖 5　站定之前先原地等一步。</b>把每一次「從圖案格外一步走上圖案格」分成後來站定、後來又走開兩類，看前一步有沒有在格外原地等。長條是 AI 1，黑點是另外五個 AI（51%～63% 與 5%～7%）。兩人中第二個站定的人更常這樣（AI 1：78%，第一個 57%）。</figcaption>
+</figure>
+<p>我們用遊戲規則定義了一組行為（例如原地等、轉彎、看到或失去隊友、靠近或遠離某格），再找它們之間的關係。跟比較基準相比後還成立、而且六個 AI 都看得到的，除了這個習慣只有一個：成功的回合裡，第一個人站定之前比較少原地等（見方法）。「一人看到另一人做了什麼，就跟著做」這類關係都沒有找到。</p>
+
+<h2><span class="n">方法</span></h2>
+<h3>資料</h3>
+<p>六個 AI 是同一套訓練流程重練 10 次裡成功的五次，加上 AI 1（〈AI 的架構與訓練〉）。每個 AI 都跟自己的複本一起玩，在正式規則下玩 2,000 回合；六個 AI 用同一批開局。AI 每一步算出五個動作（上／下／左／右／停）的機率，再照機率抽，所以比較不同條件時，用同一批開局與同一組隨機數，跟原版逐回合成對。<b>成功</b>是兩人站定在正確的那一對；<b>站錯</b>是兩人都站定但不是正確的那一對；<b>超時</b>是 50 步用完時兩人還沒都站定。方括號是 95% 信賴區間；第 2 節以後依回合重抽計算。第 1 節與第 4 節用的是在顯示卡（GPU）上跑的那一次（AI 1 為 78.6%）；第 2、3 節的條件在中央處理器（CPU）上重跑（「隊友換成另一個 AI」除外，它直接用 GPU 那一次），開局與隨機數相同，AI 1 原版為 78.3%，差別來自運算平台。〈AI 的架構與訓練〉裡另外五個 AI 的 66%～75%，是訓練流程結束時的另一次評估。</p>
+
+<h3>第 1 節</h3>
+<div class="tscroll"><table>
+<tr><th>玩法</th><th class="num">成功</th><th class="num">站錯</th><th class="num">超時</th><th class="num">站定步數中位數</th></tr>
+<tr><td>AI 1</td><td class="num">78.6% [76.7, 80.3]</td><td class="num">14.1%</td><td class="num">7.2%</td><td class="num">38</td></tr>
+<tr><td>六個 AI</td><td class="num">67.7%～78.6%</td><td class="num">10.8%～14.1%</td><td class="num">7.2%～21.6%</td><td class="num">38～41</td></tr>
+<tr><td>隨機移動（每步五個動作均勻抽）</td><td class="num">0.4% [0.2, 0.9]</td><td class="num">3.1%</td><td class="num">96.4%</td><td class="num">21</td></tr>
+<tr><td>隨機移動（95% 移動、5% 停）</td><td class="num">0.1% [0.0, 0.4]</td><td class="num">0.7%</td><td class="num">99.2%</td><td class="num">23</td></tr>
+<tr><td>未訓練網路＊</td><td class="num">0.7% [0.4, 1.2]</td><td class="num">3.1%</td><td class="num">96.2%</td><td class="num">22.5</td></tr>
+<tr><td>事先約好固定站一對（不交換資訊）</td><td class="num">50.2% [48.0, 52.4]</td><td class="num">49.7%</td><td class="num">0.1%</td><td class="num">8</td></tr>
+<tr><td>Bot 對 Bot</td><td class="num">88.8% [87.4, 90.2]</td><td class="num">8.3%</td><td class="num">2.8%</td><td class="num">22</td></tr>
+</table></div>
+<p class="note">事先約好固定站一對：兩人都去站紅圓與藍方那一對，走最短路徑，被擋時下一步隨機走一格。Bot 對 Bot 照遊戲裡的程式執行，不含隨機性。隨機移動在圖案格上抽到停就照規則站定。「站定步數中位數」是每個有站定的人站定時的步數。＊未訓練網路與 AI 1 結構相同、權重是初始值，只在另一批開局上跑過。</p>
+
+<h3>第 2 節</h3>
+<p>改的方式有三種。<b>拿掉</b>是把那項輸入清成 0；剩餘步數與圖案位置的 0、以及 13 個座標數值同時是 0，在訓練時沒出現過，這些條件的下降可能部分來自沒見過的輸入值。看不到隊友的 0 等於隊友一直在視野外；私有資訊在第 2 步以後本來就是 0。<b>換掉</b>是換成另一個正常範圍內的值，但前後順序不一定像真的，例如剩餘步數打亂後不再遞減。<b>改規則</b>是改遊戲本身。轉地圖是把那人看到的整張地圖（自己、隊友、圖案格的位置）一起轉，它選的動作再轉回真實地圖，計分照真實地圖。</p>
+<div class="tscroll wide"><table class="qtable">
+<tr><th>改了什麼</th><th>方式</th><th class="num">AI 1 成功</th><th class="num">站錯</th><th class="num">超時</th><th class="num">成功的變化（百分點）</th><th class="num">六個 AI 成功</th></tr>
+<tr><td>原版</td><td class="kind">—</td><td class="num">78.3%</td><td class="num">14.2%</td><td class="num">7.4%</td><td class="num">—</td><td class="num">68.0%～78.3%</td></tr>
+<tr class="grp"><td colspan="7">隊友</td></tr>
+<tr><td>看不到隊友</td><td class="kind">拿掉</td><td class="num">30.8%</td><td class="num">11.2%</td><td class="num">58.0%</td><td class="num">-47.5 [-49.9, -45.0]</td><td class="num">23.2%～30.8%</td></tr>
+<tr><td>隊友位置換成另一回合同一步的位置</td><td class="kind">換掉</td><td class="num">10.4%</td><td class="num">45.3%</td><td class="num">44.3%</td><td class="num">-67.9 [-70.0, -65.6]</td><td class="num">7.4%～10.4%</td></tr>
+<tr><td>隊友換成另一個 AI</td><td class="kind">換掉</td><td class="num">15.8%～22.4%</td><td class="num">55.5%～60.9%</td><td class="num">20.2%～25.7%</td><td class="num">—</td><td class="num">3.8%～35.8%（30 組）</td></tr>
+<tr><td>兩人可以互相穿過（拿掉碰撞）</td><td class="kind">改規則</td><td class="num">78.4%</td><td class="num">15.7%</td><td class="num">5.9%</td><td class="num">+0.1 [-0.8, +1.1]</td><td class="num">67.6%～78.4%</td></tr>
+<tr class="grp"><td colspan="7">私有資訊</td></tr>
+<tr><td>私有資訊清零（兩人）</td><td class="kind">拿掉</td><td class="num">35.9%</td><td class="num">51.6%</td><td class="num">12.4%</td><td class="num">-42.4 [-44.9, -39.9]</td><td class="num">22.4%～36.7%</td></tr>
+<tr><td>兩人的私有資訊換成亂數</td><td class="kind">換掉</td><td class="num">40.0%</td><td class="num">52.5%</td><td class="num">7.5%</td><td class="num">-38.4 [-40.7, -35.9]</td><td class="num">34.9%～40.0%</td></tr>
+<tr><td>只把 1P 的換成亂數</td><td class="kind">換掉</td><td class="num">41.0%</td><td class="num">51.8%</td><td class="num">7.1%</td><td class="num">-37.3 [-39.4, -35.1]</td><td class="num">35.8%～41.0%</td></tr>
+<tr><td>只把 2P 的換成亂數</td><td class="kind">換掉</td><td class="num">40.4%</td><td class="num">51.7%</td><td class="num">7.8%</td><td class="num">-37.9 [-40.2, -35.7]</td><td class="num">33.8%～40.4%</td></tr>
+<tr><td>只換掉一人的私有資訊（換成另一個值；1P／2P）</td><td class="kind">換掉</td><td class="num">3.4%／2.6%</td><td class="num">89.7%／88.9%</td><td class="num">6.9%／8.5%</td><td class="num">-74.9／-75.7</td><td class="num">1.7%～3.9%</td></tr>
+<tr class="grp"><td colspan="7">地圖</td></tr>
+<tr><td>四格圖案的位置輸入清零</td><td class="kind">拿掉</td><td class="num">2.0%</td><td class="num">8.6%</td><td class="num">89.3%</td><td class="num">-76.3 [-78.2, -74.5]</td><td class="num">0.5%～2.0%</td></tr>
+<tr><td>四格圖案的位置換成另一回合的擺法</td><td class="kind">換掉</td><td class="num">0.5%</td><td class="num">3.0%</td><td class="num">96.5%</td><td class="num">-77.8 [-79.7, -76.0]</td><td class="num">0.1%～0.7%</td></tr>
+<tr><td>只轉一人的地圖（7 種旋轉或鏡像 × 2 人）</td><td class="kind">換掉</td><td class="num">18.8%～49.8%</td><td class="num">37.6%～59.5%</td><td class="num">11.8%～25.1%</td><td class="num">-59.5～-28.5</td><td class="num">4.3%～57.7%</td></tr>
+<tr><td>兩人的地圖一起轉（7 種）</td><td class="kind">換掉</td><td class="num">78.6%～80.8%</td><td class="num">11.9%～13.0%</td><td class="num">6.5%～9.1%</td><td class="num">+0.3～+2.4</td><td class="num">66.1%～80.8%</td></tr>
+<tr class="grp"><td colspan="7">其他輸入與網路狀態</td></tr>
+<tr><td>剩餘步數設為 0</td><td class="kind">拿掉</td><td class="num">29.7%</td><td class="num">51.9%</td><td class="num">18.4%</td><td class="num">-48.6 [-51.0, -45.9]</td><td class="num">22.9%～29.7%</td></tr>
+<tr><td>剩餘步數打亂順序</td><td class="kind">換掉</td><td class="num">60.4%</td><td class="num">18.0%</td><td class="num">21.6%</td><td class="num">-17.9 [-20.3, -15.6]</td><td class="num">39.1%～60.4%</td></tr>
+<tr><td>自己是否已站定的旗標清零</td><td class="kind">拿掉</td><td class="num">78.3%</td><td class="num">14.2%</td><td class="num">7.4%</td><td class="num">0（逐回合相同）</td><td class="num">同原版</td></tr>
+<tr><td>座標數值與可見旗標（13 個，位置的另一種寫法）清零</td><td class="kind">拿掉</td><td class="num">9.0%</td><td class="num">21.9%</td><td class="num">69.2%</td><td class="num">-69.3 [-71.4, -67.0]</td><td class="num">4.8%～9.0%</td></tr>
+<tr><td>每一步都清空網路狀態</td><td class="kind">拿掉</td><td class="num">1.7%</td><td class="num">7.4%</td><td class="num">91.0%</td><td class="num">-76.7 [-78.6, -74.8]</td><td class="num">1.5%～1.9%</td></tr>
+</table></div>
+<ul class="note">
+<li>私有資訊換成亂數後，有一半的回合兩人的資訊合起來仍指向正確的那一對：只換一人時是該人剛好換到對的值，兩人都換時是兩人都換對或都換錯。只換掉一人的私有資訊時，換到的一定是錯的值；這時 AI 1 兩人站成一對的回合裡，站的是原本正確那一對的只有 4.1%（換掉 1P 的）與 3.2%（換掉 2P 的），其餘都是新的那一對。</li>
+<li>站定旗標清零跟原版逐回合相同，這是規則的必然：站定前這個旗標本來就是 0，站定後動作不再生效。</li>
+<li>圖案位置換成別回合的擺法時，計分仍照真實的擺法。座標數值清零時，同樣的位置仍以另一種寫法（每個位置一組 100 個開關）留在輸入裡。</li>
+<li>「隊友換成另一個 AI」沒有單一的原版可比，所以不填變化；AI 1 一欄是它跟另外五個 AI 一起玩（當 1P 或 2P）的範圍。</li>
+</ul>
+
+<h3>第 3 節：成對重玩</h3>
+<p>每個 AI 跑九個版本：原版；換掉 1P 的私有資訊（另一版）；換掉 2P 的私有資訊（另一版）；以及對 1P、2P 各做三種對照。換掉私有資訊是把那人第 1 步的顏色（或形狀）換成另一個值，計分照真答案。三種對照中被改的人：</p>
+<ul>
+<li>只讓走法隨機不同：每一步改用另一組隨機數抽動作，私有資訊照常；</li>
+<li>換私有資訊，但指向同一對：換掉私有資訊，同時把它眼中四格的顏色（或形狀）對調，所以它的輸入指向的仍是原來那一對（成功率跟原版相近，AI 1 為 79.8%）；</li>
+<li>只在一步改走法：私有資訊照常，只在它跟另一版第一次動作不同的那一步，強制改走另一版的動作。</li>
+</ul>
+<p>另一人的私有資訊在各版本都相同；隊友的資訊只經由 7×7 視野內的位置與碰撞進入。六個 AI 的八個條件都確認過：兩人第一次互相看到之前，另一人在兩個版本裡的網路輸出逐位元相同。</p>
+<p>圖 4a 只算兩個版本裡另一人都站定的回合；四格恰好分成兩對，每個站定的格都屬於其中一對。六個 AI 換掉私有資訊時是 84%～87%（換 1P、換 2P 都在這個範圍），三種對照是 4%～8%。被改的人走法偏離得越多，另一人本來就可能越容易改；所以另外只比較偏離程度相同的回合（偏離程度＝另一人第一次動作跟原版不同之前，被改的人兩版位置的最大距離）。偏離 3 格時，換掉私有資訊是 74%～87%、只讓走法隨機不同是 5%～8%；偏離 4 格以上時是 86%～92% 對 5%～8%（每組 149～1,372 回合）。另兩種對照偏離 4 格以上的回合太少，不比。Bot 換掉私有資訊時是 85%～91%。</p>
+<p>圖 4b 的值：另一人到新的那一對最近格的距離，減去到原來那一對最近格的距離；原版的這個值減另一版（或對照）的值，正值表示另一版更靠近新的那一對。站定後位置不變，照樣延續。對齊點是兩個版本中任一版第一次有人看到對方的那一步。「開始不同」是另一版減對照的信賴區間第一次不含 0、之後連續 3 步都不含 0 的那一步；六個 AI × 三種對照 × 換 1P 或 2P 共 36 個組合，落在第 1～8 步，其中 29 個在第 4～6 步。第 20 步時六個 AI 是 1.6～2.8 格、Bot 是 6.4～8.6 格；第 40 步是 7.4～8.3 格與 8.3～8.9 格。</p>
+<p>另一人換了一對的回合裡，約 44% 是被改的人先站定；其中 80%～89% 在被改的人站定的前一步，另一人已經比原版更靠近新的那一對（圖 4b 的值大於 0），也就是在對方站定之前就已經在改。Bot 在 2P 被改、2P 先站定的回合只有 43%，多半是看到對方站定後才去補位。試過看另一人在看到被改的人處於哪種狀態（貼著圖案格、已站定、離圖案格很遠）之後轉向，但在兩人已碰過面、當下不在視野內的步，另一人也一樣在往新的那一對靠，所以分不出是哪種狀態引起的。依「另一人有沒有看到被改的人」分組再比站對的比例會有選擇偏差（有沒有碰面跟兩人往哪走有關），所以不這樣比。</p>
+
+<h3>第 4 節：行為的定義與關係</h3>
+<div class="tscroll"><table>
+<tr><th>組</th><th>行為</th></tr>
+<tr><td>動作結果</td><td>五選一：移動成功、被隊友擋住、撞牆、原地等（不在圖案格上按停）、站定（在圖案格上按停）。站定另記是第幾個站定，以及站的是不是符合自己私有資訊的圖案格。</td></tr>
+<tr><td>方向關係</td><td>這步跟上一步：同向、轉彎、折返（兩步都是成功移動才算）；直行＝連續 3 步以上同方向的成功移動。</td></tr>
+<tr><td>視野</td><td>看得到隊友；開始看到（第一次碰面、重新看到）；失去隊友。</td></tr>
+<tr><td>距離變化</td><td>這步讓自己離「符合自己私有資訊的圖案格」「另外兩格」「正確那一對」「隊友」各是變近、不變或變遠。</td></tr>
+<tr><td>跟圖案格的接觸</td><td>踩過：這步開始時在圖案格上、動作不是停；徘徊：連續 3 步以上離同一格 1 格以內。</td></tr>
+<tr><td>看到隊友不動</td><td>連續兩步都看得到隊友，隊友在圖案格上且位置沒變。</td></tr>
+</table></div>
+<p>關係的找法：一人自己的行為之間、兩人的行為之間、行為跟回合結果之間，共數百組組合。效果以「觀察到的次數或比例」除以「比較基準的期望」表示。比較基準依關係的種類選用：在同一步數內跨回合打亂（排除兩個行為只是都集中在回合後段）、依回合長短分組、把不同回合的兩人配在一起、比對同樣距離。信賴區間依回合重抽。先在 AI 1 上做，再看其他五個 AI 是否重現，Bot 當參考。</p>
+<p>留下的第二個關係：從開局到第一個人站定之前，兩人每一步原地等的比例，AI 1 成功的回合是 5.8%，站錯的回合是 10.9%。把回合依第一人站定的步數每 5 步分一組、組內相減再依回合數加權平均，差 −4.8 個百分點 [−6.1, −3.7]；六個 AI 是 −2.0 到 −6.3；拿掉第一人站定前最後 6 步（排除第 4 節那種站定前的原地等）之後是 −1.9 到 −6.0。第 4 節的數字中，「走上圖案格」是上一步在格外、這步成功移動到格上；「後來又走開」是在格上做了移動並實際離開，被擋或撞牆的不計。</p>
+<p>沒有留下的關係：隊友原地等之後自己跟著原地等（兩人誰先誰後沒有固定順序，看得到時比較明顯的差別在比對同樣距離後消失）；站定前兩人就分別待在正確那一對兩格旁邊（比較基準改成正確配對後跟隨機沒有差別）；第一次碰面後馬上又看不到（第一次看到時兩人一定在視野邊緣，比對同樣距離後消失）；失去隊友後下一步又看到（比對同樣距離後大幅減弱）；AI 1 還沒看到隊友就朝最後站的那格走（考慮它當下站在哪之後是 1.02 倍）。</p>
+<p class="note">產生圖表的程式在本資料夾，資料來自訓練專案，交付包未附。</p>
+</main>
+</body>
+</html>

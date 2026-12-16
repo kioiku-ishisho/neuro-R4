@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>任務內容與設計理念</title>
+<style>
+:root{
+  --bg:#fbfaf7; --fg:#222; --fg2:#5d5d5d; --line:#dedad2; --card:#ffffff; --accent:#1f7a52; --mark:#d64034;
+  --red:#d2453a; --blue:#2f6fd0; --tile:#e9b98a; --ok:#1f7a52;
+  --serif:"Noto Serif TC","Source Han Serif TC","PMingLiU",serif;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --bg:#1c1c1e; --fg:#e8e6e1; --fg2:#a9a6a0; --line:#3a3a3c; --card:#26272a; --accent:#5cc49a; --mark:#ef6a5e; --ok:#5cc49a; } }
+:root[data-theme="dark"]{ --bg:#1c1c1e; --fg:#e8e6e1; --fg2:#a9a6a0; --line:#3a3a3c; --card:#26272a; --accent:#5cc49a; --mark:#ef6a5e; --ok:#5cc49a; }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--serif);font-size:17px;line-height:1.85;padding:32px 16px 64px}
+main{max-width:760px;margin:0 auto}
+h1{font-family:var(--sans);font-size:28px;line-height:1.35;margin:0 0 10px;font-weight:700}
+.lede{color:var(--fg2);margin:0 0 30px}
+h2{font-family:var(--sans);font-size:20px;margin:40px 0 10px;font-weight:700}
+h2 .n{color:var(--accent);margin-right:.4em}
+h3{font-family:var(--sans);font-size:17px;margin:26px 0 6px;font-weight:700}
+p{margin:0 0 14px}
+figure{margin:20px 0 26px}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:4px}
+figcaption{font-family:var(--sans);font-size:14px;line-height:1.7;color:var(--fg2);margin-top:8px}
+figcaption b{color:var(--fg);font-weight:700}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:2px 18px;margin:6px 0 4px;padding:0;list-style:none}
+.legend li{margin:0}
+.legend .k{color:var(--mark);font-weight:700;margin-right:.35em}
+.tscroll{overflow-x:auto;margin:12px 0 20px}
+table{border-collapse:collapse;font-family:var(--sans);font-size:14.5px;line-height:1.6;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+th{font-weight:700;border-bottom:2px solid var(--fg2)}
+td .src{display:block;color:var(--fg2);font-size:13.5px;margin-top:2px}
+ul,ol{margin:0 0 14px;padding-left:1.4em}
+li{margin:4px 0}
+/* 「正確的那一對」示意 */
+.pairs{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;font-family:var(--sans);font-size:14.5px;margin:6px 0 4px}
+.pair{display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+.pair.ok{border:2px solid var(--ok)}
+.pair .tag{margin-left:6px;color:var(--fg2)}
+.pair.ok .tag{color:var(--ok);font-weight:700}
+.tile{width:30px;height:30px;background:var(--tile);border-radius:3px;display:grid;place-items:center;flex:none}
+.tile i{display:block;width:18px;height:18px}
+.tile .c{border-radius:50%}
+.tile .r{background:var(--red)} .tile .b{background:var(--blue)}
+.pairs-fig{margin:8px 0 18px}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<main>
+<h1>任務內容與設計理念</h1>
+<p class="lede">Other Half 是為本專案設計的雙人合作遊戲。本專案想觀察兩個行動者（人或 AI）在合作時，各自掌握了哪些關於對方的資訊，以及資訊怎麼在兩者之間傳遞。AI 的架構與訓練、行為與網路狀態的分析，見〈AI 的架構與訓練〉〈AI 的行為分析〉〈AI 的網路狀態分析〉。</p>
+
+<h2><span class="n">1</span>遊戲規則</h2>
+<p>任務目標：和隊友兩人一起站定在正確的那一對圖案格上。</p>
+
+<h3>地圖與圖案格</h3>
+<p>每回合由兩個行動者與一張 10×10 的 2D 俯視地圖組成。地圖上有一般的地板，也有有圖案的地板（以下稱<b>圖案格</b>）。圖案格共四格，圖案分別為紅圓、紅方、藍圓、藍方，位置每回合重新隨機決定。兩人的起點也每回合隨機決定，不在圖案格上，而且彼此至少相距 4 格（橫向或縱向至少一個方向差 4 格以上），回合開始時看不到對方。</p>
+
+<h3>私有資訊與「正確的那一對」</h3>
+<p>每回合隨機抽一個<b>答案</b>（一個顏色＋一個形狀；遊戲畫面上叫寶藏）。兩人各只知道答案的其中一個屬性：一人知道顏色，另一人知道形狀；以下把知道顏色的一方稱為 <b>1P</b>，知道形狀的一方稱為 <b>2P</b>。例如 1P 知道這回合的答案是紅色的，2P 知道是圓形的。這份只有自己知道的資訊，以下稱為<b>私有資訊</b>（遊戲畫面上叫線索）。人在遊戲說明與線索卡上會被告知這套分配，也就是知道隊友拿到的是另一個屬性，但不知道是哪一個值。</p>
+<p>正確的那一對定義為：答案，加上顏色、形狀都和它相反的圖案。例如答案是紅圓，正確的那一對就是紅圓與藍方。四個圖案因此分成兩對：正確的那一對（紅圓＋藍方）與另一對（紅方＋藍圓）。</p>
+<figure class="pairs-fig">
+<div class="pairs" role="img" aria-label="兩對圖案：紅圓加藍方是正確的那一對；紅方加藍圓是另一對。">
+  <div class="pair ok"><span class="tile"><i class="c r"></i></span>＋<span class="tile"><i class="b"></i></span><span class="tag">正確的那一對</span></div>
+  <div class="pair"><span class="tile"><i class="r"></i></span>＋<span class="tile"><i class="c b"></i></span><span class="tag">另一對</span></div>
+</div>
+<figcaption>例：1P 知道「紅色」、2P 知道「圓形」，答案是紅圓。</figcaption>
+</figure>
+<p>兩對裡各有一個紅色、一個藍色、一個圓形、一個方形。所以只知道「紅色」的 1P，分不出正確的是哪一對；只知道「圓形」的 2P 也一樣。兩人的私有資訊合起來，才知道答案。如果完全不交換資訊，最好的做法是兩人事先約定固定站某一對，剛好站對的機會是一半。</p>
+
+<h3>視野</h3>
+<p>兩人都有視野限制：隊友的角色只有在自己周圍三格以內，也就是 7×7 的範圍內，才會顯示。圖案格不受此限制，整張地圖都看得到。</p>
+
+<h3>行動、站定與計分</h3>
+<p>兩人同步移動，每一步各自選擇上／下／左／右／停。兩人不能站在同一格；兩人同時要進同一格或互換位置時，兩人都留在原地；走進隊友所在、而隊友沒有離開的格子時，走的人留在原地。在圖案格上選擇停，就視為<b>站定</b>在該圖案格上，之後不能再移動。在一般地板上選擇停，只是原地等。</p>
+<p>每回合上限為 50 步。雙方都站定或步數達到上限時，回合結束並計分：兩人站定在正確的那一對（一人一格）得 +1，其他情況都是 −1；兩人得分相同。回合結束前不會知道站得對不對。每回合的答案、圖案格位置與起點都重新抽，回合之間互相獨立。</p>
+
+<figure>
+<a href="figs/game.png" target="_blank"><img src="figs/game.png" alt="Other Half 遊戲畫面：10×10 草地地圖上有四個圖案格，自己的角色周圍有虛線 7×7 視野框，隊友在框內；左側顯示剩餘 49 步，右側顯示自己知道答案（畫面上叫寶藏）的形狀，最右是五個動作鍵。"></a>
+<figcaption><b>圖 1　人看到的遊戲畫面</b>（跟 Bot 玩，第 2 步）
+<ul class="legend">
+<li><span class="k">1</span>自己</li>
+<li><span class="k">2</span>隊友（在 7×7 範圍內才顯示）</li>
+<li><span class="k">3</span>7×7 視野（虛線框）</li>
+<li><span class="k">4</span>圖案格（共四格，不受視野限制）</li>
+<li><span class="k">5</span>剩餘步數</li>
+<li><span class="k">6</span>私有資訊（這人知道答案的形狀，是 2P；是哪個形狀只在回合開始前的線索卡上顯示一次）</li>
+<li><span class="k">7</span>動作：上／下／左／右／停</li>
+</ul>
+右側面板下方三行是給人看的說明：第一行是跟 Bot 傳訊的約定（見第 2 節），後兩行重述站定與視野規則。</figcaption>
+</figure>
+
+<h2><span class="n">2</span>三種行動者</h2>
+<p>1P、2P 都可以由人、Bot 或 AI 擔任，輸出都是上／下／左／右／停五種動作之一。三者的輸入如下：</p>
+<ul>
+<li>人：眼睛看到的遊戲畫面，即圖 1。開始前會先看遊戲說明，其中包含跟 Bot 相同的傳訊約定；每回合開始前另有一張線索卡，顯示自己的私有資訊。</li>
+<li>Bot：照寫好的規則行動的程式。輸入是自己的私有資訊（第 1 步記下）、自己的位置、四個圖案格的位置、剩餘步數，以及 7×7 範圍內的隊友位置（隊友離開視野後，記住最後一次看到的位置）。它用固定的約定傳訊：走到某個圖案格的正上、下、左或右（斜角不算）停下，表示「我的私有資訊是這格的顏色（或形狀）」；讀隊友時也照同一套約定。</li>
+<li>AI：用強化學習訓練的神經網路。訓練分成五關，從簡化的規則開始，每過一關更接近正式規則；第 5 關用正式規則，獎勵只有每回合的得分。從第 3 關起到訓練結束，每回合還隨機對調它眼中「紅／藍」「圓／方」的名字（細節見〈AI 的架構與訓練〉）。沒有人教它任何傳訊約定。每一步的輸入是 619 個數字（見下表）。</li>
+</ul>
+<div class="tscroll"><table>
+<tr><th>AI 的輸入</th><th class="num">數字個數</th></tr>
+<tr><td>自己的位置（100 格，自己所在那格為 1）</td><td class="num">100</td></tr>
+<tr><td>隊友的位置（同上；隊友在 7×7 範圍外時全為 0）</td><td class="num">100</td></tr>
+<tr><td>四個圖案格的位置（每格 100 個數字，依固定順序排列，所以分得出哪格是哪個圖案）</td><td class="num">400</td></tr>
+<tr><td>自己的私有資訊（只在第 1 步出現，之後全為 0，要自己記住）</td><td class="num">4</td></tr>
+<tr><td>剩餘步數、自己是否已站定</td><td class="num">2</td></tr>
+<tr><td>上述位置的 x、y 座標，以及這一步看不看得到隊友</td><td class="num">13</td></tr>
+</table></div>
+<p>三者都看不到隊友的私有資訊、隊友選了哪個動作，也看不到隊友是否已站定，只能從隊友位置的變化去推測。人在遊戲裡連續玩好幾回合並累計總分；AI 帶到下一步的網路狀態在每回合開始時清空。</p>
+
+<h2><span class="n">3</span>設計理念</h2>
+
+<h3>想觀察的社交資訊：三個層次</h3>
+<p>依循黃貞穎老師與徐經倫老師各自提出的操作性定義框架（黃老師於 2026 年 10 月 23 日團隊會議提出；徐老師的投影片 “Three (possible) levels of social neural correlates”），社交資訊可分為三層：對方現在的樣子、對方未來的行為、對方的隱狀態（對方內在、從外表看不到的狀態）。下表列出每一層在這個遊戲裡對應的東西，以及兩位老師框架中的原始用語。</p>
+<div class="tscroll"><table>
+<tr><th style="width:46%">層次</th><th>遊戲中的東西</th></tr>
+<tr><td><b>對方現在的樣子</b><span class="src">徐：Socially relevant sensory information (social input)<br>黃：Partner monitoring</span></td><td>隊友現在的位置（7×7 範圍內才看得到）</td></tr>
+<tr><td><b>對方未來的行為</b><span class="src">徐：Another animal/agent's behavior<br>黃：Partner prediction</span></td><td>隊友接下來往哪走、最後站定在哪一格</td></tr>
+<tr><td><b>對方的隱狀態</b><span class="src">徐：Another animal/agent's latent (hidden, mental) state<br>黃：Intention inference</span></td><td>隊友的私有資訊（知道的是哪個顏色或哪個形狀）</td></tr>
+</table></div>
+
+<h3>為什麼要有私有資訊</h3>
+<p>根據黃老師提出的私有資訊元素，以及賴老師設想的色盲情境（兩人看著同一個場景，一人分得出紅綠、另一人分不出，所以只有前者知道眼前是哪一種情況），這個遊戲讓兩個行動者各自持有私有資訊，並需要從隊友現在與過去的樣子，推得（猜測）對方的私有資訊。</p>
+<p>最簡單的資訊，就是某個二元變數 x 是 0 還是 1；最簡單的一對私有資訊，就是 x 與 y 分別為 0 或 1，且 x 與 y 由不同行動者持有。把 x 與 y 想成顏色與形狀，組合起來就是貼在地板上的圖案，讓兩個行動者去探索，並作為要抵達的目標。</p>
+
+<h3>為什麼只能用移動溝通</h3>
+<p>我們希望可以量化記錄並觀察行動者之間傳遞資訊的所有管道。換句話說，只要把行動者傳遞資訊的方式，限縮在可以量化記錄的方式，就可以符合專案目標。因此兩個行動者無法用聲音、手勢等方式傳遞資訊，只能透過自己操作的角色的移動（上／下／左／右／停）來傳遞。</p>
+
+<h3>為什麼要站同一對的不同格</h3>
+<p>根據先前會議的討論，我們希望拉長兩個行動者需要注意隊友、做決定的時間，也讓這個過程更複雜。因此，與其讓行動者只做一次決定（猜出答案、兩人一起去同一格），不如規定兩人要去同一對中的不同圖案格。這樣就多了第二個選擇：誰要去哪一格。</p>
+
+<h3>其他設定</h3>
+<p>兩個行動者是對稱的：拿到的資訊量相同、規則相同。這是隨意的決定，沒有特別原因，只是我認為這個遊戲的行動者應該要是對稱的。地圖大小 10×10 也是隨意決定的。</p>
+
+<h2><span class="n">4</span>完成任務需要什麼</h2>
+<p>如果兩個行動者能把這個任務做好（例如每個回合都得到 +1 分），以下子目標一定都已達成（依可能達成的先後排列）：</p>
+<ol>
+<li>理解得分與圖案有關</li>
+<li>理解得分與在圖案格上站定有關</li>
+<li>理解有步數限制</li>
+<li>理解隊友站定的位置與得分有關</li>
+</ol>
+<p>以下則不一定需要，不具備也可能把任務做好：</p>
+<ol>
+<li>預測隊友要站定在哪裡</li>
+<li>理解「正確的那一對」是答案加上顏色、形狀都和它相反的圖案</li>
+<li>猜測出隊友的私有資訊</li>
+</ol>
+<p>第 3 項的意思是：至少有一方要從隊友的走法得到隊友的資訊，否則站對的機會不會超過一半；但不一定要在內部明確推出「隊友知道的是哪個顏色或形狀」，也可能只是把「隊友怎麼走」直接對應到「自己該站哪一格」。</p>
+
+<h2><span class="n">5</span>尚待討論</h2>
+<p>原先的設計目標，是做出一個需要掌握對方現在的樣子、對方未來的行為與對方的隱狀態才能完成的遊戲任務。但目前的任務似乎無法驗證：行動者是否掌握了對方的隱狀態，或是否需要掌握它才能完成任務。這需要進一步設計與討論。</p>
+</main>
+</body>
+</html>

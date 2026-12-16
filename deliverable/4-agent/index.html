@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 的架構與訓練</title>
+<style>
+:root{
+  --bg:#fbfaf7; --fg:#222; --fg2:#5d5d5d; --line:#dedad2; --card:#ffffff; --accent:#1f7a52;
+  --serif:"Noto Serif TC","Source Han Serif TC","PMingLiU",serif;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --bg:#1c1c1e; --fg:#e8e6e1; --fg2:#a9a6a0; --line:#3a3a3c; --card:#ffffff; --accent:#5cc49a; } }
+:root[data-theme="dark"]{ --bg:#1c1c1e; --fg:#e8e6e1; --fg2:#a9a6a0; --line:#3a3a3c; --card:#ffffff; --accent:#5cc49a; }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--serif);font-size:17px;line-height:1.85;padding:32px 16px 64px}
+main{max-width:760px;margin:0 auto}
+h1{font-family:var(--sans);font-size:28px;line-height:1.35;margin:0 0 8px;font-weight:700}
+.lede{color:var(--fg2);margin:0 0 32px}
+h2{font-family:var(--sans);font-size:20px;margin:40px 0 10px;font-weight:700}
+h2 .n{color:var(--accent);margin-right:.4em}
+p{margin:0 0 14px}
+figure{margin:20px 0 26px}
+figure img{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:8px}
+figcaption{font-family:var(--sans);font-size:14px;line-height:1.7;color:var(--fg2);margin-top:8px}
+figcaption b{color:var(--fg);font-weight:700}
+.tscroll{overflow-x:auto;margin:12px 0 20px}
+table{border-collapse:collapse;font-family:var(--sans);font-size:14.5px;line-height:1.6;width:100%;min-width:520px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{font-weight:700;border-bottom:2px solid var(--fg2)}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{font-family:var(--sans);font-size:14px;color:var(--fg2)}
+ul{margin:0 0 14px;padding-left:1.3em}
+li{margin:4px 0}
+h3{font-family:var(--sans);font-size:17px;margin:26px 0 6px;font-weight:700}
+figure.half{max-width:520px}
+</style>
+</head>
+<body>
+<main>
+<h1>AI 的架構與訓練</h1>
+<p class="lede">本頁說明遊戲與檢視器裡的 AI 怎麼建構與訓練：AI 1 分五關練成，正式規則下成功率 79%；同一套流程換隨機種子重練 10 次，5 次成功。遊戲規則見〈任務內容與設計理念〉；〈AI 檢視器〉是交付包裡用來觀看 AI 怎麼玩的網頁。</p>
+
+<h2><span class="n">1</span>AI 是什麼</h2>
+<p>每個行動者是一個小型神經網路：一層全連接層，接一層循環神經網路（GRU，128 個單元），共約 18 萬個參數。每一步的輸入是它看得到的東西：自己的位置、7×7 範圍內的隊友位置、四個圖案格的位置、剩餘步數、自己是否已站定、只在第 1 步出現的私有資訊，以及上述位置的 x、y 座標，共 619 個數字。輸出是下一步選上／下／左／右／停各自的機率，以及這回合的預期得分（只在訓練時用到；圖 1b）。網路每一步把資訊更新進 128 個數字（網路狀態）再帶到下一步，所以能記住第 1 步的私有資訊。</p>
+<p>兩個行動者用同一個網路的兩份複本，權重相同、網路狀態各自獨立；知道顏色的稱為 1P，知道形狀的稱為 2P。</p>
+<figure>
+<a href="figs/figA_agent.png" target="_blank"><img src="figs/figA_agent.png" alt="a：10×10 地圖，1P 周圍虛線 7×7 視野框內有 2P，另有四個圖案格。b：五類輸入（自己的位置、隊友的位置、四個圖案格的位置、私有資訊、剩餘步數與自己是否已站定，加上位置的 x、y 座標，共 619 個數字）經過 128 單元的全連接層，接到 128 單元的 GRU（網路狀態帶到下一步），輸出下一步動作與預期得分；同一個網路複製給 1P 與 2P。"></a>
+<figcaption><b>圖 1　環境與網路。</b>a，地圖與視野：2P 進入 1P 周圍 7×7（虛線）時，1P 才看得到它。b，每個行動者的網路。四個圖案格的位置依固定順序輸入，所以網路分得出哪格是哪個圖案。</figcaption>
+</figure>
+
+<h2><span class="n">2</span>怎麼練</h2>
+<p>網路不知道規則，也沒有人示範，只從每回合的得分學習（強化學習）。從頭直接訓練，即使用比正式規則簡單的版本（例如兩人都知道答案），也沒有成功，所以把訓練分成五關：從簡化的規則開始，成功率達到門檻才進下一關，每過一關就更接近正式規則，下一關接著訓練上一關的網路（圖 2）。</p>
+<p>遊戲裡的 AI（以下稱 AI 1）共訓練約 2,850 萬回合、4.5 小時（一張 GPU）。訓練完，AI 1 跟自己的複本在正式規則下另外玩 2,000 回合，成功率（得 +1 的回合比例）為 79%。兩人如果完全不從對方的走法取得資訊，最多只有 50%。</p>
+<figure>
+<a href="figs/figB_training.png" target="_blank"><img src="figs/figB_training.png" alt="AI 1 訓練中的成功率曲線，橫軸是訓練回合數（萬），分成五關：第 1 關只有一人在走、第 2 關兩人都知道完整答案、第 3 關各知道一半、第 4 關私有資訊只在第 1 步、第 5 關正式規則；第 3 關有淺色的簡化練習版與橘色的額外獎勵時段；50% 虛線標出不從隊友取得資訊時的上限。"></a>
+<figcaption><b>圖 2　AI 1 的訓練過程。</b>每一關用該關的規則計算成功率，所以換關時曲線會斷開，不同關的數字不能直接比較。淺色段是第 3 關中途用的簡化練習版（例如讓其中一人知道完整答案）；橘條是加了額外獎勵的時段。虛線從第 3 關開始畫：前兩關行動者都知道完整答案，不需要從隊友取得資訊。</figcaption>
+</figure>
+
+<h2><span class="n">3</span>同一套流程能否重現</h2>
+<p>AI 1 的訓練步驟是邊試邊調整出來的，中途也挑選過好幾次表現最好的網路（見方法）。為了看這套做法能不能重現，把它整理成固定流程，換 10 個不同的隨機種子從頭重練，中途不挑選。結果 5 次成功：重練完跟自己的複本在正式規則下另外玩 2,000 回合，成功率 66%～75%；另外 5 次只有 11%～33%，比不交換資訊時的上限 50% 還低（圖 3；原因見方法）。成功的 5 個加上 AI 1，就是檢視器裡的六個 AI；〈AI 檢視器〉的配對表是另一次 2,000 回合的評估，六個 AI 跟自己的複本一起玩的成功率為 68%～79%。</p>
+<figure class="half">
+<a href="figs/figC_retrains.png" target="_blank"><img src="figs/figC_retrains.png" alt="重練 10 次的成功率點圖，依成功率排序：5 個灰點「沒學會」在 11%～33%，5 個綠點「學會」在 66%～75%；星號是 AI 1 的 79%；50% 虛線。"></a>
+<figcaption><b>圖 3　同一套流程重練 10 次的最終成功率</b>（跟自己的複本一起玩，正式規則，各 2,000 回合；重練用最後的存檔）。星號：AI 1（用訓練中成功率最高的存檔）。</figcaption>
+</figure>
+
+<h2><span class="n">方法</span></h2>
+<h3>五關</h3>
+<div class="tscroll"><table>
+<tr><th>關</th><th>跟正式規則的差別</th><th>要學會的事</th><th class="num">回合數</th><th class="num">時間</th><th class="num">過關門檻</th><th class="num">練完的成功率</th></tr>
+<tr><td>1</td><td>只有一人在走，知道完整答案；隊友固定不動</td><td>走到答案那一格並站定</td><td class="num">333 萬</td><td class="num">26 分鐘</td><td class="num">90%</td><td class="num">97%</td></tr>
+<tr><td>2</td><td>兩人都知道完整答案，一直看得到隊友，私有資訊一直顯示</td><td>分工：兩人各站正確那一對的一格</td><td class="num">522 萬</td><td class="num">41 分鐘</td><td class="num">80%</td><td class="num">85%</td></tr>
+<tr><td>3</td><td>各知道一半；一直看得到隊友，私有資訊一直顯示</td><td>從隊友的走法看出另一半</td><td class="num">1,303 萬</td><td class="num">2 小時 27 分鐘</td><td class="num">70%</td><td class="num">75%</td></tr>
+<tr><td>4</td><td>私有資訊只在第 1 步出現；一直看得到隊友</td><td>把私有資訊記住整回合</td><td class="num">177 萬</td><td class="num">15 分鐘</td><td class="num">70%</td><td class="num">71%</td></tr>
+<tr><td>5</td><td>正式規則：隊友只在身邊 7×7 內看得到</td><td>先找到隊友再溝通</td><td class="num">512 萬</td><td class="num">44 分鐘</td><td class="num">70%</td><td class="num">79%</td></tr>
+</table></div>
+<p class="note">AI 1 實際用到的回合數與時間（一張 GPU 同時練三份網路）。練完的成功率是練完後在該關規則下另外玩 1,000 回合，與〈AI 檢視器〉各關顯示的是同一批；第 4 關過關時那次評估略低於門檻（不到 70%），這一批是 71%。第 3 關除了 70%，另要通過「偷換隊友的私有資訊後，選擇跟著假資訊走」的檢查。第 1 關只有一人在走，另一人在起點固定不動，自己站上答案那一格就算成功。</p>
+<h3>第 3 關的做法</h3>
+<p>第 3 關最難：兩人各只知道一個屬性時，直接訓練的成功率停在 50% 左右。後來用三個做法通過這關。第一，先在簡化練習版上訓練，例如讓一人知道完整答案，另一人只需學會從它的走法取得資訊。第二，短暫加上額外獎勵，鼓勵走法透露自己的私有資訊，但不規定怎麼透露。第三，每回合隨機對調每個行動者眼中「紅／藍」「圓／方」的名字（圖案格的標籤、座標與自己的私有資訊一起換），讓「看到紅就這樣走」這類跟名字綁定的約定失效。練習版與額外獎勵都在第 3 關結束前拿掉，回到該關的原始規則再訓練；對調名字一直用到訓練結束。</p>
+<p>AI 1 經過三次挑選：第 1、2 關用兩張 GPU 各練三份，第 2 關練完的六份網路中，成績最好的三份進入第 3 關；第 3 關中，拿掉額外獎勵後成功率開始上升的那一份升到 64% 後，複製成三份繼續訓練，三份都超過 70%；第 5 關練完後挑成績最好的一份。另外，每一關都把訓練中成功率最高的存檔交給下一關。</p>
+<p>訓練中途把正式規則的超時（50 步內兩人沒有都站定）分數從 −2 改成 −1。原本超時扣 2、站錯只扣 1，AI 學會兩人一起穩定站另一對來避開超時；兩者改成同分後，這個誘因就消失了。重練時照同樣的時間點改。</p>
+<h3>重練的流程</h3>
+<p>各關的順序、第 3 關的練習版與額外獎勵照 AI 1 的做法；每關的回合數事先固定，中途不挑選表現好的網路、也不複製；最後一關練得比 AI 1 久。每次重練約 3,460 萬回合，一張 GPU 同時練 5 份，約 8～8.7 小時。失敗的 5 次裡，4 次主要是 50 步內兩人沒有都站定（51%～67% 的回合），1 次主要是站錯（44% 的回合）；從訓練過程看，3 次在第 3 關結束時有 80%～87%（訓練中），到第 4 關（私有資訊只在第 1 步出現）掉到 30% 左右；另外 2 次，一次從第 2 關起就停在 35% 左右，一次第 3 關升到約 70% 後，在該關末段掉到 6%。</p>
+<h3>和 Zhang 等人（2025）的差別</h3>
+<p>Zhang 等人的兩個 AI 各用一個獨立網路（主要任務是 256 單元的一般循環神經網路）；這裡 1P、2P 共用同一套權重，網路是 GRU（Zhang 等人的另一個任務也用 GRU）。比較兩個行動者的網路狀態時要考慮這點：權重相同、又有共同的輸入（圖案格位置、剩餘步數），網路狀態的相似可能有一部分與互動無關。</p>
+<h3>訓練設定（供重現訓練用）</h3>
+<div class="tscroll"><table>
+<tr><th>項目</th><th>設定</th></tr>
+<tr><td>網路</td><td>全連接層 128（ReLU）→ GRU 128 → 動作輸出 5、預期得分輸出 1；共 178,950 個參數；兩個行動者共用權重</td></tr>
+<tr><td>輸入</td><td>619 個數字（圖 1b）</td></tr>
+<tr><td>演算法</td><td>PPO；預期得分由同一個網路輸出（訓練時沒有另外給「看得到全部狀態」的評估網路）</td></tr>
+<tr><td>每輪</td><td>256 回合同時玩完整回合（最多 50 步），整回合一起反向傳播；每輪用這批資料更新 4 次</td></tr>
+<tr><td>最佳化</td><td>Adam，學習率 3×10⁻⁴；梯度範數上限 0.5</td></tr>
+<tr><td>PPO 參數</td><td>折扣 0.99、GAE λ 1.0、clip 0.2、熵係數 0.01、預期得分損失係數 0.5、預期得分也做 clip</td></tr>
+<tr><td>對調名字</td><td>第 3 關起每回合每人各自隨機對調顏色、形狀的名字，做法仿 Hu 等人（2020）</td></tr>
+<tr><td>額外獎勵（與懲罰）（只在第 3 關中段）</td><td>鼓勵「自己的私有資訊換掉時，走法也跟著變」：比較私有資訊換掉前後的動作機率差多少，差異達到上限後不再加獎勵；只算兩人都還沒站定的步驟，做法仿 Eccles 等人（2019）；並懲罰「只換名字、地圖不變時走法就變」。第 3 關結束前拿掉</td></tr>
+<tr><td>評估</td><td>每回合動作照網路輸出的機率抽樣；評估與錄影時不對調名字；AI 1 用訓練過程中成功率最高的存檔（訓練中成功率 80%）</td></tr>
+<tr><td>同時練幾份</td><td>每張 GPU 三份，第 1、2 關用兩張 GPU，共六份（重練時一張 GPU 五份）；第 1 關從不同的隨機種子開始，之後接著上一關的存檔</td></tr>
+</table></div>
+
+<h2><span class="n">參考文獻</span></h2>
+<ul class="note">
+<li>Eccles, T., Bachrach, Y., Lever, G., Lazaridou, A., &amp; Graepel, T. (2019). Biases for emergent communication in multi-agent reinforcement learning. <i>Advances in Neural Information Processing Systems 32 (NeurIPS 2019)</i>, 13111–13121.</li>
+<li>Hu, H., Lerer, A., Peysakhovich, A., &amp; Foerster, J. (2020). “Other-Play” for zero-shot coordination. <i>Proceedings of the 37th International Conference on Machine Learning (ICML 2020)</i>, PMLR 119, 4399–4410.</li>
+<li>Zhang, X., Phi, N., Li, Q., Gorzek, R., Zwingenberger, N., Huang, S., Zhou, J. L., Kingsbury, L., Raam, T., Wu, Y. E., Wei, D., Kao, J. C., &amp; Hong, W. (2025). Inter-brain neural dynamics in biological and artificial intelligence systems. <i>Nature</i>, 645, 991–1001.</li>
+</ul>
+</main>
+</body>
+</html>
