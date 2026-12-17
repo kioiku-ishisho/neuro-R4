@@ -1,0 +1,233 @@
+{
+ "n_states": 20000,
+ "n_live": 126,
+ "n_eff_gt_0_3": 10,
+ "n_eff_gt_0_1": 25,
+ "top": [
+  {
+   "neuron": 78,
+   "mean_abs_delta": 0.701,
+   "mean_delta": 0.575,
+   "frac_up": 0.75,
+   "r2_absolute": 0.99,
+   "r2_relative": 0.07,
+   "max_abs_pattern_effect": 0.007
+  },
+  {
+   "neuron": 28,
+   "mean_abs_delta": 0.689,
+   "mean_delta": -0.678,
+   "frac_up": 0.04,
+   "r2_absolute": 0.93,
+   "r2_relative": 0.04,
+   "max_abs_pattern_effect": 0.012
+  },
+  {
+   "neuron": 0,
+   "mean_abs_delta": 0.687,
+   "mean_delta": -0.291,
+   "frac_up": 0.36,
+   "r2_absolute": 0.97,
+   "r2_relative": 0.04,
+   "max_abs_pattern_effect": 0.018
+  },
+  {
+   "neuron": 118,
+   "mean_abs_delta": 0.647,
+   "mean_delta": 0.258,
+   "frac_up": 0.63,
+   "r2_absolute": 0.97,
+   "r2_relative": 0.06,
+   "max_abs_pattern_effect": 0.042
+  },
+  {
+   "neuron": 49,
+   "mean_abs_delta": 0.562,
+   "mean_delta": -0.561,
+   "frac_up": 0.01,
+   "r2_absolute": 0.38,
+   "r2_relative": 0.14,
+   "max_abs_pattern_effect": 0.031
+  },
+  {
+   "neuron": 17,
+   "mean_abs_delta": 0.538,
+   "mean_delta": 0.538,
+   "frac_up": 0.6,
+   "r2_absolute": 0.68,
+   "r2_relative": 0.01,
+   "max_abs_pattern_effect": 0.071
+  },
+  {
+   "neuron": 25,
+   "mean_abs_delta": 0.387,
+   "mean_delta": -0.046,
+   "frac_up": 0.39,
+   "r2_absolute": 0.89,
+   "r2_relative": 0.05,
+   "max_abs_pattern_effect": 0.042
+  },
+  {
+   "neuron": 62,
+   "mean_abs_delta": 0.384,
+   "mean_delta": 0.371,
+   "frac_up": 0.64,
+   "r2_absolute": 0.83,
+   "r2_relative": 0.01,
+   "max_abs_pattern_effect": 0.048
+  },
+  {
+   "neuron": 57,
+   "mean_abs_delta": 0.379,
+   "mean_delta": 0.364,
+   "frac_up": 0.55,
+   "r2_absolute": 0.86,
+   "r2_relative": 0.04,
+   "max_abs_pattern_effect": 0.038
+  },
+  {
+   "neuron": 61,
+   "mean_abs_delta": 0.301,
+   "mean_delta": 0.284,
+   "frac_up": 0.65,
+   "r2_absolute": 0.28,
+   "r2_relative": 0.15,
+   "max_abs_pattern_effect": 0.079
+  },
+  {
+   "neuron": 90,
+   "mean_abs_delta": 0.265,
+   "mean_delta": 0.265,
+   "frac_up": 0.48,
+   "r2_absolute": 0.31,
+   "r2_relative": 0.02,
+   "max_abs_pattern_effect": 0.087
+  },
+  {
+   "neuron": 87,
+   "mean_abs_delta": 0.263,
+   "mean_delta": 0.243,
+   "frac_up": 0.6,
+   "r2_absolute": 0.68,
+   "r2_relative": 0.01,
+   "max_abs_pattern_effect": 0.051
+  },
+  {
+   "neuron": 122,
+   "mean_abs_delta": 0.248,
+   "mean_delta": 0.197,
+   "frac_up": 0.76,
+   "r2_absolute": 0.97,
+   "r2_relative": 0.06,
+   "max_abs_pattern_effect": 0.005
+  },
+  {
+   "neuron": 69,
+   "mean_abs_delta": 0.247,
+   "mean_delta": -0.052,
+   "frac_up": 0.32,
+   "r2_absolute": 0.83,
+   "r2_relative": 0.03,
+   "max_abs_pattern_effect": 0.038
+  },
+  {
+   "neuron": 75,
+   "mean_abs_delta": 0.241,
+   "mean_delta": 0.24,
+   "frac_up": 0.46,
+   "r2_absolute": 0.46,
+   "r2_relative": 0.01,
+   "max_abs_pattern_effect": 0.076
+  },
+  {
+   "neuron": 115,
+   "mean_abs_delta": 0.193,
+   "mean_delta": -0.191,
+   "frac_up": 0.03,
+   "r2_absolute": 0.37,
+   "r2_relative": 0.17,
+   "max_abs_pattern_effect": 0.027
+  },
+  {
+   "neuron": 84,
+   "mean_abs_delta": 0.193,
+   "mean_delta": 0.141,
+   "frac_up": 0.53,
+   "r2_absolute": 0.87,
+   "r2_relative": 0.05,
+   "max_abs_pattern_effect": 0.026
+  },
+  {
+   "neuron": 32,
+   "mean_abs_delta": 0.184,
+   "mean_delta": 0.115,
+   "frac_up": 0.6,
+   "r2_absolute": 0.75,
+   "r2_relative": 0.06,
+   "max_abs_pattern_effect": 0.013
+  },
+  {
+   "neuron": 52,
+   "mean_abs_delta": 0.17,
+   "mean_delta": 0.166,
+   "frac_up": 0.44,
+   "r2_absolute": 0.7,
+   "r2_relative": 0.01,
+   "max_abs_pattern_effect": 0.04
+  },
+  {
+   "neuron": 55,
+   "mean_abs_delta": 0.169,
+   "mean_delta": -0.127,
+   "frac_up": 0.14,
+   "r2_absolute": 0.72,
+   "r2_relative": 0.03,
+   "max_abs_pattern_effect": 0.01
+  },
+  {
+   "neuron": 94,
+   "mean_abs_delta": 0.135,
+   "mean_delta": 0.114,
+   "frac_up": 0.44,
+   "r2_absolute": 0.5,
+   "r2_relative": 0.01,
+   "max_abs_pattern_effect": 0.044
+  },
+  {
+   "neuron": 13,
+   "mean_abs_delta": 0.133,
+   "mean_delta": -0.133,
+   "frac_up": 0.0,
+   "r2_absolute": 0.04,
+   "r2_relative": 0.01,
+   "max_abs_pattern_effect": 0.047
+  },
+  {
+   "neuron": 54,
+   "mean_abs_delta": 0.127,
+   "mean_delta": -0.127,
+   "frac_up": 0.0,
+   "r2_absolute": 0.06,
+   "r2_relative": 0.01,
+   "max_abs_pattern_effect": 0.038
+  },
+  {
+   "neuron": 96,
+   "mean_abs_delta": 0.118,
+   "mean_delta": -0.118,
+   "frac_up": 0.0,
+   "r2_absolute": 0.06,
+   "r2_relative": 0.0,
+   "max_abs_pattern_effect": 0.024
+  },
+  {
+   "neuron": 59,
+   "mean_abs_delta": 0.116,
+   "mean_delta": -0.116,
+   "frac_up": 0.0,
+   "r2_absolute": 0.03,
+   "r2_relative": 0.0,
+   "max_abs_pattern_effect": 0.026
+  }
+ ]
+}
