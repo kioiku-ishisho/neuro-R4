@@ -300,7 +300,7 @@ input.nsearch.bad{border-color:var(--lose)}
             <label class="row small" style="gap:6px" title="改了按 Enter＝重玩這一回合"><span>回合編號</span><input id="seed" inputmode="numeric" autocomplete="off" aria-label="回合編號（按 Enter 重玩這一回合）"></label>
           </div>
           <div class="row ctl">
-            <label class="row small" style="gap:6px"><input type="checkbox" id="cmap"><span>自訂地圖與答案</span></label><span class="info" tabindex="0" data-tip="打開後，地圖改成你擺的：先在下面選要擺的東西，再點棋盤上的格子（點到別的東西就兩個交換位置）。一開始照目前這一回合的地圖。回合編號仍決定 AI 抽動作的亂數；按「新的一回合」＝同一張地圖換一串亂數。" aria-label="自訂地圖說明">ⓘ</span>
+            <label class="row small" style="gap:6px"><input type="checkbox" id="cmap" autocomplete="off"><span>自訂地圖與答案</span></label><span class="info" tabindex="0" data-tip="打開後，地圖改成你擺的：先在下面選要擺的東西，再點棋盤上的格子（點到別的東西就兩個交換位置）。一開始照目前這一回合的地圖。回合編號仍決定 AI 抽動作的亂數；按「新的一回合」＝同一張地圖換一串亂數。" aria-label="自訂地圖說明">ⓘ</span>
             <label class="row small" style="gap:4px" id="cans-l" hidden><span>答案</span><select id="cans" aria-label="寶藏是哪一格"><option value="0">紅圓</option><option value="1">紅方</option><option value="2">藍圓</option><option value="3">藍方</option></select></label>
           </div>
           <div class="row ctl" id="ctools" hidden>
@@ -1077,7 +1077,7 @@ function renderPicker() {
     const avg = (keys, f) => { const v = keys.map(k => pr[k]).filter(Boolean).map(f); return v.length ? v.reduce((x, y) => x + y, 0) / v.length : null; };
     let h = `<div class="tscroll"><table class="combo num pairs"><tr><th>AI</th>${nsoc ? '<th>各自站對 <span class="info" tabindex="0" data-tip="各自站對：站定的格子合自己那一維線索的比例（非社交 AI 的計分方式）；兩人平均。" aria-label="各自站對：站定的格子合自己那一維線索的比例（非社交 AI 的計分方式）；兩人平均。">ⓘ</span></th><th>合作成功率</th>' : '<th>成功率</th>'}</tr>`;
     for (const r of gr.ais) {
-      const on = r.pairs.includes(`${app.pair[0]}|${app.pair[1]}`), sc = avg(r.pairs, x => x.success), ow = avg(r.pairs, x => (x.own_ok[0] + x.own_ok[1]) / 2);
+      const on = r.pairs.includes(`${app.pair[0]}|${app.pair[1]}`), sc = avg(r.pairs, x => x.success), ow = nsoc ? avg(r.pairs, x => (x.own_ok[0] + x.own_ok[1]) / 2) : null;   // 本組的成績檔沒有各自站對
       const cell = (v, what) => `<td><button type="button" class="cell" data-a="${r.pair[0]}" data-b="${r.pair[1]}" aria-pressed="${on}" aria-label="${r.name}，${what} ${v === null ? '–' : pct(v, 0)}">${v === null ? '–' : pct(v, 0)}</button></td>`;
       h += `<tr><th>${r.name}</th>${nsoc ? cell(ow, '各自站對') + cell(sc, '合作成功率') : cell(sc, '成功率')}</tr>`;
     }
