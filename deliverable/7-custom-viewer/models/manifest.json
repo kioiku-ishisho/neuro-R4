@@ -1,0 +1,792 @@
+{
+ "groups": [
+  {
+   "id": "six",
+   "title": "本組・六個 AI",
+   "note": "R4-G1 的六個 AI（deliverable/2-viewer 的 AI 1～6），各自跟自己的複本練出來。成功率是跟自己的複本玩 2,000 回合。這一組沒有 place field 資料。",
+   "nonsocial": false,
+   "pairable": true,
+   "pairs": "../../2-viewer/models/six/pairs.json",
+   "ais": [
+    {
+     "name": "AI 1",
+     "short": "1",
+     "pair": [
+      "m1",
+      "m1"
+     ],
+     "pairs": [
+      "m1|m1"
+     ]
+    },
+    {
+     "name": "AI 2",
+     "short": "2",
+     "pair": [
+      "m2",
+      "m2"
+     ],
+     "pairs": [
+      "m2|m2"
+     ]
+    },
+    {
+     "name": "AI 3",
+     "short": "3",
+     "pair": [
+      "m3",
+      "m3"
+     ],
+     "pairs": [
+      "m3|m3"
+     ]
+    },
+    {
+     "name": "AI 4",
+     "short": "4",
+     "pair": [
+      "m4",
+      "m4"
+     ],
+     "pairs": [
+      "m4|m4"
+     ]
+    },
+    {
+     "name": "AI 5",
+     "short": "5",
+     "pair": [
+      "m5",
+      "m5"
+     ],
+     "pairs": [
+      "m5|m5"
+     ]
+    },
+    {
+     "name": "AI 6",
+     "short": "6",
+     "pair": [
+      "m6",
+      "m6"
+     ],
+     "pairs": [
+      "m6|m6"
+     ]
+    }
+   ],
+   "models": [
+    {
+     "id": "m1",
+     "file": "../../2-viewer/models/six/m1.json",
+     "name": "AI 1",
+     "short": "AI 1"
+    },
+    {
+     "id": "m2",
+     "file": "../../2-viewer/models/six/m2.json",
+     "name": "AI 2",
+     "short": "AI 2"
+    },
+    {
+     "id": "m3",
+     "file": "../../2-viewer/models/six/m3.json",
+     "name": "AI 3",
+     "short": "AI 3"
+    },
+    {
+     "id": "m4",
+     "file": "../../2-viewer/models/six/m4.json",
+     "name": "AI 4",
+     "short": "AI 4"
+    },
+    {
+     "id": "m5",
+     "file": "../../2-viewer/models/six/m5.json",
+     "name": "AI 5",
+     "short": "AI 5"
+    },
+    {
+     "id": "m6",
+     "file": "../../2-viewer/models/six/m6.json",
+     "name": "AI 6",
+     "short": "AI 6"
+    }
+   ],
+   "default": [
+    "m1",
+    "m1"
+   ]
+  },
+  {
+   "id": "sep_social",
+   "title": "社交・分開權重",
+   "note": "兩個網路各自一套權重，一起練出來；每回合隨機誰拿顏色、誰拿形狀，兩個網路兩種角色都會玩。",
+   "nonsocial": false,
+   "pairable": true,
+   "pairs": "https://isonaei.github.io/oh-v-nvzf1j/models/fig6/pairs.json",
+   "tuning": "https://isonaei.github.io/oh-v-nvzf1j/models/tuning/fig6",
+   "ais": [
+    {
+     "name": "社交・分開權重 1",
+     "short": "1",
+     "pair": [
+      "sd1a",
+      "sd1b"
+     ],
+     "pairs": [
+      "sd1a|sd1b",
+      "sd1b|sd1a"
+     ]
+    },
+    {
+     "name": "社交・分開權重 2",
+     "short": "2",
+     "pair": [
+      "sd2a",
+      "sd2b"
+     ],
+     "pairs": [
+      "sd2a|sd2b",
+      "sd2b|sd2a"
+     ]
+    },
+    {
+     "name": "社交・分開權重 3",
+     "short": "3",
+     "pair": [
+      "sd3a",
+      "sd3b"
+     ],
+     "pairs": [
+      "sd3a|sd3b",
+      "sd3b|sd3a"
+     ]
+    },
+    {
+     "name": "社交・分開權重 4",
+     "short": "4",
+     "pair": [
+      "sd4a",
+      "sd4b"
+     ],
+     "pairs": [
+      "sd4a|sd4b",
+      "sd4b|sd4a"
+     ]
+    }
+   ],
+   "models": [
+    {
+     "id": "sd1a",
+     "file": "https://isonaei.github.io/oh-v-nvzf1j/models/fig6/sd1a.json",
+     "name": "社交・分開權重 1 網路 A",
+     "short": "1 網路 A",
+     "partner": "sd1b"
+    },
+    {
+     "id": "sd1b",
+     "file": "https://isonaei.github.io/oh-v-nvzf1j/models/fig6/sd1b.json",
+     "name": "社交・分開權重 1 網路 B",
+     "short": "1 網路 B",
+     "partner": "sd1a"
+    },
+    {
+     "id": "sd2a",
+     "file": "https://isonaei.github.io/oh-v-nvzf1j/models/fig6/sd2a.json",
+     "name": "社交・分開權重 2 網路 A",
+     "short": "2 網路 A",
+     "partner": "sd2b"
+    },
+    {
+     "id": "sd2b",
+     "file": "https://isonaei.github.io/oh-v-nvzf1j/models/fig6/sd2b.json",
+     "name": "社交・分開權重 2 網路 B",
+     "short": "2 網路 B",
+     "partner": "sd2a"
+    },
+    {
+     "id": "sd3a",
+     "file": "https://isonaei.github.io/oh-v-nvzf1j/models/fig6/sd3a.json",
+     "name": "社交・分開權重 3 網路 A",
+     "short": "3 網路 A",
+     "partner": "sd3b"
+    },
+    {
+     "id": "sd3b",
+     "file": "https://isonaei.github.io/oh-v-nvzf1j/models/fig6/sd3b.json",
+     "name": "社交・分開權重 3 網路 B",
+     "short": "3 網路 B",
+     "partner": "sd3a"
+    },
+    {
+     "id": "sd4a",
+     "file": "https://isonaei.github.io/oh-v-nvzf1j/models/fig6/sd4a.json",
+     "name": "社交・分開權重 4 網路 A",
+     "short": "4 網路 A",
+     "partner": "sd4b"
+    },
+    {
+     "id": "sd4b",
+     "file": "https://isonaei.github.io/oh-v-nvzf1j/models/fig6/sd4b.json",
+     "name": "社交・分開權重 4 網路 B",
+     "short": "4 網路 B",
+     "partner": "sd4a"
+    }
+   ],
+   "default": [
+    "sd1a",
+    "sd1b"
+   ]
+  },
+  {
+   "id": "shared_social",
+   "title": "社交・共用權重",
+   "note": "同一套權重複製成兩份當搭檔一起練；1P、2P 是同一個網路的兩份複本。",
+   "nonsocial": false,
+   "pairable": true,
+   "pairs": "https://isonaei.github.io/oh-v-nvzf1j/models/fig6/pairs.json",
+   "tuning": "https://isonaei.github.io/oh-v-nvzf1j/models/tuning/fig6",
+   "ais": [
+    {
+     "name": "社交・共用權重 1",
+     "short": "1",
+     "pair": [
+      "ss01",
+      "ss01"
+     ],
+     "pairs": [
+      "ss01|ss01"
+     ]
+    },
+    {
+     "name": "社交・共用權重 2",
+     "short": "2",
+     "pair": [
+      "ss02",
+      "ss02"
+     ],
+     "pairs": [
+      "ss02|ss02"
+     ]
+    },
+    {
+     "name": "社交・共用權重 3",
+     "short": "3",
+     "pair": [
+      "ss03",
+      "ss03"
+     ],
+     "pairs": [
+      "ss03|ss03"
+     ]
+    },
+    {
+     "name": "社交・共用權重 4",
+     "short": "4",
+     "pair": [
+      "ss04",
+      "ss04"
+     ],
+     "pairs": [
+      "ss04|ss04"
+     ]
+    },
+    {
+     "name": "社交・共用權重 5",
+     "short": "5",
+     "pair": [
+      "ss05",
+      "ss05"
+     ],
+     "pairs": [
+      "ss05|ss05"
+     ]
+    },
+    {
+     "name": "社交・共用權重 6",
+     "short": "6",
+     "pair": [
+      "ss06",
+      "ss06"
+     ],
+     "pairs": [
+      "ss06|ss06"
+     ]
+    },
+    {
+     "name": "社交・共用權重 7",
+     "short": "7",
+     "pair": [
+      "ss07",
+      "ss07"
+     ],
+     "pairs": [
+      "ss07|ss07"
+     ]
+    },
+    {
+     "name": "社交・共用權重 8",
+     "short": "8",
+     "pair": [
+      "ss08",
+      "ss08"
+     ],
+     "pairs": [
+      "ss08|ss08"
+     ]
+    },
+    {
+     "name": "社交・共用權重 9",
+     "short": "9",
+     "pair": [
+      "ss09",
+      "ss09"
+     ],
+     "pairs": [
+      "ss09|ss09"
+     ]
+    },
+    {
+     "name": "社交・共用權重 10",
+     "short": "10",
+     "pair": [
+      "ss10",
+      "ss10"
+     ],
+     "pairs": [
+      "ss10|ss10"
+     ]
+    },
+    {
+     "name": "社交・共用權重 11",
+     "short": "11",
+     "pair": [
+      "ss11",
+      "ss11"
+     ],
+     "pairs": [
+      "ss11|ss11"
+     ]
+    },
+    {
+     "name": "社交・共用權重 12",
+     "short": "12",
+     "pair": [
+      "ss12",
+      "ss12"
+     ],
+     "pairs": [
+      "ss12|ss12"
+     ]
+    },
+    {
+     "name": "社交・共用權重 13",
+     "short": "13",
+     "pair": [
+      "ss13",
+      "ss13"
+     ],
+     "pairs": [
+      "ss13|ss13"
+     ]
+    },
+    {
+     "name": "社交・共用權重 14",
+     "short": "14",
+     "pair": [
+      "ss14",
+      "ss14"
+     ],
+     "pairs": [
+      "ss14|ss14"
+     ]
+    }
+   ],
+   "models": [
+    {
+     "id": "ss01",
+     "file": "https://isonaei.github.io/oh-v-nvzf1j/models/fig6/ss01.json",
+     "name": "社交・共用權重 1",
+     "short": "1"
+    },
+    {
+     "id": "ss02",
+     "file": "https://isonaei.github.io/oh-v-nvzf1j/models/fig6/ss02.json",
+     "name": "社交・共用權重 2",
+     "short": "2"
+    },
+    {
+     "id": "ss03",
+     "file": "https://isonaei.github.io/oh-v-nvzf1j/models/fig6/ss03.json",
+     "name": "社交・共用權重 3",
+     "short": "3"
+    },
+    {
+     "id": "ss04",
+     "file": "https://isonaei.github.io/oh-v-nvzf1j/models/fig6/ss04.json",
+     "name": "社交・共用權重 4",
+     "short": "4"
+    },
+    {
+     "id": "ss05",
+     "file": "https://isonaei.github.io/oh-v-nvzf1j/models/fig6/ss05.json",
+     "name": "社交・共用權重 5",
+     "short": "5"
+    },
+    {
+     "id": "ss06",
+     "file": "https://isonaei.github.io/oh-v-nvzf1j/models/fig6/ss06.json",
+     "name": "社交・共用權重 6",
+     "short": "6"
+    },
+    {
+     "id": "ss07",
+     "file": "https://isonaei.github.io/oh-v-nvzf1j/models/fig6/ss07.json",
+     "name": "社交・共用權重 7",
+     "short": "7"
+    },
+    {
+     "id": "ss08",
+     "file": "https://isonaei.github.io/oh-v-nvzf1j/models/fig6/ss08.json",
+     "name": "社交・共用權重 8",
+     "short": "8"
+    },
+    {
+     "id": "ss09",
+     "file": "https://isonaei.github.io/oh-v-nvzf1j/models/fig6/ss09.json",
+     "name": "社交・共用權重 9",
+     "short": "9"
+    },
+    {
+     "id": "ss10",
+     "file": "https://isonaei.github.io/oh-v-nvzf1j/models/fig6/ss10.json",
+     "name": "社交・共用權重 10",
+     "short": "10"
+    },
+    {
+     "id": "ss11",
+     "file": "https://isonaei.github.io/oh-v-nvzf1j/models/fig6/ss11.json",
+     "name": "社交・共用權重 11",
+     "short": "11"
+    },
+    {
+     "id": "ss12",
+     "file": "https://isonaei.github.io/oh-v-nvzf1j/models/fig6/ss12.json",
+     "name": "社交・共用權重 12",
+     "short": "12"
+    },
+    {
+     "id": "ss13",
+     "file": "https://isonaei.github.io/oh-v-nvzf1j/models/fig6/ss13.json",
+     "name": "社交・共用權重 13",
+     "short": "13"
+    },
+    {
+     "id": "ss14",
+     "file": "https://isonaei.github.io/oh-v-nvzf1j/models/fig6/ss14.json",
+     "name": "社交・共用權重 14",
+     "short": "14"
+    }
+   ],
+   "default": [
+    "ss01",
+    "ss01"
+   ]
+  },
+  {
+   "id": "sep_ns",
+   "title": "非社交・分開權重",
+   "note": "非社交對照：輸入裡沒有隊友（隊友的位置一律清零），各自計分（站定的格子合自己那一維線索就得分）；前 40 步不能選「停」（所以也不能站定）。兩個網路各自一套權重。",
+   "nonsocial": true,
+   "pairable": true,
+   "pairs": "https://isonaei.github.io/oh-v-nvzf1j/models/fig6/pairs.json",
+   "tuning": "https://isonaei.github.io/oh-v-nvzf1j/models/tuning/fig6",
+   "ais": [
+    {
+     "name": "非社交・分開權重 1",
+     "short": "1",
+     "pair": [
+      "nd1a",
+      "nd1b"
+     ],
+     "pairs": [
+      "nd1a|nd1b",
+      "nd1b|nd1a"
+     ]
+    },
+    {
+     "name": "非社交・分開權重 2",
+     "short": "2",
+     "pair": [
+      "nd2a",
+      "nd2b"
+     ],
+     "pairs": [
+      "nd2a|nd2b",
+      "nd2b|nd2a"
+     ]
+    }
+   ],
+   "models": [
+    {
+     "id": "nd1a",
+     "file": "https://isonaei.github.io/oh-v-nvzf1j/models/fig6/nd1a.json",
+     "name": "非社交・分開權重 1 網路 A",
+     "short": "1 網路 A",
+     "partner": "nd1b"
+    },
+    {
+     "id": "nd1b",
+     "file": "https://isonaei.github.io/oh-v-nvzf1j/models/fig6/nd1b.json",
+     "name": "非社交・分開權重 1 網路 B",
+     "short": "1 網路 B",
+     "partner": "nd1a"
+    },
+    {
+     "id": "nd2a",
+     "file": "https://isonaei.github.io/oh-v-nvzf1j/models/fig6/nd2a.json",
+     "name": "非社交・分開權重 2 網路 A",
+     "short": "2 網路 A",
+     "partner": "nd2b"
+    },
+    {
+     "id": "nd2b",
+     "file": "https://isonaei.github.io/oh-v-nvzf1j/models/fig6/nd2b.json",
+     "name": "非社交・分開權重 2 網路 B",
+     "short": "2 網路 B",
+     "partner": "nd2a"
+    }
+   ],
+   "default": [
+    "nd1a",
+    "nd1b"
+   ]
+  },
+  {
+   "id": "shared_ns",
+   "title": "非社交・共用權重",
+   "note": "非社交對照：輸入裡沒有隊友（隊友的位置一律清零），各自計分（站定的格子合自己那一維線索就得分）。同一套權重複製成兩份。",
+   "nonsocial": true,
+   "pairable": true,
+   "pairs": "https://isonaei.github.io/oh-v-nvzf1j/models/fig6/pairs.json",
+   "tuning": "https://isonaei.github.io/oh-v-nvzf1j/models/tuning/fig6",
+   "ais": [
+    {
+     "name": "非社交・共用權重 1",
+     "short": "1",
+     "pair": [
+      "ns01",
+      "ns01"
+     ],
+     "pairs": [
+      "ns01|ns01"
+     ]
+    },
+    {
+     "name": "非社交・共用權重 2",
+     "short": "2",
+     "pair": [
+      "ns02",
+      "ns02"
+     ],
+     "pairs": [
+      "ns02|ns02"
+     ]
+    },
+    {
+     "name": "非社交・共用權重 3",
+     "short": "3",
+     "pair": [
+      "ns03",
+      "ns03"
+     ],
+     "pairs": [
+      "ns03|ns03"
+     ]
+    },
+    {
+     "name": "非社交・共用權重 4",
+     "short": "4",
+     "pair": [
+      "ns04",
+      "ns04"
+     ],
+     "pairs": [
+      "ns04|ns04"
+     ]
+    },
+    {
+     "name": "非社交・共用權重 5",
+     "short": "5",
+     "pair": [
+      "ns05",
+      "ns05"
+     ],
+     "pairs": [
+      "ns05|ns05"
+     ]
+    },
+    {
+     "name": "非社交・共用權重 6",
+     "short": "6",
+     "pair": [
+      "ns06",
+      "ns06"
+     ],
+     "pairs": [
+      "ns06|ns06"
+     ]
+    },
+    {
+     "name": "非社交・共用權重 7",
+     "short": "7",
+     "pair": [
+      "ns07",
+      "ns07"
+     ],
+     "pairs": [
+      "ns07|ns07"
+     ]
+    },
+    {
+     "name": "非社交・共用權重 8",
+     "short": "8",
+     "pair": [
+      "ns08",
+      "ns08"
+     ],
+     "pairs": [
+      "ns08|ns08"
+     ]
+    },
+    {
+     "name": "非社交・共用權重 9",
+     "short": "9",
+     "pair": [
+      "ns09",
+      "ns09"
+     ],
+     "pairs": [
+      "ns09|ns09"
+     ]
+    },
+    {
+     "name": "非社交・共用權重 10",
+     "short": "10",
+     "pair": [
+      "ns10",
+      "ns10"
+     ],
+     "pairs": [
+      "ns10|ns10"
+     ]
+    }
+   ],
+   "models": [
+    {
+     "id": "ns01",
+     "file": "https://isonaei.github.io/oh-v-nvzf1j/models/fig6/ns01.json",
+     "name": "非社交・共用權重 1",
+     "short": "1"
+    },
+    {
+     "id": "ns02",
+     "file": "https://isonaei.github.io/oh-v-nvzf1j/models/fig6/ns02.json",
+     "name": "非社交・共用權重 2",
+     "short": "2"
+    },
+    {
+     "id": "ns03",
+     "file": "https://isonaei.github.io/oh-v-nvzf1j/models/fig6/ns03.json",
+     "name": "非社交・共用權重 3",
+     "short": "3"
+    },
+    {
+     "id": "ns04",
+     "file": "https://isonaei.github.io/oh-v-nvzf1j/models/fig6/ns04.json",
+     "name": "非社交・共用權重 4",
+     "short": "4"
+    },
+    {
+     "id": "ns05",
+     "file": "https://isonaei.github.io/oh-v-nvzf1j/models/fig6/ns05.json",
+     "name": "非社交・共用權重 5",
+     "short": "5"
+    },
+    {
+     "id": "ns06",
+     "file": "https://isonaei.github.io/oh-v-nvzf1j/models/fig6/ns06.json",
+     "name": "非社交・共用權重 6",
+     "short": "6"
+    },
+    {
+     "id": "ns07",
+     "file": "https://isonaei.github.io/oh-v-nvzf1j/models/fig6/ns07.json",
+     "name": "非社交・共用權重 7",
+     "short": "7"
+    },
+    {
+     "id": "ns08",
+     "file": "https://isonaei.github.io/oh-v-nvzf1j/models/fig6/ns08.json",
+     "name": "非社交・共用權重 8",
+     "short": "8"
+    },
+    {
+     "id": "ns09",
+     "file": "https://isonaei.github.io/oh-v-nvzf1j/models/fig6/ns09.json",
+     "name": "非社交・共用權重 9",
+     "short": "9"
+    },
+    {
+     "id": "ns10",
+     "file": "https://isonaei.github.io/oh-v-nvzf1j/models/fig6/ns10.json",
+     "name": "非社交・共用權重 10",
+     "short": "10"
+    }
+   ],
+   "default": [
+    "ns01",
+    "ns01"
+   ]
+  }
+ ],
+ "tuned": [
+  "sd1a_sd1b",
+  "sd1b_sd1a",
+  "sd2a_sd2b",
+  "sd2b_sd2a",
+  "sd3a_sd3b",
+  "sd3b_sd3a",
+  "sd4a_sd4b",
+  "sd4b_sd4a",
+  "ss01_ss01",
+  "ss02_ss02",
+  "ss03_ss03",
+  "ss04_ss04",
+  "ss05_ss05",
+  "ss06_ss06",
+  "ss07_ss07",
+  "ss08_ss08",
+  "ss09_ss09",
+  "ss10_ss10",
+  "ss11_ss11",
+  "ss12_ss12",
+  "ss13_ss13",
+  "ss14_ss14",
+  "nd1a_nd1b",
+  "nd1b_nd1a",
+  "nd2a_nd2b",
+  "nd2b_nd2a",
+  "ns01_ns01",
+  "ns02_ns02",
+  "ns03_ns03",
+  "ns04_ns04",
+  "ns05_ns05",
+  "ns06_ns06",
+  "ns07_ns07",
+  "ns08_ns08",
+  "ns09_ns09",
+  "ns10_ns10"
+ ]
+}
