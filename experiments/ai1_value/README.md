@@ -51,6 +51,7 @@ node dist2.js $M normal 2000 data/d2_normal.json
 | `early_value.js` | 前 6 步的預期得分：幾張地圖 × 4 種答案 | `data/early_value_1651.json` | `node early_value.js $M 1651 "藍方左:3:2,8;紅圓下:0:1,2" 200 6 data/early_value_1651.json` |
 | `perturb.js` | 當機原因：只改 AI 看到的輸入（線索、假移一格；整局或只在第 0–2 步、第 0 步；兩人或單人），真正的遊戲照原圖 | `data/perturb_1651.json` | `node perturb.js $M 1651 200 data/perturb_1651.json`（約 1.5 分鐘） |
 | `memory.js` | 第 3 步：網路記憶（GRU 的 128 個數字）裡找不找得到線索。用其他 1999 局訓練／測試「讀心器」（每步一個邏輯斯迴歸），再看 1651 必敗與救回的地圖；第 0 步換線索時記憶、讀心器方向、動作各變多少，跟一般開局比百分位 | `data/memory_1651.json` | `node memory.js $M 2000 1651 "藍方左:3:2,8;紅圓下:0:1,2" 200 data/memory_1651.json`（約 40 秒） |
+| `make_figs.py` | 把上面五組結果（換模型、同地圖換答案、只動一格、救回的地圖換答案、當機與換輸入）整理成圖和表。需要 Python + matplotlib + 文泉驛正黑字型 | `figures/*.png`、`figures/tables.md` | `python3 make_figs.py` |
 
 依賴順序：`dist2.js normal` → `tvalue.js`、`t0feat.js` → `t0ana.js`、`t0feat2.js` → `step3.js`、`step4.js`；`vdiff.js` → `vdiff_sum.js`；`trace.js` → `trace_ana.js`。其餘各自獨立。
 
