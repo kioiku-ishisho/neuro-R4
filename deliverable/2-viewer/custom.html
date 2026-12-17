@@ -16,6 +16,8 @@ h2{font-size:1rem;margin:0 0 8px}
 p.sub{color:var(--mut);margin:0 0 16px;font-size:14px}
 a{color:var(--acc)}
 .grid{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:16px;align-items:start}
+.grid>div:first-child{position:sticky;top:8px}
+@media (max-width:860px){.grid>div:first-child{position:static}}
 @media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 16px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
@@ -53,6 +55,13 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
 .pill.bad{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
 .pill.to{background:var(--grid);color:var(--mut)}
 .hidden{display:none}
+.nets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:10px}
+@media (max-width:620px){.nets{grid-template-columns:minmax(0,1fr)}}
+.nets h3{margin:0 0 4px;font-size:15px}
+.lab{font-size:12px;color:var(--mut);margin:8px 0 3px}
+canvas.nc{width:100%;max-width:320px;aspect-ratio:2/1;display:block;cursor:pointer;image-rendering:pixelated;border:1px solid var(--line)}
+canvas.ras{width:100%;max-width:320px;height:200px;display:block;image-rendering:pixelated;border:1px solid var(--line)}
+.cb{display:inline-block;width:70px;height:10px;border:1px solid var(--line);border-radius:2px}
 details summary{cursor:pointer;color:var(--mut);font-size:13px}
 </style>
 </head>
@@ -108,6 +117,18 @@ details summary{cursor:pointer;color:var(--mut);font-size:13px}
   </div>
 
   <div class="card">
+    <h2>神經元活動（跟著「看一局」走）</h2>
+    <div class="mut">每個小方格是一顆神經元，按「下一步」或「播放」就會看到它們跳。FC＝第一層，把這一步看到的東西轉成 128 個數（≥ 0，越紅越大）；GRU＝記憶層，128 個數，藍＝負、紅＝正，是網路唯一記得過去的地方。點一格看那顆神經元整局的變化。</div>
+    <div class="nets">
+      <div><h3 style="color:var(--p1)">1P</h3><div class="lab">FC（128）</div><canvas id="fc0" class="nc"></canvas><div class="lab">GRU（128）</div><canvas id="gru0" class="nc"></canvas><div class="lab">GRU 整局（列＝神經元、欄＝步）</div><canvas id="ras0" class="ras"></canvas></div>
+      <div><h3 style="color:var(--p2)">2P</h3><div class="lab">FC（128）</div><canvas id="fc1" class="nc"></canvas><div class="lab">GRU（128）</div><canvas id="gru1" class="nc"></canvas><div class="lab">GRU 整局（列＝神經元、欄＝步）</div><canvas id="ras1" class="ras"></canvas></div>
+    </div>
+    <div class="row" style="margin-top:6px"><span class="lab" style="margin:0">色階</span><span class="cb" style="background:linear-gradient(90deg,#fff,#c23b3b)"></span><span class="mut">FC 0 → 這個 AI 的第 99 百分位</span><span class="cb" style="background:linear-gradient(90deg,#2a6fd6,#fff,#c23b3b)"></span><span class="mut">GRU −1 → 0 → +1</span></div>
+    <div id="neuronSel" class="mut" style="margin-top:8px"></div>
+    <div id="neuronChart"></div>
+  </div>
+
+  <div class="card">
     <h2>4. 重玩很多次</h2>
     <div class="row">
       <label>次數 <input type="number" id="nrep" min="10" max="2000" value="200"></label>
@@ -121,6 +142,7 @@ details summary{cursor:pointer;color:var(--mut);font-size:13px}
   </div>
 </div>
 </div>
+
 
 <details class="card"><summary>讀不到模型？</summary>
 <p class="mut">這頁要從同資料夾的 <code>models/six/</code> 讀模型。直接點兩下打開檔案時瀏覽器不讓它讀，請在 <code>2-viewer/</code> 資料夾開終端機執行 <code>python3 -m http.server 8000</code>，再開 http://localhost:8000/custom.html ；或用下面的按鈕自己選模型檔（<code>m1.json</code>＝AI 1）。</p>
@@ -280,7 +302,7 @@ details summary{cursor:pointer;color:var(--mut);font-size:13px}
     }
     const logits = Array.from(matvec(h2, W.pi_w, W.pi_b));
     const value = matvec(h2, W.v_w, W.v_b)[0];
-    return { h: h2, logits, value };
+    return { h: h2, logits, value, fc: x };
   }
   function softmax(l) { const m = Math.max(...l), e = l.map(v => Math.exp(v - m)), s = e.reduce((a, b) => a + b, 0); return e.map(v => v / s); }
   function pick(probs, u, greedy) {
@@ -363,14 +385,14 @@ function decide() {
     const net = netOf(ids[i]);
     const out = OH.forward(net, g.h[i], OH.observe(g.S, i, P(), net.useCoords));
     const pr = OH.softmax(out.logits);
-    cur.push({ h: out.h, p: pr, v: out.value, a: OH.pick(pr, OH.hashU(g.seed, g.S.t, i), greedy), locked: g.S.locked[i] });
+    cur.push({ h: out.h, fc: out.fc, p: pr, v: out.value, a: OH.pick(pr, OH.hashU(g.seed, g.S.t, i), greedy), locked: g.S.locked[i] });
   }
   g.cur = cur;
 }
 function stepGame() {
   const g = game; if (!g || g.S.done) return;
   const c = g.cur;
-  g.hist.push({ t: g.S.t, v: [c[0].v, c[1].v], p: [c[0].p, c[1].p], a: [c[0].a, c[1].a], locked: [c[0].locked, c[1].locked] });
+  g.hist.push({ t: g.S.t, h: [c[0].h, c[1].h], fc: [c[0].fc, c[1].fc], v: [c[0].v, c[1].v], p: [c[0].p, c[1].p], a: [c[0].a, c[1].a], locked: [c[0].locked, c[1].locked] });
   g.h = [c[0].h, c[1].h];
   g.S = OH.step(g.S, [c[0].a, c[1].a], P());
   for (let i = 0; i < 2; i++) g.trail[i].push(g.S.pos[i].slice());
@@ -465,6 +487,7 @@ function renderAll() {
   $('status').innerHTML = v.ok ? statusText() : '地圖還不完整，請先修正。';
   $('vchart').innerHTML = valueChart();
   $('pb1').innerHTML = probBars(0); $('pb2').innerHTML = probBars(1);
+  renderNeurons();
   const dis = !game; ['btnStep', 'btnPlay', 'btnEnd', 'btnBatch', 'btnAll'].forEach(id => $(id).disabled = dis || batchRunning);
 }
 
@@ -536,6 +559,77 @@ function renderBatch(res) {
   });
   $('bchart').innerHTML = c + '</svg>';
 }
+
+// ---------- 神經元 ----------
+const FCMAX = {};
+function fcScale(id) {
+  // 這個 AI 自己玩 30 回合，FC 活動的第 99 百分位當色階上限（同 AI 檢視器的做法）
+  if (FCMAX[id]) return FCMAX[id];
+  const net = netOf(id), Pp = MODELS[id].level_params, vals = [];
+  for (let sd = 0; sd < 30; sd++) {
+    let S = OH.reset(900000 + sd, Pp); const h = [new Float64Array(net.H), new Float64Array(net.H)];
+    while (!S.done) { const a = [0, 0]; for (let i = 0; i < 2; i++) { const o = OH.forward(net, h[i], OH.observe(S, i, Pp, net.useCoords)); h[i] = o.h; for (const v of o.fc) if (v > 0) vals.push(v); a[i] = OH.pick(OH.softmax(o.logits), OH.hashU(900000 + sd, S.t, i), false); } S = OH.step(S, a, Pp); }
+  }
+  vals.sort((a, b) => a - b); return FCMAX[id] = vals[Math.floor(vals.length * 0.99)] || 1;
+}
+const RED = [194, 59, 59], BLU = [42, 111, 214];
+function divCol(v) { const t = Math.max(-1, Math.min(1, v)), c = t >= 0 ? RED : BLU, a = Math.abs(t); return 'rgb(' + c.map(k => Math.round(255 + (k - 255) * a)).join(',') + ')'; }
+function seqCol(v, mx) { const a = Math.max(0, Math.min(1, v / mx)); return 'rgb(' + RED.map(k => Math.round(255 + (k - 255) * a)).join(',') + ')'; }
+let selNeuron = null; // {i, layer:'fc'|'gru', j}
+function curArrays() {
+  // 正在顯示的那一步：還沒走的這一步（cur）；局結束就用最後一步
+  if (!game) return null;
+  if (game.cur) return { fc: [game.cur[0].fc, game.cur[1].fc], h: [game.cur[0].h, game.cur[1].h], t: game.S.t };
+  const l = game.hist[game.hist.length - 1]; return l ? { fc: l.fc, h: l.h, t: l.t } : null;
+}
+function drawGrid(cv, arr, colf, sel) {
+  const W = 16, H = 8, cs = 20; cv.width = W * cs; cv.height = H * cs;
+  const x = cv.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, cv.width, cv.height);
+  if (!arr) return;
+  for (let j = 0; j < 128; j++) { x.fillStyle = colf(arr[j]); x.fillRect((j % W) * cs + 1, Math.floor(j / W) * cs + 1, cs - 2, cs - 2); }
+  if (sel != null) { x.strokeStyle = '#111'; x.lineWidth = 2.5; x.strokeRect((sel % W) * cs + 1, Math.floor(sel / W) * cs + 1, cs - 2, cs - 2); }
+}
+function steps() {
+  if (!game) return [];
+  const st = game.hist.map(h => ({ t: h.t, h: h.h, fc: h.fc }));
+  if (game.cur) st.push({ t: game.S.t, h: [game.cur[0].h, game.cur[1].h], fc: [game.cur[0].fc, game.cur[1].fc] });
+  return st;
+}
+function drawRaster(cv, i) {
+  const st = steps(); cv.width = 50; cv.height = 128;
+  const x = cv.getContext('2d'); x.fillStyle = '#f2f2f2'; x.fillRect(0, 0, 50, 128);
+  st.forEach(s => { for (let j = 0; j < 128; j++) { x.fillStyle = divCol(s.h[i][j]); x.fillRect(s.t, j, 1, 1); } });
+  if (st.length) { x.fillStyle = 'rgba(0,0,0,.6)'; x.fillRect(st[st.length - 1].t, 0, 1, 2); x.fillRect(st[st.length - 1].t, 126, 1, 2); }
+}
+function renderNeurons() {
+  const c = curArrays();
+  const ids = [$('m1').value, $('m2').value];
+  for (let i = 0; i < 2; i++) {
+    const mx = MODELS[ids[i]] ? fcScale(ids[i]) : 1;
+    drawGrid($('fc' + i), c && c.fc[i], v => seqCol(v, mx), selNeuron && selNeuron.i === i && selNeuron.layer === 'fc' ? selNeuron.j : null);
+    drawGrid($('gru' + i), c && c.h[i], divCol, selNeuron && selNeuron.i === i && selNeuron.layer === 'gru' ? selNeuron.j : null);
+    drawRaster($('ras' + i), i);
+  }
+  renderNeuronChart();
+}
+function renderNeuronChart() {
+  if (!selNeuron || !game) { $('neuronSel').textContent = '（點上面任一格，看那顆神經元整局怎麼變）'; $('neuronChart').innerHTML = ''; return; }
+  const { i, layer, j } = selNeuron, st = steps();
+  const ys = st.map(s => layer === 'fc' ? s.fc[i][j] : s.h[i][j]);
+  $('neuronSel').textContent = (i ? '2P' : '1P') + ' ' + (layer === 'fc' ? 'FC' : 'GRU') + ' ' + j + ' 號神經元：' + (st.length ? '第 ' + st[st.length - 1].t + ' 步的值 ' + ys[ys.length - 1].toFixed(2) : '');
+  const W = 640, H = 150, L = 40, R = 10, T = 8, B = 22;
+  const lo = layer === 'fc' ? 0 : -1, hi = layer === 'fc' ? Math.max(fcScale($(i ? 'm2' : 'm1').value), ...ys) : 1;
+  const x = t => L + (W - L - R) * t / 50, y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo));
+  let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="單一神經元隨步數">';
+  for (const v of layer === 'fc' ? [0, hi / 2, hi] : [-1, 0, 1]) s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="var(--grid)"/><text x="' + (L - 6) + '" y="' + (y(v) + 4) + '" text-anchor="end" font-size="11" fill="var(--mut)">' + (+v.toFixed(1)) + '</text>';
+  for (const t of [0, 10, 20, 30, 40, 50]) s += '<text x="' + x(t) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="11" fill="var(--mut)">' + t + '</text>';
+  s += '<polyline points="' + st.map((q, k) => x(q.t) + ',' + y(ys[k])).join(' ') + '" fill="none" stroke="var(--p' + (i + 1) + ')" stroke-width="2.2"/>';
+  $('neuronChart').innerHTML = s + '</svg>';
+}
+for (let i = 0; i < 2; i++) for (const layer of ['fc', 'gru']) $(layer + i).addEventListener('click', e => {
+  const r = e.target.getBoundingClientRect(), cx = Math.floor((e.clientX - r.left) / r.width * 16), cy = Math.floor((e.clientY - r.top) / r.height * 8);
+  selNeuron = { i, layer, j: cy * 16 + cx }; renderNeurons();
+});
 
 // ---------- 控制 ----------
 $('ans').innerHTML = PNAME.map((n, k) => '<option value="' + k + '">' + n + '</option>').join('');
