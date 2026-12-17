@@ -1,0 +1,26 @@
+{
+ "normal": {
+  "n": 2000,
+  "success": 1600,
+  "wrong": 241,
+  "timeout": 159,
+  "frac_steps_partner_visible": 0.41537728821424647,
+  "frac_steps_partner_cell_on": 0.41537728821424647
+ },
+ "full": {
+  "n": 2000,
+  "success": 1545,
+  "wrong": 301,
+  "timeout": 154,
+  "frac_steps_partner_visible": 1,
+  "frac_steps_partner_cell_on": 1
+ },
+ "none": {
+  "n": 2000,
+  "success": 581,
+  "wrong": 258,
+  "timeout": 1161,
+  "frac_steps_partner_visible": 0,
+  "frac_steps_partner_cell_on": 0
+ }
+}
