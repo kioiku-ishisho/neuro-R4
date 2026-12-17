@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自訂開局實驗</title>
+<style>
+:root{--bg:#fafaf8;--card:#fff;--fg:#1f1f1f;--mut:#666;--line:#e2e2dc;--grid:#e7e7e7;--acc:#1a5fb4;--p1:#00a37f;--p2:#6a4ce2;--red:#E24B4A;--blue:#378ADD;--ok:#0a8a22;--bad:#c23b3b;--warnbg:#fff4e0;--warnfg:#7a4b00;--sel:#fff3c4}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1b1b1a;--card:#242422;--fg:#e8e8e4;--mut:#a0a09a;--line:#3a3a36;--grid:#33332f;--acc:#8cb8ff;--p1:#2fd1a8;--p2:#a08ff2;--ok:#3ec456;--bad:#ff7a7a;--warnbg:#3a2e14;--warnfg:#f2c879;--sel:#4a4220}}
+:root[data-theme="dark"]{--bg:#1b1b1a;--card:#242422;--fg:#e8e8e4;--mut:#a0a09a;--line:#3a3a36;--grid:#33332f;--acc:#8cb8ff;--p1:#2fd1a8;--p2:#a08ff2;--ok:#3ec456;--bad:#ff7a7a;--warnbg:#3a2e14;--warnfg:#f2c879;--sel:#4a4220}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,"Microsoft JhengHei","PingFang TC",sans-serif;line-height:1.55;font-size:15px}
+main{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.4rem;margin:0 0 4px}
+h2{font-size:1rem;margin:0 0 8px}
+p.sub{color:var(--mut);margin:0 0 16px;font-size:14px}
+a{color:var(--acc)}
+.grid{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 16px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+label{font-size:14px}
+select,input[type=number],input[type=text]{font:inherit;font-size:14px;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg)}
+input[type=number]{width:90px}
+button{font:inherit;font-size:14px;padding:5px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);cursor:pointer}
+button:hover{border-color:var(--mut)}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) button.pri{color:#111}}
+:root[data-theme="dark"] button.pri{color:#111}
+button:disabled{opacity:.45;cursor:default}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.tools button{display:flex;align-items:center;gap:6px;padding:4px 10px}
+.tools button.on{background:var(--sel);border-color:var(--mut)}
+.mut{color:var(--mut);font-size:13px}
+.warn{background:var(--warnbg);color:var(--warnfg);border-radius:6px;padding:6px 10px;font-size:13px;margin:8px 0 0}
+svg{display:block}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--mut);margin:0 0 4px}
+.legend span{display:flex;align-items:center;gap:5px}
+.sw{width:16px;height:0;border-top:2.5px solid}
+.bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.bar{display:grid;grid-template-columns:28px 1fr 44px;gap:6px;align-items:center;font-size:13px;margin:3px 0}
+.bar .tr{height:12px;background:var(--grid);border-radius:3px;overflow:hidden}
+.bar .fi{height:100%}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums}
+.chosen{font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:500}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.status{font-size:14px;margin:6px 0 0;min-height:1.4em}
+.pill{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px}
+.pill.ok{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.pill.bad{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.pill.to{background:var(--grid);color:var(--mut)}
+.hidden{display:none}
+details summary{cursor:pointer;color:var(--mut);font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<h1>自訂開局實驗</h1>
+<p class="sub">自己擺四個圖案格和兩人的起點、選答案，看 AI 一步一步怎麼走、預期得分怎麼變，也可以一次比較四種答案的成功率。遊戲規則和網路跟 <a href="index.html">AI 檢視器</a> 同一份程式。</p>
+
+<div id="loadmsg" class="warn hidden"></div>
+
+<div class="grid">
+<div>
+  <div class="card">
+    <h2>1. 擺地圖</h2>
+    <div class="mut">先選要擺的東西，再點棋盤上的格子。</div>
+    <div class="tools" id="tools"></div>
+    <div id="board"></div>
+    <div id="boardwarn" class="warn hidden"></div>
+    <div class="row" style="margin-top:10px">
+      <label>從回合編號載入 <input type="number" id="seedin" min="0" value="1651"></label>
+      <button id="loadseed">載入</button>
+    </div>
+    <div class="mut">回合編號跟 AI 檢視器、我們的模擬用同一套開局產生方式（例：1651 = 必敗開局 1）。</div>
+  </div>
+
+  <div class="card">
+    <h2>2. 選答案與 AI</h2>
+    <div class="row"><label>答案（寶藏）<select id="ans"></select></label></div>
+    <div class="mut" id="ansinfo"></div>
+    <div class="row">
+      <label>1P <select id="m1"></select></label>
+      <label>2P <select id="m2"></select></label>
+    </div>
+    <div class="row"><label>動作 <select id="mode"><option value="sample">照機率抽樣</option><option value="greedy">選機率最高的</option></select></label></div>
+  </div>
+</div>
+
+<div>
+  <div class="card">
+    <h2>3. 看一局</h2>
+    <div class="row">
+      <label>動作亂數編號 <input type="number" id="actseed" min="0" value="1651"></label>
+      <button id="btnReset">重新開始</button>
+      <button id="btnStep">下一步</button>
+      <button id="btnPlay" class="pri">播放</button>
+      <button id="btnEnd">直接跑完</button>
+    </div>
+    <div class="status" id="status"></div>
+    <div class="legend" style="margin-top:10px"><span><span class="sw" style="border-color:var(--p1)"></span>1P</span><span><span class="sw" style="border-color:var(--p2);border-top-style:dashed"></span>2P</span><span>縱軸：預期得分（網路估計這局最後的得分，+1 成功、−1 失敗）</span></div>
+    <div id="vchart"></div>
+    <h2 style="margin-top:12px">這一步的動作機率</h2>
+    <div class="bars"><div id="pb1"></div><div id="pb2"></div></div>
+  </div>
+
+  <div class="card">
+    <h2>4. 重玩很多次</h2>
+    <div class="row">
+      <label>次數 <input type="number" id="nrep" min="10" max="2000" value="200"></label>
+      <button id="btnBatch">這個開局跑 N 次</button>
+      <button id="btnAll" class="pri">四種答案各跑 N 次</button>
+    </div>
+    <div class="mut">地圖和起點固定，只換動作的亂數；四種答案比較時，第 r 次重玩都用同一串亂數，所以差異只來自答案不同。</div>
+    <div class="status" id="bstatus"></div>
+    <div id="btable"></div>
+    <div id="bchart" style="margin-top:10px"></div>
+  </div>
+</div>
+</div>
+
+<details class="card"><summary>讀不到模型？</summary>
+<p class="mut">這頁要從同資料夾的 <code>models/six/</code> 讀模型。直接點兩下打開檔案時瀏覽器不讓它讀，請在 <code>2-viewer/</code> 資料夾開終端機執行 <code>python3 -m http.server 8000</code>，再開 http://localhost:8000/custom.html ；或用下面的按鈕自己選模型檔（<code>m1.json</code>＝AI 1）。</p>
+<label>開啟模型檔 <input type="file" id="file" accept=".json" multiple></label>
+</details>
+</main>
+
+<script>
+// Other Half 環境＋網路的 JS 版，網頁與 test_parity.js 共用同一份。
+// 環境照 src/otherhalf/env.py 逐行移植（碰撞結算順序、站定判定、solo 規則、觀測排法）；
+// 網路照 train.py 的 Net（Dense→ReLU→flax GRUCell→動作頭／估分頭），權重由 tools/export_web.py 匯出。
+(function (root) {
+  'use strict';
+  const N = 10, VIEW = 3, MAXSTEP = 50, OBS_DIM = 619;
+  const OUT_NONE = 0, OUT_SUCCESS = 1, OUT_WRONG = 2, OUT_TIMEOUT = 3;
+  const DXY = [[0, 0], [0, -1], [0, 1], [-1, 0], [1, 0]];   // 0 停、1 上、2 下、3 左、4 右
+  const OBS = { SELF: 0, PARTNER: 100, PATS: 200, HINT: 600, REMAIN: 604, LOCKED: 605, COORD: 606 };
+
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  }
+  // 同一局同一步同一人一定拿到同一個亂數：倒退再前進、重播同局號都會走出一樣的結果
+  function hashU(seed, t, i) {
+    let h = (Math.imul(seed >>> 0, 374761393) + Math.imul(t + 1, 668265263) + Math.imul(i + 7, 2246822519)) >>> 0;
+    h = Math.imul(h ^ h >>> 13, 1274126177) >>> 0; h = (h ^ h >>> 16) >>> 0;
+    return mulberry32(h)();
+  }
+
+  const cheb = (p, q) => Math.max(Math.abs(p[0] - q[0]), Math.abs(p[1] - q[1]));
+  const eq = (p, q) => p[0] === q[0] && p[1] === q[1];
+  const patAt = (pats, p) => pats.findIndex(q => eq(q, p));
+
+  // 開局：四格不重複、答案均勻、A 在空格、B 在空格且與 A 的 Chebyshev 距離 ≥ min_start_dist（分布同 env.reset；亂數源不同）
+  function reset(seed, P) {
+    const rand = mulberry32(seed);
+    const cells = [];
+    while (cells.length < 4) { const c = Math.floor(rand() * N * N); if (!cells.includes(c)) cells.push(c); }
+    const pats = cells.map(c => [c % N, Math.floor(c / N)]);
+    const ans = [rand() < 0.5 ? 0 : 1, rand() < 0.5 ? 0 : 1];
+    const free = []; for (let c = 0; c < N * N; c++) if (!cells.includes(c)) free.push([c % N, Math.floor(c / N)]);
+    const A = free[Math.floor(rand() * free.length)];
+    const okB = free.filter(q => cheb(q, A) >= P.min_start_dist);
+    const B = okB[Math.floor(rand() * okB.length)];
+    const solo = !!P.solo, sb = !!P.solo_b;
+    return { pats, ans, pos: [A.slice(), B.slice()], stays: [0, 0],
+      locked: [solo && sb, solo && !sb], lockPat: [-1, -1], t: 0, done: false, outcome: OUT_NONE };
+  }
+
+  const clone = S => ({ pats: S.pats, ans: S.ans, pos: S.pos.map(p => p.slice()), stays: S.stays.slice(),
+    locked: S.locked.slice(), lockPat: S.lockPat.slice(), t: S.t, done: S.done, outcome: S.outcome });
+  const ansK = S => S.ans[0] * 2 + S.ans[1];
+  function isCorrectPair(ans, i, j) {
+    const k = ans[0] * 2 + ans[1];
+    return i >= 0 && j >= 0 && i + j === 3 && (i === k || i === 3 - k);
+  }
+
+  // 一步（env.step）：兩人同時決定、一起結算；搶同格或互換＝兩人都留原地；走進對方所在而對方沒離開＝走的人留原地（先算 0 再算 1）
+  function step(S0, acts, P) {
+    if (S0.done) return clone(S0);
+    const S = clone(S0);
+    const eff = acts.map((a, i) => S0.locked[i] ? 0 : a);
+    const cur = S0.pos;
+    const tgt = eff.map((a, i) => {
+      const x = cur[i][0] + DXY[a][0], y = cur[i][1] + DXY[a][1];
+      return (x < 0 || y < 0 || x >= N || y >= N) ? cur[i].slice() : [x, y];
+    });
+    const clash = eq(tgt[0], tgt[1]) || (eq(tgt[0], cur[1]) && eq(tgt[1], cur[0]));
+    let fin = clash ? cur.map(c => c.slice()) : tgt.map(t => t.slice());
+    const c0 = !clash && eq(tgt[0], cur[1]) && eq(fin[1], cur[1]);
+    const fin0 = c0 ? cur[0].slice() : fin[0];
+    const c1 = !clash && eq(tgt[1], cur[0]) && eq(fin0, cur[0]);
+    const fin1 = c1 ? cur[1].slice() : fin[1];
+    fin = [fin0, fin1];
+    const kk = ansK(S0);
+    for (let i = 0; i < 2; i++) {
+      const onPat = patAt(S0.pats, fin[i]);
+      let st = (eff[i] === 0 && onPat >= 0) ? S0.stays[i] + 1 : 0;   // 只有「停」算（D17）
+      let can = st >= 1 && S0.t >= P.min_lock_step;
+      if (i === 0) can = can && (!P.a_waits_b || S0.locked[1]);
+      const nl = !S0.locked[i] && can;
+      if (nl) { S.locked[i] = true; S.lockPat[i] = onPat; }
+      S.pos[i] = S0.locked[i] ? cur[i].slice() : fin[i];
+      S.stays[i] = S0.locked[i] ? S0.stays[i] : st;
+    }
+    S.t = S0.t + 1;
+    const both = S.locked[0] && S.locked[1];
+    const lpSolo = P.solo_b ? S.lockPat[1] : S.lockPat[0];
+    const soloOk = P.solo_pair ? (lpSolo === kk || lpSolo === 3 - kk) : lpSolo === kk;
+    const correct = P.solo ? soloOk : isCorrectPair(S0.ans, S.lockPat[0], S.lockPat[1]);
+    const timeout = !both && S.t >= MAXSTEP;
+    S.done = both || timeout;
+    S.outcome = both ? (correct ? OUT_SUCCESS : OUT_WRONG) : (timeout ? OUT_TIMEOUT : OUT_NONE);
+    return S;
+  }
+
+  const visible = (S, i, P) => !!P.full_view || cheb(S.pos[i], S.pos[1 - i]) <= VIEW;
+  // 此刻 i 拿到的線索：[顏色或 null, 形狀或 null]
+  function hintOf(S, i, P) {
+    const shown = S.t < P.hint_steps;
+    return [shown && (i === 0 || P.both_hints) ? S.ans[0] : null, shown && (i === 1 || P.both_hints) ? S.ans[1] : null];
+  }
+
+  // 觀測（env.observe）：自己 100＋對方 100（看得到才有）＋四圖案 400＋線索 4＋剩餘步數＋自己是否站定＋座標 13
+  function observe(S, i, P, useCoords = true) {
+    const o = new Float32Array(OBS_DIM);
+    const me = S.pos[i], ot = S.pos[1 - i], vis = visible(S, i, P);
+    o[OBS.SELF + me[1] * N + me[0]] = 1;
+    if (vis) o[OBS.PARTNER + ot[1] * N + ot[0]] = 1;
+    S.pats.forEach((q, k) => { o[OBS.PATS + k * 100 + q[1] * N + q[0]] = 1; });
+    const h = hintOf(S, i, P);
+    if (h[0] !== null) o[OBS.HINT + h[0]] = 1;
+    if (h[1] !== null) o[OBS.HINT + 2 + h[1]] = 1;
+    o[OBS.REMAIN] = (MAXSTEP - S.t) / MAXSTEP;
+    o[OBS.LOCKED] = S.locked[i] ? 1 : 0;
+    if (useCoords) {
+      const c = [me[0] / (N - 1), me[1] / (N - 1), vis ? ot[0] / (N - 1) : 0, vis ? ot[1] / (N - 1) : 0, vis ? 1 : 0];
+      S.pats.forEach(q => c.push(q[0] / (N - 1), q[1] / (N - 1)));
+      c.forEach((v, k) => { o[OBS.COORD + k] = v; });
+    }
+    return o;
+  }
+
+  // ---------- 網路 ----------
+  function b64ToF32(s) {
+    let bytes;
+    if (typeof atob === 'function') { const bin = atob(s); bytes = new Uint8Array(bin.length); for (let k = 0; k < bin.length; k++) bytes[k] = bin.charCodeAt(k); }
+    else bytes = new Uint8Array(Buffer.from(s, 'base64'));
+    return new Float32Array(bytes.buffer, bytes.byteOffset, bytes.byteLength / 4);
+  }
+  function loadNet(model) {
+    const W = {};
+    for (const [k, v] of Object.entries(model.weights)) W[k] = { a: b64ToF32(v.b64), shape: v.shape };
+    return { W, H: model.hidden, useCoords: model.use_coords !== false };
+  }
+  // y = x @ W (+ b)；W 是 (in, out) 列優先
+  function matvec(x, Wm, b) {
+    const [nin, nout] = Wm.shape, A = Wm.a, y = new Float64Array(nout);
+    if (b) for (let j = 0; j < nout; j++) y[j] = b.a[j];
+    for (let i = 0; i < nin; i++) { const xi = x[i]; if (xi === 0) continue; const r = i * nout; for (let j = 0; j < nout; j++) y[j] += xi * A[r + j]; }
+    return y;
+  }
+  const sig = v => 1 / (1 + Math.exp(-v));
+  // 一步：回傳新的記憶 h、五個動作的分數、估分
+  function forward(net, h, obs) {
+    const W = net.W, H = net.H;
+    let o = obs;
+    if (!net.useCoords) { o = Float32Array.from(obs); o.fill(0, OBS.COORD); }
+    const x = matvec(o, W.fc_w, W.fc_b); for (let j = 0; j < H; j++) x[j] = Math.max(0, x[j]);
+    const ir = matvec(x, W.ir_w, W.ir_b), iz = matvec(x, W.iz_w, W.iz_b), inn = matvec(x, W.in_w, W.in_b);
+    const hr = matvec(h, W.hr_w), hz = matvec(h, W.hz_w), hn = matvec(h, W.hn_w, W.hn_b);
+    const h2 = new Float64Array(H);
+    for (let j = 0; j < H; j++) {
+      const r = sig(ir[j] + hr[j]), z = sig(iz[j] + hz[j]), n = Math.tanh(inn[j] + r * hn[j]);
+      h2[j] = (1 - z) * n + z * h[j];
+    }
+    const logits = Array.from(matvec(h2, W.pi_w, W.pi_b));
+    const value = matvec(h2, W.v_w, W.v_b)[0];
+    return { h: h2, logits, value };
+  }
+  function softmax(l) { const m = Math.max(...l), e = l.map(v => Math.exp(v - m)), s = e.reduce((a, b) => a + b, 0); return e.map(v => v / s); }
+  function pick(probs, u, greedy) {
+    if (greedy) { let b = 0; for (let k = 1; k < probs.length; k++) if (probs[k] > probs[b]) b = k; return b; }
+    let c = 0; for (let k = 0; k < probs.length; k++) { c += probs[k]; if (u < c) return k; }
+    return probs.length - 1;
+  }
+
+  const api = { N, VIEW, MAXSTEP, OBS_DIM, OBS, DXY, OUT_NONE, OUT_SUCCESS, OUT_WRONG, OUT_TIMEOUT,
+    mulberry32, hashU, cheb, eq, patAt, reset, clone, step, observe, visible, hintOf, ansK, isCorrectPair,
+    loadNet, forward, softmax, pick };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.OH = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const N = 10;
+const PNAME = ['紅圓', '紅方', '藍圓', '藍方'];
+const COLOR = ['紅', '藍'], SHAPE = ['圓', '方'];
+const ACT = ['停', '上', '下', '左', '右'];
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+// ---------- 模型 ----------
+const MODELS = {}, NETS = {};
+const IDS = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6'];
+async function loadModel(id) {
+  if (MODELS[id]) return MODELS[id];
+  const r = await fetch('models/six/' + id + '.json');
+  if (!r.ok) throw new Error(id + '：' + r.status);
+  const m = await r.json(); MODELS[id] = m; return m;
+}
+function netOf(id) { return NETS[id] || (NETS[id] = OH.loadNet(MODELS[id])); }
+function fillModelSelect(sel) {
+  sel.innerHTML = '';
+  for (const id of Object.keys(MODELS).length ? Object.keys(MODELS) : IDS) {
+    const o = document.createElement('option'); o.value = id; o.textContent = /^m\d$/.test(id) ? 'AI ' + id.slice(1) : id; sel.appendChild(o);
+  }
+}
+const P = () => MODELS[$('m1').value].level_params;
+
+// ---------- 開局狀態 ----------
+const setup = { pats: [[1, 1], [6, 3], [4, 7], [3, 8]], pos: [[9, 1], [2, 7]], ans: 3 };
+let tool = 0; // 0-3 圖案、4 = 1P、5 = 2P
+
+function setupFromSeed(seed) {
+  const S = OH.reset(seed, { min_start_dist: 4 });
+  setup.pats = S.pats.map(p => p.slice()); setup.pos = S.pos.map(p => p.slice()); setup.ans = OH.ansK(S);
+}
+function initialState() {
+  return { pats: setup.pats.map(p => p.slice()), ans: [setup.ans >> 1, setup.ans & 1], pos: setup.pos.map(p => p.slice()),
+    stays: [0, 0], locked: [false, false], lockPat: [-1, -1], t: 0, done: false, outcome: 0 };
+}
+function validate() {
+  const msgs = [];
+  const cells = [...setup.pats, ...setup.pos].map(p => p[0] + ',' + p[1]);
+  if (new Set(cells).size < cells.length) msgs.push('有兩樣東西擺在同一格，請移開。');
+  const d = OH.cheb(setup.pos[0], setup.pos[1]);
+  if (d < 4) msgs.push('兩人起點相距 ' + d + ' 格（正式規則至少 4 格，第 0 步看不到對方）。可以照樣跑，但 AI 沒練過這種開局。');
+  return { ok: new Set(cells).size === cells.length, msgs };
+}
+
+// ---------- 一局 ----------
+let game = null, timer = null;
+function newGame() {
+  stopPlay();
+  const v = validate();
+  if (!v.ok) { game = null; renderAll(); return; }
+  game = { S: initialState(), h: [new Float64Array(netOf($('m1').value).H), new Float64Array(netOf($('m2').value).H)],
+    hist: [], trail: [[setup.pos[0].slice()], [setup.pos[1].slice()]], seed: +$('actseed').value || 0 };
+  decide();
+  renderAll();
+}
+function decide() {
+  // 算這一步兩人的機率、預期得分、選的動作（還沒移動）
+  const g = game; if (g.S.done) { g.cur = null; return; }
+  const ids = [$('m1').value, $('m2').value], greedy = $('mode').value === 'greedy';
+  const cur = [];
+  for (let i = 0; i < 2; i++) {
+    const net = netOf(ids[i]);
+    const out = OH.forward(net, g.h[i], OH.observe(g.S, i, P(), net.useCoords));
+    const pr = OH.softmax(out.logits);
+    cur.push({ h: out.h, p: pr, v: out.value, a: OH.pick(pr, OH.hashU(g.seed, g.S.t, i), greedy), locked: g.S.locked[i] });
+  }
+  g.cur = cur;
+}
+function stepGame() {
+  const g = game; if (!g || g.S.done) return;
+  const c = g.cur;
+  g.hist.push({ t: g.S.t, v: [c[0].v, c[1].v], p: [c[0].p, c[1].p], a: [c[0].a, c[1].a], locked: [c[0].locked, c[1].locked] });
+  g.h = [c[0].h, c[1].h];
+  g.S = OH.step(g.S, [c[0].a, c[1].a], P());
+  for (let i = 0; i < 2; i++) g.trail[i].push(g.S.pos[i].slice());
+  decide();
+}
+function stopPlay() { if (timer) { clearInterval(timer); timer = null; } $('btnPlay').textContent = '播放'; }
+
+// ---------- 畫棋盤 ----------
+const C = 36, O = 2;
+function boardSVG() {
+  const g = game;
+  const S = g ? g.S : initialState();
+  const ok = [setup.ans, 3 - setup.ans];
+  let s = '<svg viewBox="0 0 ' + (C * N + 2 * O) + ' ' + (C * N + 2 * O) + '" width="100%" style="max-width:380px;touch-action:manipulation" role="img" aria-label="棋盤">';
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++)
+    s += '<rect data-x="' + x + '" data-y="' + y + '" x="' + (O + x * C) + '" y="' + (O + y * C) + '" width="' + C + '" height="' + C + '" fill="var(--card)" stroke="var(--grid)" style="cursor:' + (g && g.hist.length ? 'default' : 'pointer') + '"/>';
+  // 正確的兩格
+  for (const k of ok) { const p = setup.pats[k]; s += '<rect x="' + (O + p[0] * C + 2) + '" y="' + (O + p[1] * C + 2) + '" width="' + (C - 4) + '" height="' + (C - 4) + '" fill="none" stroke="var(--ok)" stroke-width="3" rx="4" pointer-events="none"/>'; }
+  setup.pats.forEach((p, k) => {
+    const col = k < 2 ? 'var(--red)' : 'var(--blue)', cx = O + p[0] * C + C / 2, cy = O + p[1] * C + C / 2;
+    s += k % 2 === 0 ? '<circle cx="' + cx + '" cy="' + cy + '" r="11" fill="' + col + '" pointer-events="none"/>' : '<rect x="' + (cx - 11) + '" y="' + (cy - 11) + '" width="22" height="22" rx="3" fill="' + col + '" pointer-events="none"/>';
+  });
+  // 軌跡
+  if (g) for (let i = 0; i < 2; i++) {
+    const pts = g.trail[i].map(p => (O + p[0] * C + C / 2 + (i ? 4 : -4)) + ',' + (O + p[1] * C + C / 2 + (i ? 4 : -4))).join(' ');
+    s += '<polyline points="' + pts + '" fill="none" stroke="var(--p' + (i + 1) + ')" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" opacity=".75" ' + (i ? 'stroke-dasharray="6 4"' : '') + ' pointer-events="none"/>';
+  }
+  for (let i = 0; i < 2; i++) {
+    const p = S.pos[i], cx = O + p[0] * C + C / 2 + (i ? 4 : -4), cy = O + p[1] * C + C / 2 + (i ? 4 : -4);
+    s += '<circle cx="' + cx + '" cy="' + cy + '" r="11" fill="var(--card)" stroke="var(--p' + (i + 1) + ')" stroke-width="' + (S.locked[i] ? 5 : 2.5) + '" pointer-events="none"/>';
+    s += '<text x="' + cx + '" y="' + (cy + 4) + '" text-anchor="middle" font-size="11" font-weight="700" fill="var(--p' + (i + 1) + ')" pointer-events="none">' + (i + 1) + 'P</text>';
+  }
+  return s + '</svg>';
+}
+function renderTools() {
+  const items = PNAME.map((n, k) => [n, k]).concat([['1P 起點', 4], ['2P 起點', 5]]);
+  $('tools').innerHTML = items.map(([n, k]) => {
+    let icon;
+    if (k < 4) { const col = k < 2 ? 'var(--red)' : 'var(--blue)'; icon = k % 2 === 0 ? '<span style="width:12px;height:12px;border-radius:50%;background:' + col + '"></span>' : '<span style="width:12px;height:12px;border-radius:2px;background:' + col + '"></span>'; }
+    else icon = '<span style="width:12px;height:12px;border-radius:50%;border:2.5px solid var(--p' + (k - 3) + ')"></span>';
+    return '<button data-k="' + k + '" class="' + (tool === k ? 'on' : '') + '">' + icon + n + '</button>';
+  }).join('');
+}
+$('tools').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; tool = +b.dataset.k; renderTools(); });
+$('board').addEventListener('click', e => {
+  const r = e.target.closest('rect[data-x]'); if (!r) return;
+  if (game && game.hist.length) { $('status').textContent = '這局已經開始了，要改地圖請先按「重新開始」。'; return; }
+  const p = [+r.dataset.x, +r.dataset.y];
+  if (tool < 4) setup.pats[tool] = p; else setup.pos[tool - 4] = p;
+  onSetupChanged();
+});
+function onSetupChanged() { clearBatch(); newGame(); }
+
+// ---------- 圖 ----------
+function valueChart() {
+  const W = 640, H = 200, L = 40, R = 10, T = 10, B = 26;
+  const hist = game ? game.hist.slice() : [];
+  if (game && game.cur) hist.push({ t: game.S.t, v: [game.cur[0].v, game.cur[1].v] });
+  const x = t => L + (W - L - R) * t / 50, y = v => T + (H - T - B) * (1 - (v + 1) / 2);
+  let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="兩人預期得分隨步數">';
+  for (const v of [-1, -0.5, 0, 0.5, 1]) s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="var(--grid)"/><text x="' + (L - 6) + '" y="' + (y(v) + 4) + '" text-anchor="end" font-size="11" fill="var(--mut)">' + v + '</text>';
+  for (const t of [0, 10, 20, 30, 40, 50]) s += '<text x="' + x(t) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="11" fill="var(--mut)">' + t + '</text>';
+  for (let i = 0; i < 2; i++) {
+    if (!hist.length) break;
+    const pts = hist.map(h => x(h.t) + ',' + y(Math.max(-1.2, Math.min(1.2, h.v[i])))).join(' ');
+    s += '<polyline points="' + pts + '" fill="none" stroke="var(--p' + (i + 1) + ')" stroke-width="2.2" ' + (i ? 'stroke-dasharray="6 4"' : '') + ' stroke-linejoin="round"/>';
+    const lh = hist[hist.length - 1]; s += '<circle cx="' + x(lh.t) + '" cy="' + y(lh.v[i]) + '" r="4" fill="var(--p' + (i + 1) + ')"/>';
+  }
+  return s + '<text x="' + (W - R) + '" y="' + (H - 8) + '" text-anchor="end" font-size="11" fill="var(--mut)">步數</text></svg>';
+}
+function probBars(i) {
+  const lab = (i ? '2P' : '1P') + '（線索：' + (i ? SHAPE[setup.ans & 1] + '形' : COLOR[setup.ans >> 1] + '色') + '）';
+  if (!game || !game.cur) return '<div class="mut">' + lab + '：這局已經結束</div>';
+  const c = game.cur[i];
+  if (c.locked) return '<div style="font-size:13px;margin-bottom:4px">' + lab + '</div><div class="mut">已站定，動作不再生效</div>';
+  let s = '<div style="font-size:13px;margin-bottom:4px">' + lab + '　預期得分 ' + c.v.toFixed(2) + '</div>';
+  c.p.forEach((p, a) => { s += '<div class="bar' + (a === c.a ? ' chosen' : '') + '"><span>' + ACT[a] + '</span><span class="tr"><span class="fi" style="display:block;width:' + (p * 100).toFixed(1) + '%;background:var(--p' + (i + 1) + ')"></span></span><span class="v">' + Math.round(p * 100) + '%' + (a === c.a ? ' ←' : '') + '</span></div>'; });
+  return s;
+}
+function statusText() {
+  if (!game) return '';
+  const S = game.S, OUT = { 1: '<span class="pill ok">成功</span>', 2: '<span class="pill bad">站錯</span>', 3: '<span class="pill to">時間到</span>' };
+  const lk = i => S.locked[i] ? '站定在' + PNAME[S.lockPat[i]] : '還沒站定';
+  return '第 ' + S.t + ' 步　1P ' + lk(0) + '、2P ' + lk(1) + (S.done ? '　' + OUT[S.outcome] : '');
+}
+function renderAll() {
+  const v = validate();
+  $('board').innerHTML = boardSVG();
+  $('boardwarn').classList.toggle('hidden', !v.msgs.length); $('boardwarn').textContent = v.msgs.join(' ');
+  $('ansinfo').textContent = '1P 拿到「' + COLOR[setup.ans >> 1] + '色」，2P 拿到「' + SHAPE[setup.ans & 1] + '形」；要站的兩格是 ' + PNAME[setup.ans] + ' 和 ' + PNAME[3 - setup.ans] + '（棋盤上綠框）。';
+  $('ans').value = String(setup.ans);
+  $('status').innerHTML = v.ok ? statusText() : '地圖還不完整，請先修正。';
+  $('vchart').innerHTML = valueChart();
+  $('pb1').innerHTML = probBars(0); $('pb2').innerHTML = probBars(1);
+  const dis = !game; ['btnStep', 'btnPlay', 'btnEnd', 'btnBatch', 'btnAll'].forEach(id => $(id).disabled = dis || batchRunning);
+}
+
+// ---------- 批次 ----------
+let batchRunning = false;
+function playOnce(ansK, actSeed, ids, greedy) {
+  let S = initialState(); S.ans = [ansK >> 1, ansK & 1];
+  const nets = ids.map(netOf), Pp = P();
+  const h = [new Float64Array(nets[0].H), new Float64Array(nets[1].H)];
+  const vs = [[], []];
+  while (!S.done) {
+    const acts = [0, 0];
+    for (let i = 0; i < 2; i++) {
+      const out = OH.forward(nets[i], h[i], OH.observe(S, i, Pp, nets[i].useCoords));
+      h[i] = out.h; vs[i].push(out.value);
+      acts[i] = OH.pick(OH.softmax(out.logits), OH.hashU(actSeed, S.t, i), greedy);
+    }
+    S = OH.step(S, acts, Pp);
+  }
+  return { o: S.outcome, lp: S.lockPat.slice(), vs };
+}
+function clearBatch() { $('btable').innerHTML = ''; $('bchart').innerHTML = ''; $('bstatus').textContent = ''; }
+async function runBatch(answers) {
+  if (batchRunning || !validate().ok) return;
+  batchRunning = true; renderAll();
+  const n = Math.max(10, Math.min(2000, +$('nrep').value || 200));
+  const ids = [$('m1').value, $('m2').value], greedy = $('mode').value === 'greedy', base = +$('actseed').value || 0;
+  const res = [];
+  const total = n * answers.length; let done = 0;
+  for (const a of answers) {
+    const r = { a, c: { 1: 0, 2: 0, 3: 0 }, combos: {}, vsum: [new Array(50).fill(0), new Array(50).fill(0)], vn: new Array(50).fill(0) };
+    for (let k = 0; k < n; k++) {
+      const g = playOnce(a, 1000003 * (base + 1) + k, ids, greedy);
+      r.c[g.o]++;
+      const key = (g.lp[0] < 0 ? '沒站定' : PNAME[g.lp[0]]) + '＋' + (g.lp[1] < 0 ? '沒站定' : PNAME[g.lp[1]]);
+      r.combos[key] = (r.combos[key] || 0) + 1;
+      g.vs[0].forEach((v, t) => { r.vsum[0][t] += v; r.vsum[1][t] += g.vs[1][t]; r.vn[t]++; });
+      done++;
+      if (done % 20 === 0) { $('bstatus').textContent = '跑了 ' + done + ' / ' + total + ' 局…'; await new Promise(res => setTimeout(res, 0)); }
+    }
+    r.n = n; res.push(r);
+  }
+  batchRunning = false;
+  $('bstatus').textContent = '完成：' + answers.length + ' 種答案 × ' + n + ' 局（AI：1P ' + $('m1').selectedOptions[0].text + '、2P ' + $('m2').selectedOptions[0].text + '）。';
+  renderBatch(res);
+  renderAll();
+}
+function renderBatch(res) {
+  const pct = (x, n) => (100 * x / n).toFixed(1) + '%';
+  let s = '<table><thead><tr><th>答案（要站的兩格）</th><th class="num">成功</th><th class="num">站錯</th><th class="num">時間到</th><th>最常的站法（1P＋2P）</th></tr></thead><tbody>';
+  for (const r of res) {
+    const top = Object.entries(r.combos).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, v]) => k + ' ' + Math.round(100 * v / r.n) + '%').join('<br>');
+    s += '<tr' + (r.a === setup.ans ? ' style="background:var(--sel)"' : '') + '><td>' + PNAME[r.a] + '<br><span class="mut">' + PNAME[r.a] + '＋' + PNAME[3 - r.a] + '</span></td><td class="num">' + pct(r.c[1], r.n) + '</td><td class="num">' + pct(r.c[2], r.n) + '</td><td class="num">' + pct(r.c[3], r.n) + '</td><td>' + top + '</td></tr>';
+  }
+  $('btable').innerHTML = s + '</tbody></table>';
+  // 平均預期得分
+  const W = 640, H = 200, L = 40, R = 10, T = 10, B = 26;
+  const x = t => L + (W - L - R) * t / 50, y = v => T + (H - T - B) * (1 - (v + 1) / 2);
+  const cols = ['#257de0', '#f47230', '#00a37f', '#a0a09a'];
+  let c = '<div style="font-size:14px;font-weight:600;margin:6px 0 2px">平均預期得分（只算還在進行的局）</div><div class="legend">' + res.map((r, j) => '<span><span class="sw" style="border-color:' + cols[j % 4] + '"></span>答案 ' + PNAME[r.a] + '</span>').join('') + '<span><span class="sw" style="border-color:var(--mut)"></span>實線 1P</span><span><span class="sw" style="border-color:var(--mut);border-top-style:dashed"></span>虛線 2P</span></div>';
+  c += '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="各答案下兩人的平均預期得分">';
+  for (const v of [-1, -0.5, 0, 0.5, 1]) c += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="var(--grid)"/><text x="' + (L - 6) + '" y="' + (y(v) + 4) + '" text-anchor="end" font-size="11" fill="var(--mut)">' + v + '</text>';
+  for (const t of [0, 10, 20, 30, 40, 50]) c += '<text x="' + x(t) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="11" fill="var(--mut)">' + t + '</text>';
+  res.forEach((r, j) => {
+    for (let i = 0; i < 2; i++) {
+      const pts = []; for (let t = 0; t < 50; t++) if (r.vn[t] >= Math.max(10, r.n * 0.1)) pts.push(x(t) + ',' + y(r.vsum[i][t] / r.vn[t]));
+      c += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="' + cols[j % 4] + '" stroke-width="2" ' + (i ? 'stroke-dasharray="6 4"' : '') + '/>';
+    }
+  });
+  $('bchart').innerHTML = c + '</svg>';
+}
+
+// ---------- 控制 ----------
+$('ans').innerHTML = PNAME.map((n, k) => '<option value="' + k + '">' + n + '</option>').join('');
+$('ans').onchange = () => { setup.ans = +$('ans').value; onSetupChanged(); };
+$('loadseed').onclick = () => { const s = +$('seedin').value; if (Number.isFinite(s) && s >= 0) { setupFromSeed(s); $('actseed').value = s; onSetupChanged(); } };
+$('seedin').addEventListener('keydown', e => { if (e.key === 'Enter') $('loadseed').click(); });
+for (const id of ['m1', 'm2', 'mode']) $(id).onchange = async () => { try { await ensure(); } catch (e) { showLoadErr(e); return; } clearBatch(); newGame(); };
+$('actseed').addEventListener('keydown', e => { if (e.key === 'Enter') newGame(); });
+$('btnReset').onclick = () => newGame();
+$('btnStep').onclick = () => { stopPlay(); stepGame(); renderAll(); };
+$('btnEnd').onclick = () => { stopPlay(); while (game && !game.S.done) stepGame(); renderAll(); };
+$('btnPlay').onclick = () => {
+  if (timer) { stopPlay(); return; }
+  if (!game || game.S.done) newGame();
+  $('btnPlay').textContent = '暫停';
+  timer = setInterval(() => { stepGame(); renderAll(); if (!game || game.S.done) stopPlay(); }, 280);
+};
+$('btnBatch').onclick = () => runBatch([setup.ans]);
+$('btnAll').onclick = () => runBatch([0, 1, 2, 3]);
+$('file').onchange = async e => {
+  for (const f of e.target.files) { try { const m = JSON.parse(await f.text()); if (!m.weights || !m.level_params) throw new Error('不是模型檔'); const id = f.name.replace(/\.json$/, ''); MODELS[id] = m; delete NETS[id]; } catch (err) { showLoadErr(new Error(f.name + '：' + err.message)); } }
+  fillModelSelect($('m1')); fillModelSelect($('m2'));
+  const first = Object.keys(MODELS)[0]; if (first) { $('m1').value = first; $('m2').value = first; $('loadmsg').classList.add('hidden'); newGame(); }
+};
+function showLoadErr(e) { $('loadmsg').classList.remove('hidden'); $('loadmsg').textContent = '讀不到模型（' + e.message + '）。請看頁面最下面「讀不到模型？」。'; }
+async function ensure() { await loadModel($('m1').value); await loadModel($('m2').value); }
+
+(async function init() {
+  fillModelSelect($('m1')); fillModelSelect($('m2'));
+  renderTools();
+  setupFromSeed(1651);
+  try { await ensure(); newGame(); } catch (e) { showLoadErr(e); renderAll(); }
+})();
+</script>
+</body>
+</html>
